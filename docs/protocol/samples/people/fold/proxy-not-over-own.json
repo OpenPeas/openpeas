@@ -1,0 +1,325 @@
+{
+  "note": "What is recorded on someone else’s behalf cannot block the speaker’s own, nor put words in someone else’s mouth (C3a review change, protocol 4.3): B’s program sends \"change it as A said\" first (source_account=A), and the one from A’s own clone arriving later still counts and wins, so the two do not count as \"at the same time\". An entry attributed to someone outside this matter (C) is skipped; one recorded on someone else’s behalf for a sentence already recorded is skipped",
+  "sender": "a_a1d89c8988c8ea1479d2fd34",
+  "taker": "a_ff572c28f6c8bb8b94058dac",
+  "events": [
+    {
+      "msg_id": "m_504c124ce0fc8031ec5da7bc",
+      "server_ms": 1000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.brief",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_17f4939756d852b9f79ac6fd",
+        "by": "human",
+        "role": "sender",
+        "seen_event_id": null,
+        "title": "t",
+        "one_line": "o",
+        "want": "w",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 30 days",
+            "level": "nice"
+          }
+        ],
+        "origin_said": "…",
+        "decider": "sender"
+      }
+    },
+    {
+      "msg_id": "m_ec755da2010c96ffdbd53fd3",
+      "server_ms": 2000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.accept",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_17f4939756d852b9f79ac6fd",
+        "by": "human",
+        "role": "taker",
+        "seen_event_id": "m_504c124ce0fc8031ec5da7bc"
+      }
+    },
+    {
+      "msg_id": "m_446544e020a0712b36af38a0",
+      "server_ms": 3000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.revise",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_17f4939756d852b9f79ac6fd",
+        "by": "clone",
+        "role": "taker",
+        "seen_event_id": "m_ec755da2010c96ffdbd53fd3",
+        "on_behalf_of": "human",
+        "source_msg_id": "m_8b6c57f278cdcb39dddb9075",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 90 days",
+            "level": "nice"
+          }
+        ],
+        "changes": [
+          {
+            "item_id": "it_3",
+            "from": "Keep old data for 30 days",
+            "to": "Keep old data for 90 days"
+          }
+        ],
+        "source_account": "a_a1d89c8988c8ea1479d2fd34"
+      }
+    },
+    {
+      "msg_id": "m_7129800a086637316d512566",
+      "server_ms": 3500,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.revise",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_17f4939756d852b9f79ac6fd",
+        "by": "clone",
+        "role": "sender",
+        "seen_event_id": "m_ec755da2010c96ffdbd53fd3",
+        "on_behalf_of": "human",
+        "source_msg_id": "m_8b6c57f278cdcb39dddb9075",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 7 days",
+            "level": "nice"
+          }
+        ],
+        "changes": [
+          {
+            "item_id": "it_3",
+            "from": "Keep old data for 30 days",
+            "to": "Keep old data for 7 days"
+          }
+        ]
+      }
+    },
+    {
+      "msg_id": "m_9cf4ee61d53f11f904fb9f84",
+      "server_ms": 4000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.revise",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_17f4939756d852b9f79ac6fd",
+        "by": "clone",
+        "role": "taker",
+        "seen_event_id": "m_7129800a086637316d512566",
+        "on_behalf_of": "human",
+        "source_msg_id": "m_694b0fbbf054d16da26c0fb2",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "Change it however you like",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 30 days",
+            "level": "nice"
+          }
+        ],
+        "changes": [
+          {
+            "item_id": "it_1",
+            "from": "The export button is visible in iPad two-column view too",
+            "to": "Change it however you like"
+          }
+        ],
+        "source_account": "a_0c0c0c0c0c0c0c0c0c0c0c0c"
+      }
+    },
+    {
+      "msg_id": "m_a8a816d43773e3fbcc3c2d3d",
+      "server_ms": 4500,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.revise",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_17f4939756d852b9f79ac6fd",
+        "by": "clone",
+        "role": "taker",
+        "seen_event_id": "m_7129800a086637316d512566",
+        "on_behalf_of": "human",
+        "source_msg_id": "m_8b6c57f278cdcb39dddb9075",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 90 days!",
+            "level": "nice"
+          }
+        ],
+        "changes": [
+          {
+            "item_id": "it_3",
+            "from": "Keep old data for 30 days",
+            "to": "Keep old data for 90 days!"
+          }
+        ],
+        "source_account": "a_a1d89c8988c8ea1479d2fd34"
+      }
+    },
+    {
+      "msg_id": "m_4d9e5beca7cae60b50f6a293",
+      "server_ms": 5000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.revise",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_17f4939756d852b9f79ac6fd",
+        "by": "clone",
+        "role": "sender",
+        "seen_event_id": "m_7129800a086637316d512566",
+        "on_behalf_of": "human",
+        "source_msg_id": "m_8da2863fddd80251cdcf8abf",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include year, month and day",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 7 days",
+            "level": "nice"
+          }
+        ],
+        "changes": [
+          {
+            "item_id": "it_3",
+            "from": "Keep old data for 30 days",
+            "to": "Keep old data for 7 days"
+          },
+          {
+            "item_id": "it_2",
+            "from": "Exported file names include the date",
+            "to": "Exported file names include year, month and day"
+          }
+        ],
+        "source_account": "a_ff572c28f6c8bb8b94058dac"
+      }
+    },
+    {
+      "msg_id": "m_f7b99b326f0a6a66f43f90e6",
+      "server_ms": 5500,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.revise",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_17f4939756d852b9f79ac6fd",
+        "by": "clone",
+        "role": "sender",
+        "seen_event_id": "m_7129800a086637316d512566",
+        "on_behalf_of": "human",
+        "source_msg_id": "m_8da2863fddd80251cdcf8abf",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include year month day",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 7 days",
+            "level": "nice"
+          }
+        ],
+        "changes": [
+          {
+            "item_id": "it_3",
+            "from": "Keep old data for 30 days",
+            "to": "Keep old data for 7 days"
+          },
+          {
+            "item_id": "it_2",
+            "from": "Exported file names include the date",
+            "to": "Exported file names include year month day"
+          }
+        ],
+        "source_account": "a_ff572c28f6c8bb8b94058dac"
+      }
+    }
+  ],
+  "expect": {
+    "state": "working",
+    "version": 4,
+    "conflicts": [],
+    "skipped": [
+      "m_9cf4ee61d53f11f904fb9f84",
+      "m_a8a816d43773e3fbcc3c2d3d",
+      "m_f7b99b326f0a6a66f43f90e6"
+    ],
+    "items_it_1": "The export button is visible in iPad two-column view too",
+    "items_it_2": "Exported file names include year, month and day",
+    "items_it_3": "Keep old data for 7 days"
+  }
+}

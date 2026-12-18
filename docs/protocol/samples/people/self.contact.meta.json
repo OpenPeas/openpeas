@@ -1,0 +1,12 @@
+{
+  "type": "self.contact.meta",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "peer": "a_ff572c28f6c8bb8b94058dac",
+  "remark": "Li Qin (backend)",
+  "tier": "receive",
+  "scanned_fpr": [
+    "8f3ac1d20b7e4f5d96a1c2e3b4d5f607"
+  ],
+  "updated_at": "2026-12-10T14:14:07.120Z"
+}

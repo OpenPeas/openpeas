@@ -1,0 +1,23 @@
+# Privacy and open source (cases PO-*). Entered from the sign-in page.
+# Covers: PO-A1 PO-A2 PO-A3 PO-A4
+# Not covered yet: PO-S1 (no network) PO-S2 (self-hosted server) PO-S3 (dark mode, iPad, screenshot walkthrough)
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+    arguments:
+      AppleLanguages: "(en)"
+- tapOn: "Privacy & open source ›"
+# [PO-A1] Content
+- assertVisible: "OpenPeas is free and open source."
+- assertVisible: "Only your phone and computer can open your content"
+- assertVisible: "Your Claude account and AI stay out of it"
+# [PO-A3] View the source code
+- tapOn: "View source code"
+- back
+# [PO-A4] Privacy policy
+- tapOn: "Privacy Policy"
+- back
+# [PO-A2] Close with "OK"
+- tapOn: "OK"
+- assertVisible: "Sign in with email"

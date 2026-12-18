@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "seq": 3,
+      "from": "clone",
+      "text": "Happy to take it. Could you tell me roughly what you need?",
+      "server_ms": 1796912051120,
+      "sources": [
+        "order-notes.md"
+      ]
+    },
+    {
+      "seq": 4,
+      "from": "clone",
+      "card": {
+        "kind": "ask_card",
+        "card_id": "card_995dc07728a5581f305414be",
+        "title": "Booking mini program",
+        "one_line": "Customers can book a time in WeChat",
+        "items": [
+          "Customers can pick a time to book",
+          "The shop can see the day's bookings"
+        ],
+        "status": "open"
+      },
+      "server_ms": 1796912107120
+    },
+    {
+      "seq": 5,
+      "from": "system",
+      "event": "card_handed",
+      "card_id": "card_995dc07728a5581f305414be",
+      "server_ms": 1796912167120
+    }
+  ],
+  "more": false,
+  "state": "open",
+  "online": true,
+  "over_quota": false
+}

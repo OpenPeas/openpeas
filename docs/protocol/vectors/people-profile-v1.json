@@ -1,0 +1,27 @@
+{
+  "note": "Fixed test data, not real keys. How the name and avatar a contact sees are encrypted (see the comment at the top of apps/mobile/src/people/profile.ts): AES-256-GCM, the key is the account's profile key, AAD is couchship:profile-v1|{account_id}|{version}, ciphertext = base64(nonce[12] ‖ ciphertext and tag). Phone and desktop must both open every case in cases, and changing account_id or version makes it fail to open.",
+  "profile_aes": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw=",
+  "account_id": "a_ff572c28f6c8bb8b94058dac",
+  "cases": [
+    {
+      "name": "Name only",
+      "version": 1,
+      "plaintext": {
+        "name": "Li Ming",
+        "avatar_jpeg_b64": null,
+        "updated_at": "2026-12-10T08:00:00.000Z"
+      },
+      "ciphertext": "AQIDBAUGBwgJCgsMKwAUk0tjKYSe4v1gWCS9tVjl6KBMYN+nEYSkeaw6YVaTPJuHkGkXh+QQv9iC+yhGBXWEJSYLDp6wI2PFmqM4uTTkVSMJCAebi/Fzq1i9fPMXtYOcqY4s+A/dm24YZUZmiQ=="
+    },
+    {
+      "name": "Name and avatar (emoji)",
+      "version": 4,
+      "plaintext": {
+        "name": "Ming 🌱",
+        "avatar_jpeg_b64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHR8eHR8eHRwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9k=",
+        "updated_at": "2026-12-10T08:30:00.000Z"
+      },
+      "ciphertext": "oKGio6SlpqeoqaqrAKYdaIAYje82y0M+TT8c35efHUKyhpQFUZlrDEhGTeuZXjrt/APwjV+6snkuaKSX17AfUnaT2DL6r2TvKugbzc9GBXZi5i5gLQkOtVEgpH4LO0f5ZELW5urKemJEAIHeMzjFegr4o1Iq1Jb23+fEaPRk4Zb2u3ACiOMRjUvHQXjavmqAcDly5heltbMcRcVgL1gjFyu8iksBp+CQQQGbk1MmzXvdusSqA0NswaApjbH7EoMONDmm6+X5PTH3PtQuUlSdWvWMJFObVbWJBo+qPB7C8bif6LmOdhi1kOw="
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Alertmanager configuration template: copy it to alertmanager.yml and fill it in (alertmanager.yml is not committed, see deploy/.gitignore).
+#   cp monitoring/alertmanager.example.yml monitoring/alertmanager.yml
+# Sends email and phone notifications to the operators when something goes wrong. Pick one of the three phone-notification options below; the email section must always be filled in.
+# Replace everything in angle brackets with your own values; put passwords in files (*_file), not here.
+global:
+  resolve_timeout: 5m
+  # Email: self-hosters fill in their own SMTP; official hosting uses the Amazon SES SMTP address (the same one the account service uses for verification codes)
+  smtp_smarthost: "<smtp.example.com:587>"
+  smtp_from: "<alerts@example.com>"
+  smtp_auth_username: "<smtp-user>"
+  smtp_auth_password_file: /etc/alertmanager/secrets/smtp_password
+  smtp_require_tls: true
+
+route:
+  receiver: backend-owner
+  group_by: [alertname]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  - name: backend-owner
+    email_configs:
+      - to: "<backend-owner@example.com>"
+        send_resolved: true
+    # Phone notification, pick one of three:
+    # (a) ntfy (self-hosted or ntfy.sh; install the ntfy app on your phone and subscribe to the same topic; the topic name must be long and random, as it works like a password)
+    webhook_configs:
+      - url: "https://ntfy.sh/<long-random-topic-name>"
+        send_resolved: true
+    # (b) Official hosting: publish to an SNS topic, which then sends an SMS or a push to the phone (the EC2 role needs publish permission)
+    # sns_configs:
+    #   - topic_arn: "<arn:aws:sns:us-east-1:<account-id>:couchship-alerts>"
+    #     sigv4: { region: us-east-1 }
+    #     send_resolved: true
+    # (c) Pushover and similar: use pushover_configs, with user_key_file and token_file stored in files

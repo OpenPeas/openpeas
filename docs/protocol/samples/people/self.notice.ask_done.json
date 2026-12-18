@@ -1,0 +1,15 @@
+{
+  "type": "self.notice",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "notice_id": "nt_8a18f9957b0178dc2ce08861",
+  "kind": "ask_done_wait_deliver",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "peer": "a_ff572c28f6c8bb8b94058dac",
+  "title": "Export button on iPad",
+  "line": "Done. Waiting for you to tap deliver.",
+  "buttons": [
+    "Deliver",
+    "Take a quick look first"
+  ]
+}

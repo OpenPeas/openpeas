@@ -1,0 +1,4 @@
+<resources>
+    <!-- The splash background color matches the page background color -->
+    <color name="bootsplash_background">#FAF8F3</color>
+</resources>

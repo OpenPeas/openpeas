@@ -1,0 +1,276 @@
+{
+  "note": "The same sentence recorded twice (C3a review change): both of A’s computers recorded A’s words; a second entry from the same account for the same sentence is skipped. B has no readable computer, so A’s clone writes it from B’s words (with source_account). B later adds a computer and B’s own clone records the same sentence: what the speaker’s own side writes is not skipped just because someone else recorded it earlier, so both count, B’s own comes later and wins, and they do not count as \"at the same time\". The entry the person changed carries a title, and the matter name stays as it was",
+  "sender": "a_a1d89c8988c8ea1479d2fd34",
+  "taker": "a_ff572c28f6c8bb8b94058dac",
+  "events": [
+    {
+      "msg_id": "m_fe45da3e166d917d6c150671",
+      "server_ms": 1000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.brief",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_d911e1aa66208f486e486b55",
+        "by": "human",
+        "role": "sender",
+        "seen_event_id": null,
+        "title": "t",
+        "one_line": "o",
+        "want": "w",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 30 days",
+            "level": "nice"
+          }
+        ],
+        "origin_said": "…",
+        "decider": "sender"
+      }
+    },
+    {
+      "msg_id": "m_40123ff72a4d7802dacdbdee",
+      "server_ms": 2000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.accept",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_d911e1aa66208f486e486b55",
+        "by": "human",
+        "role": "taker",
+        "seen_event_id": "m_fe45da3e166d917d6c150671"
+      }
+    },
+    {
+      "msg_id": "m_d9a90c95873d00e4e9072d89",
+      "server_ms": 3000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.revise",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_d911e1aa66208f486e486b55",
+        "by": "clone",
+        "role": "sender",
+        "seen_event_id": "m_40123ff72a4d7802dacdbdee",
+        "on_behalf_of": "human",
+        "source_msg_id": "m_5e207f17acfb27de3ccc5f41",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 7 days",
+            "level": "nice"
+          }
+        ],
+        "changes": [
+          {
+            "item_id": "it_3",
+            "from": "Keep old data for 30 days",
+            "to": "Keep old data for 7 days"
+          }
+        ]
+      }
+    },
+    {
+      "msg_id": "m_99efbb4e3c6ce8e4d87a7f1d",
+      "server_ms": 3500,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.revise",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_d911e1aa66208f486e486b55",
+        "by": "clone",
+        "role": "sender",
+        "seen_event_id": "m_40123ff72a4d7802dacdbdee",
+        "on_behalf_of": "human",
+        "source_msg_id": "m_5e207f17acfb27de3ccc5f41",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 7 days (other computer)",
+            "level": "nice"
+          }
+        ],
+        "changes": [
+          {
+            "item_id": "it_3",
+            "from": "Keep old data for 30 days",
+            "to": "Keep old data for 7 days (other computer)"
+          }
+        ]
+      }
+    },
+    {
+      "msg_id": "m_74cfdc394f41e96f76773a86",
+      "server_ms": 4000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.revise",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_d911e1aa66208f486e486b55",
+        "by": "clone",
+        "role": "sender",
+        "seen_event_id": "m_99efbb4e3c6ce8e4d87a7f1d",
+        "on_behalf_of": "human",
+        "source_msg_id": "m_2868b719bc8046dfb349e440",
+        "source_account": "a_ff572c28f6c8bb8b94058dac",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include year, month and day",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 7 days",
+            "level": "nice"
+          }
+        ],
+        "changes": [
+          {
+            "item_id": "it_2",
+            "from": "Exported file names include the date",
+            "to": "Exported file names include year, month and day"
+          }
+        ]
+      }
+    },
+    {
+      "msg_id": "m_688e1fdfca2d5d69e5c04110",
+      "server_ms": 5000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.revise",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_d911e1aa66208f486e486b55",
+        "by": "clone",
+        "role": "taker",
+        "seen_event_id": "m_74cfdc394f41e96f76773a86",
+        "on_behalf_of": "human",
+        "source_msg_id": "m_2868b719bc8046dfb349e440",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include year-month-day",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 7 days",
+            "level": "nice"
+          }
+        ],
+        "changes": [
+          {
+            "item_id": "it_2",
+            "from": "Exported file names include year, month and day",
+            "to": "Exported file names include year-month-day"
+          }
+        ]
+      }
+    },
+    {
+      "msg_id": "m_c7372c746cd2017233159679",
+      "server_ms": 6000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.revise",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_d911e1aa66208f486e486b55",
+        "by": "human",
+        "role": "taker",
+        "seen_event_id": "m_688e1fdfca2d5d69e5c04110",
+        "title": "Use a different name",
+        "careful": "Don’t touch the old API",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include year, month and day",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 7 days",
+            "level": "nice"
+          },
+          {
+            "item_id": "it_4",
+            "text": "Show progress while exporting",
+            "level": "nice"
+          }
+        ],
+        "changes": [
+          {
+            "item_id": "it_4",
+            "from": null,
+            "to": "Show progress while exporting"
+          }
+        ]
+      }
+    }
+  ],
+  "expect": {
+    "state": "working",
+    "version": 5,
+    "conflicts": [],
+    "skipped": [
+      "m_99efbb4e3c6ce8e4d87a7f1d"
+    ],
+    "items_it_2": "Exported file names include year, month and day",
+    "items_it_3": "Keep old data for 7 days",
+    "items_it_4": "Show progress while exporting",
+    "fields_title": "t",
+    "fields_careful": "Don’t touch the old API"
+  }
+}

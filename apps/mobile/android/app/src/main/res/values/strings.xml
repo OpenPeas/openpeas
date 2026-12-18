@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">CouchShip</string>
+    <!-- Channel name for push notifications (visible in system settings > notifications). The ongoing notification, the stand-in for the Dynamic Island, has its own channel, with the name supplied by JS -->
+    <string name="push_channel_name">Notifications</string>
+    <!-- Channels for contact push notifications (PushService.kt), one per kind -->
+    <string name="people_channel_msg">Messages from contacts</string>
+    <string name="people_channel_request">Contact requests</string>
+    <string name="people_channel_decide">Waiting for your decision</string>
+    <string name="people_channel_event">Updates on handed-off work</string>
+    <string name="people_default_msg">You have a new message</string>
+    <string name="people_default_decide">Something needs your decision</string>
+    <string name="people_default_event">There is news on something</string>
+</resources>

@@ -1,0 +1,9 @@
+{
+  "type": "clone.setup.start",
+  "again": true,
+  "reply": {
+    "ok": false,
+    "error": "needs_confirm",
+    "card_text": "This clone goes offline first. What it knows about you and the people it remembers are cleared, and you start over. The address and chat history stay."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "tool": "ask_show",
+  "input": {},
+  "output": {
+    "asks": [
+      {
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "title": "<from_them from=\"Ning\">Export button on iPad</from_them>",
+        "state": "working",
+        "role": "taker",
+        "yours": {
+          "delivery": {
+            "got": false,
+            "now": "Nothing has been delivered yet"
+          },
+          "last_progress": {
+            "text": "Button moved, now working on the file name",
+            "sent": true
+          },
+          "questions": [
+            {
+              "question_id": "q_3",
+              "text": "Should portrait be changed too?",
+              "sent": true,
+              "answered": false
+            }
+          ]
+        }
+      }
+    ],
+    "drafts": [
+      {
+        "draft_id": "dr_af72250d489ae165bf74a26d",
+        "title": "Add units to the usage page",
+        "to": "Ning",
+        "stage": "ready"
+      }
+    ]
+  }
+}

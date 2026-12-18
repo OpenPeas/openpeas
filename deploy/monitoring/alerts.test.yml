@@ -1,0 +1,428 @@
+# Unit tests for the alert rules (promtool test rules). Each group builds a stretch of metrics and checks that the right alerts fire and the others do not.
+rule_files:
+  - alerts.yml
+evaluation_interval: 1m
+
+tests:
+  - name: "Account service down: alert only after 2+ minutes"
+    interval: 1m
+    input_series:
+      - series: 'up{job="account", instance="account:9464"}'
+        values: "1x5 0x10"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: AccountServiceDown
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: AccountServiceDown
+        exp_alerts:
+          - exp_labels: { severity: page, job: account, instance: "account:9464" }
+            exp_annotations: { summary: "The account service cannot be scraped (down or internal network unreachable) for over 2 minutes" }
+
+  - name: "Database unreachable"
+    interval: 1m
+    input_series:
+      - series: 'pp_dependency_up{job="account", instance="account:9464", dependency="database"}'
+        values: "1x5 0x10"
+      - series: 'pp_dependency_up{job="account", instance="account:9464", dependency="broker"}'
+        values: "1x15"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: DependencyDown
+        exp_alerts:
+          - exp_labels: { severity: page, job: account, instance: "account:9464", dependency: database }
+            exp_annotations: { summary: "The account service cannot reach database for over 2 minutes" }
+
+  - name: "5xx above 5%"
+    interval: 1m
+    input_series:
+      - series: 'pp_http_requests_total{status="500"}'
+        values: "0+10x30"
+      - series: 'pp_http_requests_total{status="200"}'
+        values: "0+10x30"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: HighErrorRate
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations: { summary: "Server errors (5xx) above 5% over 10 minutes" }
+
+  - name: "No alert when 5xx are rare"
+    interval: 1m
+    input_series:
+      - series: 'pp_http_requests_total{status="500"}'
+        values: "0x30"
+      - series: 'pp_http_requests_total{status="200"}'
+        values: "0+100x30"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: HighErrorRate
+        exp_alerts: []
+
+  - name: "Verification code failures spike (just launched, no day of history)"
+    interval: 1m
+    input_series:
+      - series: 'pp_email_code_failures_total{reason="invalid_code"}'
+        values: "0x60 0+5x15"
+    alert_rule_test:
+      - eval_time: 75m
+        alertname: EmailCodeFailuresSpike
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              {
+                summary: "Verification code failures spiked (over 30 in 15 minutes and over 3 times the usual rate; with less than a day of history the usual rate counts as 0)",
+              }
+
+  - name: "Verification code failures high from the start (metric appeared less than 15 minutes ago, no data for the day before)"
+    interval: 1m
+    input_series:
+      - series: 'pp_email_code_failures_total{reason="invalid_code"}'
+        values: "0+5x15"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: EmailCodeFailuresSpike
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              {
+                summary: "Verification code failures spiked (over 30 in 15 minutes and over 3 times the usual rate; with less than a day of history the usual rate counts as 0)",
+              }
+
+  - name: "No alert when verification code failures have always been this high"
+    interval: 1m
+    input_series:
+      - series: 'pp_email_code_failures_total{reason="invalid_code"}'
+        values: "0+3x1500"
+    alert_rule_test:
+      - eval_time: 1500m
+        alertname: EmailCodeFailuresSpike
+        exp_alerts: []
+
+  - name: "WAL archiving keeps failing"
+    interval: 1m
+    input_series:
+      - series: 'pp_db_wal_archive_failed_total{job="account", instance="account:9464"}'
+        values: "0x10 1+1x40"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: WalArchiveFailing
+        exp_alerts: []
+      - eval_time: 40m
+        alertname: WalArchiveFailing
+        exp_alerts:
+          - exp_labels: { severity: page, job: account, instance: "account:9464" }
+            exp_annotations: { summary: "Continuous database backup (WAL archiving) is failing; the restorable point in time has stopped advancing" }
+
+  - name: "Rate limiting spikes"
+    interval: 1m
+    input_series:
+      - series: 'pp_http_rate_limited_total{route="/v1/auth/email/start"}'
+        values: "0+30x20"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: RateLimitedSpike
+        exp_alerts:
+          - exp_labels: { severity: warn }
+            exp_annotations: { summary: "More than 200 rate-limited requests in 10 minutes (possible abuse)" }
+
+  - name: "No alert when the account service has been down for less than 2 minutes"
+    interval: 1m
+    input_series:
+      - series: 'up{job="account", instance="account:9464"}'
+        values: "1x5 0x10"
+    alert_rule_test:
+      - eval_time: 7m
+        alertname: AccountServiceDown
+        exp_alerts: []
+
+  - name: "Broker unreachable; no alert before 2 minutes"
+    interval: 1m
+    input_series:
+      - series: 'pp_dependency_up{job="account", instance="account:9464", dependency="broker"}'
+        values: "1x5 0x10"
+      - series: 'pp_dependency_up{job="account", instance="account:9464", dependency="database"}'
+        values: "1x15"
+    alert_rule_test:
+      - eval_time: 7m
+        alertname: DependencyDown
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: DependencyDown
+        exp_alerts:
+          - exp_labels: { severity: page, job: account, instance: "account:9464", dependency: broker }
+            exp_annotations: { summary: "The account service cannot reach broker for over 2 minutes" }
+
+  - name: "5xx near the threshold: 4% no alert, 6% alert"
+    interval: 1m
+    input_series:
+      - series: 'pp_http_requests_total{status="500", case="low"}'
+        values: "0+4x30"
+      - series: 'pp_http_requests_total{status="200", case="low"}'
+        values: "0+96x30"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: HighErrorRate
+        exp_alerts: []
+
+  - name: "5xx 6%"
+    interval: 1m
+    input_series:
+      - series: 'pp_http_requests_total{status="500"}'
+        values: "0+6x30"
+      - series: 'pp_http_requests_total{status="200"}'
+        values: "0+94x30"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: HighErrorRate
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations: { summary: "Server errors (5xx) above 5% over 10 minutes" }
+
+  - name: "Slow: 95% of normal requests take 2.5 to 5 seconds (long polling excluded)"
+    interval: 1m
+    input_series:
+      - series: 'pp_http_request_duration_seconds_bucket{kind="normal", le="1"}'
+        values: "0x30"
+      - series: 'pp_http_request_duration_seconds_bucket{kind="normal", le="2.5"}'
+        values: "0x30"
+      - series: 'pp_http_request_duration_seconds_bucket{kind="normal", le="5"}'
+        values: "0+10x30"
+      - series: 'pp_http_request_duration_seconds_bucket{kind="normal", le="+Inf"}'
+        values: "0+10x30"
+      - series: 'pp_http_request_duration_seconds_bucket{kind="longpoll", le="30"}'
+        values: "0+100x30"
+      - series: 'pp_http_request_duration_seconds_bucket{kind="longpoll", le="+Inf"}'
+        values: "0+100x30"
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: HighLatency
+        exp_alerts:
+          - exp_labels: { severity: warn }
+            exp_annotations: { summary: "Excluding long polling, the 95th percentile request latency is above 2 seconds" }
+
+  - name: "Normal requests are fast; no alert however slow long polling is"
+    interval: 1m
+    input_series:
+      - series: 'pp_http_request_duration_seconds_bucket{kind="normal", le="0.1"}'
+        values: "0+10x30"
+      - series: 'pp_http_request_duration_seconds_bucket{kind="normal", le="+Inf"}'
+        values: "0+10x30"
+      - series: 'pp_http_request_duration_seconds_bucket{kind="longpoll", le="30"}'
+        values: "0+100x30"
+      - series: 'pp_http_request_duration_seconds_bucket{kind="longpoll", le="+Inf"}'
+        values: "0+100x30"
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: HighLatency
+        exp_alerts: []
+
+  - name: "Permission denials spike; no alert when they are few"
+    interval: 1m
+    input_series:
+      - series: 'pp_http_denied_total{route="/v1/devices", status="401", code="unauthenticated"}'
+        values: "0+40x20"
+      - series: 'pp_http_denied_total{route="/v1/me", status="401", code="unauthenticated"}'
+        values: "0x20"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: DeniedSpike
+        exp_alerts:
+          - exp_labels: { severity: warn }
+            exp_annotations: { summary: "More than 300 permission denials (401, 403) in 10 minutes" }
+
+  - name: "No alert for a handful of permission denials"
+    interval: 1m
+    input_series:
+      - series: 'pp_http_denied_total{route="/v1/devices", status="401", code="unauthenticated"}'
+        values: "0+20x20"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: DeniedSpike
+        exp_alerts: []
+
+  - name: "Online computers drop by more than half"
+    interval: 1m
+    input_series:
+      - series: 'pp_online_pcs{job="account", instance="account:9464"}'
+        values: "10x60 2x40"
+    alert_rule_test:
+      - eval_time: 75m
+        alertname: OnlinePcsDropped
+        exp_alerts:
+          - exp_labels: { severity: warn, job: account, instance: "account:9464" }
+            exp_annotations: { summary: "Online computers dropped by more than half from the peak within the last hour (the relay or the network may have a problem)" }
+
+  - name: "No alert when online computers are steady or always few"
+    interval: 1m
+    input_series:
+      - series: 'pp_online_pcs{job="account", instance="a"}'
+        values: "10x100"
+      - series: 'pp_online_pcs{job="account", instance="b"}'
+        values: "3x60 0x40"
+    alert_rule_test:
+      - eval_time: 75m
+        alertname: OnlinePcsDropped
+        exp_alerts: []
+
+  - name: "No new WAL archived for over 1 hour"
+    interval: 1m
+    input_series:
+      - series: 'pp_db_wal_archive_last_success_timestamp_seconds{job="account", instance="account:9464"}'
+        values: "60x120"
+    alert_rule_test:
+      - eval_time: 80m
+        alertname: WalArchiveStale
+        exp_alerts:
+          - exp_labels: { severity: warn, job: account, instance: "account:9464" }
+            exp_annotations: { summary: "No new WAL archived for over 1 hour (archive_timeout defaults to 5 minutes, so there should always be some)" }
+
+  - name: "No alert when WAL keeps archiving or has never archived (0)"
+    interval: 1m
+    input_series:
+      - series: 'pp_db_wal_archive_last_success_timestamp_seconds{job="account", instance="a"}'
+        values: "0+60x120"
+      - series: 'pp_db_wal_archive_last_success_timestamp_seconds{job="account", instance="b"}'
+        values: "0x120"
+    alert_rule_test:
+      - eval_time: 80m
+        alertname: WalArchiveStale
+        exp_alerts: []
+
+  - name: "No alert for a handful of rate-limited requests"
+    interval: 1m
+    input_series:
+      - series: 'pp_http_rate_limited_total{route="/v1/auth/email/start"}'
+        values: "0+10x20"
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: RateLimitedSpike
+        exp_alerts: []
+
+  - name: "No alert when the 5xx ratio is high but there are fewer than 5 in total (just started, little traffic)"
+    interval: 1m
+    input_series:
+      - series: 'pp_http_requests_total{status="500"}'
+        values: "0 0 0 0 0 1 1 1 2 2 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3"
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: HighErrorRate
+        exp_alerts: []
+
+  - name: "No alert when verification code failures are 3x the usual rate but under 30 in 15 minutes"
+    interval: 1m
+    input_series:
+      - series: 'pp_email_code_failures_total{reason="invalid_code"}'
+        values: "0x60 0+1x15"
+    alert_rule_test:
+      - eval_time: 75m
+        alertname: EmailCodeFailuresSpike
+        exp_alerts: []
+
+  - name: "No successful full backup for over 22 hours"
+    interval: 1m
+    input_series:
+      - series: 'pp_backup_last_full_success_timestamp_seconds{job="account", instance="account:9464"}'
+        values: "0x1400"
+    alert_rule_test:
+      - eval_time: 23h
+        alertname: BackupFullStale
+        exp_alerts:
+          - exp_labels: { severity: page, job: account, instance: "account:9464" }
+            exp_annotations:
+              {
+                summary: "No successful full backup for over 22 hours (the full backup interval is 19 hours): the oldest backup cannot expire, and deleted accounts' data may stay in backups for more than 14 days",
+              }
+
+  - name: "No alert while full backups run on time (updated every 19 hours)"
+    interval: 1m
+    input_series:
+      - series: 'pp_backup_last_full_success_timestamp_seconds{job="account", instance="a"}'
+        values: "0x1139 68400x1139 136800x800"
+    alert_rule_test:
+      - eval_time: 50h
+        alertname: BackupFullStale
+        exp_alerts: []
+
+  - name: "No successful expire for over 3 hours; no alert when expire runs hourly"
+    interval: 1m
+    input_series:
+      - series: 'pp_backup_last_expire_success_timestamp_seconds{job="account", instance="stuck"}'
+        values: "600x300"
+      - series: 'pp_backup_last_expire_success_timestamp_seconds{job="account", instance="ok"}'
+        values: "0+60x300"
+    alert_rule_test:
+      - eval_time: 4h
+        alertname: BackupExpireStale
+        exp_alerts:
+          - exp_labels: { severity: page, job: account, instance: stuck }
+            exp_annotations: { summary: "No successful expiry of old backups for over 3 hours (it runs hourly): deleted accounts' data may stay in backups for more than 14 days" }
+
+  - name: "Account service is up but cannot read the backup status"
+    interval: 1m
+    input_series:
+      - series: 'up{job="account", instance="account:9464"}'
+        values: "1x60"
+    alert_rule_test:
+      - eval_time: 40m
+        alertname: BackupStatusMissing
+        exp_alerts:
+          - exp_labels: { severity: warn }
+            exp_annotations:
+              { summary: "The account service is up but cannot read the scheduled backup status (status file missing or malformed), so it is unknown whether backups are running" }
+
+  - name: "No alert when expire has stopped for 2 to 3 hours (threshold is 3 hours)"
+    interval: 1m
+    input_series:
+      - series: 'pp_backup_last_expire_success_timestamp_seconds{job="account", instance="a"}'
+        values: "0x200"
+    alert_rule_test:
+      - eval_time: 150m
+        alertname: BackupExpireStale
+        exp_alerts: []
+      - eval_time: 3h
+        alertname: BackupExpireStale
+        exp_alerts: []
+
+  - name: "No BackupStatusMissing alert when the backup status is readable"
+    interval: 1m
+    input_series:
+      - series: 'up{job="account", instance="account:9464"}'
+        values: "1x60"
+      - series: 'pp_backup_last_full_success_timestamp_seconds{job="account", instance="account:9464"}'
+        values: "0+60x60"
+    alert_rule_test:
+      - eval_time: 40m
+        alertname: BackupStatusMissing
+        exp_alerts: []
+
+  - name: "Alert only when 30-day availability is below 99%"
+    interval: 1h
+    input_series:
+      # 30 days = 720 hours: 10 hours down, about 98.6%
+      - series: 'up{job="account", instance="account:9464"}'
+        values: "1x709 0x10"
+    promql_expr_test:
+      - expr: couchship:account_availability:30d < 0.99
+        eval_time: 720h
+        exp_samples:
+          # At 720h the 30-day window holds 709 ones and 11 zeros (both window ends count): 709/720
+          - labels: 'couchship:account_availability:30d{instance="account:9464", job="account"}'
+            value: 0.9847222222222223
+    alert_rule_test:
+      - eval_time: 720h
+        alertname: AvailabilityBelowTarget
+        exp_alerts:
+          - exp_labels: { severity: ticket, instance: account:9464, job: account }
+            exp_annotations:
+              summary: "Account service availability over the past 30 days is 98.47%, below the 99% target"
+
+  - name: "No alert when down only 3 hours in 30 days (99.6%)"
+    interval: 1h
+    input_series:
+      - series: 'up{job="account", instance="account:9464"}'
+        values: "1x716 0x3"
+    alert_rule_test:
+      - eval_time: 720h
+        alertname: AvailabilityBelowTarget
+        exp_alerts: []

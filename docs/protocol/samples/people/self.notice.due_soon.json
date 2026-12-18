@@ -1,0 +1,14 @@
+{
+  "type": "self.notice",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "notice_id": "nt_2b7f0c9e1d4a6b3c8e5f0a12",
+  "kind": "due_soon",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "peer": "a_ff572c28f6c8bb8b94058dac",
+  "title": "Export button on iPad",
+  "line": "\"Export button on iPad\" is due tomorrow, and Li Qin is still working on it",
+  "buttons": [
+    "Take a look"
+  ]
+}

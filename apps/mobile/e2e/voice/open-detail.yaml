@@ -1,0 +1,24 @@
+# Voice walkthrough: open the task detail for "relay disconnect resend" (the simulated computer's t1 in scripts/dev-fake-pc.ts).
+# First tap "Allow" on its card in Pane, and then the bottom of the task detail is the message box, not the decision bar.
+appId: com.contrarian.couchship
+---
+- launchApp:
+    arguments:
+      AppleLanguages: "(en)"
+- extendedWaitUntil:
+    visible: "Computer online"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "node chaos.mjs.*"
+    commands:
+      - tapOn: "Allow"
+- tapOn: "Tasks"
+- scrollUntilVisible:
+    element: "Relay reconnect retry"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Relay reconnect retry"
+- extendedWaitUntil:
+    visible: "Conversation" # TODO: stale text, check
+    timeout: 20000

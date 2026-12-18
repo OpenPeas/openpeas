@@ -1,0 +1,57 @@
+{
+  "type": "daily.batch",
+  "schema": 1,
+  "device_id": "d_7f3a9c1e",
+  "created_at": "2026-11-06T07:02:14+08:00",
+  "batch_id": "b_01J9ZK3Q8M",
+  "revision": 41,
+  "day": "2026-11-06",
+  "status": "ok",
+  "valid_until": "2026-11-06T23:59:59+08:00",
+  "source": {
+    "generated_at": "2026-11-06T07:02:14+08:00",
+    "windows_read": 9,
+    "windows_empty": 2,
+    "verified": "partial"
+  },
+  "suggestions": [
+    {
+      "item_id": "s_2026-11-06_01",
+      "stable_key": "brand-studio-ad-first-night",
+      "rank": 1,
+      "title": "How many orders did the new checkout retry save on its first night live",
+      "detail": "Starting from the failed-payment step, see how many orders paid after a retry and how many were still abandoned.",
+      "basis": [
+        { "text": "Checkout retry went live early this morning (live version checked)", "verified": true },
+        { "text": "Since 10-31 the old version had 16 failed payments, none of them retried", "verified": true }
+      ],
+      "action_kind": "look_only",
+      "project_key": "p_9c21d4",
+      "task_ref": { "branch": "feature/checkout-retry" },
+      "cost_note": "Reads data only, costs nothing",
+      "requires_human": false
+    },
+    {
+      "item_id": "s_2026-11-06_02",
+      "stable_key": "notify-six-refunded-users",
+      "rank": 2,
+      "title": "Reply by email to the 6 test users who reported the sync problem on 11-02",
+      "basis": [{ "text": "On 11-02 we said we would tell these 6 people once it was fixed; the fix was merged on 11-03, and the notes still say \"not replied\"", "verified": false }],
+      "action_kind": "cannot_help",
+      "requires_human": true
+    }
+  ],
+  "revisit": [
+    {
+      "item_id": "r_2026-11-06_01",
+      "stable_key": "check-short-drama-funnel-week-one",
+      "due_day": "2026-11-06",
+      "title": "Check conversion in the first week of the new signup flow",
+      "note": "Went live 10-30; we said to let it run a week or two before looking",
+      "source_quote": null,
+      "project_key": "p_9c21d4"
+    }
+  ],
+  "skipped_notes": ["Dark-mode icon: the window is still moving, leave it out for now"],
+  "notice": null
+}

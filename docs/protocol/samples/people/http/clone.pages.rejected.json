@@ -1,0 +1,25 @@
+{
+  "error": {
+    "code": "page_check_failed",
+    "message": "The page contains outgoing URLs or references external resources; The page tries to store data in the browser, which is not possible here",
+    "request_id": "r_df45f6dcf342d8d1b06682ef"
+  },
+  "reasons": [
+    "external_url",
+    "storage"
+  ],
+  "details": [
+    {
+      "reason": "external_url",
+      "say": "The page contains outgoing URLs or references external resources",
+      "fix": "Put all fonts, images, styles and scripts inside this one page, use data: URLs or SVG for images; include no links or URLs; do not use <link>; <a> may only use href=\"#...\"",
+      "at": "<img src=\"https://example.com/a.png\">"
+    },
+    {
+      "reason": "storage",
+      "say": "The page tries to store data in the browser, which is not possible here",
+      "fix": "Do not use localStorage, sessionStorage, cookies or indexedDB; keep things like a high score in variables",
+      "at": "localstorage.setitem('best',n)"
+    }
+  ]
+}

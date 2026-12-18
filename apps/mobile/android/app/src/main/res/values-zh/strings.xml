@@ -1,0 +1,11 @@
+<resources>
+    <string name="push_channel_name">通知</string>
+    <!-- Channels for contact push notifications (PushService.kt), one per kind -->
+    <string name="people_channel_msg">联系人的话</string>
+    <string name="people_channel_request">加联系人的请求</string>
+    <string name="people_channel_decide">等你定的事</string>
+    <string name="people_channel_event">托付的事有进展</string>
+    <string name="people_default_msg">你有一条新消息</string>
+    <string name="people_default_decide">有件事等你定</string>
+    <string name="people_default_event">有件事有新进展</string>
+</resources>

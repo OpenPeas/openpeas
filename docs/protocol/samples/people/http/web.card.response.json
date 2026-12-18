@@ -1,0 +1,23 @@
+{
+  "name": "ning.dev",
+  "display_name": "Ning",
+  "one_liner": "Builds apps, hikes on weekends",
+  "avatar_url": "/u/ning.dev/avatar",
+  "online": true,
+  "approval_required": true,
+  "accept_files": true,
+  "ready": true,
+  "can_help": [
+    "Answer how the little ledger works and what it costs",
+    "Send the product intro and price list",
+    "Pin down the features you want and hand them to Ning"
+  ],
+  "clone_name": "Little Ning",
+  "login": {
+    "email": true,
+    "apple": false,
+    "google": false,
+    "nonce_origin": "https://api.couchship.com"
+  },
+  "terms_version": 2
+}

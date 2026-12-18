@@ -1,0 +1,64 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": false,
+    "screen": "question",
+    "color": 0.8,
+    "thinking": false,
+    "trouble": null,
+    "left_out": [],
+    "can_back": true,
+    "can_next": false,
+    "question": {
+      "id": "q_15",
+      "kind": "work_what",
+      "above": {
+        "kind": "lets_work",
+        "text": "",
+        "words": []
+      },
+      "title": "What do you mainly do?",
+      "sub": "Tapping moves straight on to the next question.",
+      "tag": "",
+      "pick": "one",
+      "options": [
+        {
+          "title": "Self-employed",
+          "title_key": "",
+          "sub": "Running a shop or a company",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Employed",
+          "title_key": "",
+          "sub": "Working at a company or organisation",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Freelance",
+          "title_key": "",
+          "sub": "Self-employed, paid per job",
+          "sub_key": "",
+          "args": []
+        }
+      ],
+      "picked": [],
+      "chosen": null,
+      "wrote": "",
+      "skipped": false,
+      "can_skip": true,
+      "can_write": true,
+      "can_reroll": false,
+      "fallback": false,
+      "key": "",
+      "projects": "offer",
+      "title_key": "work_what",
+      "sub_key": "sub.one",
+      "args": []
+    },
+    "here": "q_15",
+    "without": []
+  }
+}

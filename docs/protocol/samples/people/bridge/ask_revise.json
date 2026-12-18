@@ -1,0 +1,28 @@
+{
+  "tool": "ask_revise",
+  "input": {
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "said": "Change item 3 to keep for 7 days and make a new version",
+    "items": [
+      {
+        "item_id": "it_1",
+        "text": "The export button is also visible in the iPad two-column layout",
+        "level": "must"
+      },
+      {
+        "item_id": "it_2",
+        "text": "Exported file names include the date",
+        "level": "must"
+      },
+      {
+        "item_id": "it_3",
+        "text": "Keep old data for 7 days",
+        "level": "nice"
+      }
+    ]
+  },
+  "output": {
+    "draft_id": "dr_5e8a1c3f7b2d9e0a4c6f1b83",
+    "changed": 1
+  }
+}

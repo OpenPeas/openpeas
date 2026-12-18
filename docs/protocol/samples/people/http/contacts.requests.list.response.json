@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "request_id": "req_19f1064b619d49d35392eac7",
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "from_email": "li@example.com",
+      "via": "email",
+      "card": {
+        "name": "Li Qin",
+        "avatar_jpeg_b64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2Q=="
+      },
+      "created_ms": 1796912047120
+    },
+    {
+      "request_id": "req_6fc63565247226593c49a36e",
+      "from_account": "a_1ac3c2999c4f2c7cc9a5aa63",
+      "from_email": "wang@example.com",
+      "via": "public_link",
+      "note": "Our shop wants a mini program where customers can book a time themselves",
+      "public_profile": {
+        "display_name": "Wang Yi",
+        "avatar_url": "/u/wangyi.shop/avatar"
+      },
+      "created_ms": 1796912048120
+    }
+  ]
+}

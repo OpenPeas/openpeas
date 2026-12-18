@@ -1,0 +1,36 @@
+# C10: sign in on the simulator (skipped when the keychain already has a sign-in) and paste the core's pairing code. Variables come from ../simulator.ts (EMAIL, PASSWORD, CODE).
+appId: com.contrarian.couchship
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Sign in with email|Connect your computer"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Sign in with email"
+    commands:
+      - tapOn:
+          below: "Email"
+      - inputText: ${EMAIL}
+      - tapOn: "Sign in with email" # closes the keyboard (hideKeyboard does not work on RN inputs)
+      - tapOn:
+          below: "Password"
+          leftOf: "Show"
+      - inputText: ${PASSWORD}
+      - tapOn: "Sign in with email"
+      - tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Connect with this code"
+    timeout: 30000
+- takeScreenshot: 01-connect
+- tapOn:
+    below: "Dev only.*"
+- inputText: ${CODE}
+- tapOn: "Connect your computer"
+- tapOn: "Connect with this code"
+- extendedWaitUntil:
+    visible: "Connected"
+    timeout: 30000
+- takeScreenshot: 01b-connected
+- tapOn: "Not now" # no notifications for now (the simulator has no push)

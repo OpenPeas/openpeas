@@ -1,0 +1,47 @@
+# Words that must not appear in public names. Same source as the mobile profanity filter (apps/mobile/src/people/moderation/words.ts, Latin-script lines only, keeping those that can show up in names). Intentionally contains words from several languages: it exists to block them.
+# A name is refused if it contains the word after stripping . _ - . Short words that would wrongly hit normal names (ass, dick, cock, rape, kys; dickson, peacock, grapefan are fine names)
+# get a "=" prefix: they only match when the whole name, or one segment split on . _ - , equals the word.
+fuck
+motherf
+bullshit
+shithead
+asshole
+bitch
+=shit
+=cunt
+=dick
+=cock
+=pussy
+=slut
+whore
+nigger
+nigga
+faggot
+=retard
+=rape
+rapist
+porn
+=nudes
+killyourself
+=kys
+hitler
+=nazi
+=nazis
+heilhitler
+childporn
+pedophile
+terrorist
+putain
+connard
+connasse
+salope
+encule
+=pute
+=merde
+=puta
+=puto
+pendejo
+gilipollas
+=mierda
+=verga
+maricon

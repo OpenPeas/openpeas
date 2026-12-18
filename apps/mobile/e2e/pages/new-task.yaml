@@ -1,0 +1,44 @@
+# New task (cases NT-*). Simulated computer dev-fake-pc.ts: projects couchship (git), research (not git), site, old-demo (folder no longer exists).
+# Covers: NT-A15 NT-V11 NT-S3 NT-V9 NT-A1 NT-S1 NT-S2 NT-A2 NT-A3 NT-A11 NT-V6 NT-A5 NT-A13 NT-V7 NT-A14 NT-A10 NT-A6 NT-S4 NT-V12
+# Not covered yet: NT-A4 NT-A7 NT-A8 NT-A9 NT-A12 NT-A15~NT-A17 NT-S5 (needs a simulated untrusted project) NT-S6 NT-S7~NT-S9 NT-V1~NT-V5 NT-V8 NT-V10 NT-V13
+appId: ${APP_ID}
+---
+- runFlow: ../common/start.yaml
+- tapOn: "New task"
+# [NT-V11] Lists only folders used on the computer; there is no place to type a path
+- assertVisible: "Only lists folders used on the computer. To add others, add them in OpenPeas on the computer." # TODO: stale text, check
+- assertVisible: "Folder no longer exists"
+# [NT-S3] [NT-V9] A project without version history (not git)
+- assertVisible: "No version history, can’t use Worktree · .*" # TODO: stale text, check
+# [NT-A1] [NT-S1] Pick a project -> the message page; with nothing typed it cannot be sent
+- tapOn: "couchship"
+- assertVisible: "Your message"
+# [NT-A2] [NT-A3] [NT-A11] [NT-V6] The permission capsule defaults to "Ask me every time"; [NT-A15] "Worktree" defaults to on (formerly "Work in a copy"), [NT-A14] plan-first defaults to off
+- assertVisible: "Ask me each time"
+- assertVisible: "Worktree"
+- assertVisible: "Plan first"
+# [NT-A5] [NT-A13] [NT-V7] Choosing official auto requires agreeing first; after agreeing, "plan first" cannot be turned on
+- tapOn: "Ask me each time"
+- tapOn: "Official auto"
+- runFlow:
+    when:
+      visible: "Accept.*" # TODO: stale text, check
+    commands:
+      - tapOn: "Accept.*" # TODO: stale text, check
+- tapOn: "Plan first"
+- assertVisible: "Can’t use|Off" # TODO: stale text, check
+- tapOn: "Official auto"
+- tapOn: "Ask me each time"
+# [NT-S2] [NT-A10] Cancel after typing: asks "Don't send?", then keep typing
+- inputText: "Add a stress test for relay reconnect retry"
+- tapOn: "Cancel"
+- assertVisible: "Discard this message?" # TODO: stale text, check
+- tapOn: "Keep writing" # TODO: stale text, check
+# [NT-A14] Plan-first switch
+- tapOn: "Plan first"
+# [NT-A6] [NT-S4] [NT-V12] Send it: starting -> goes to the new task detail, first line marked "Sent from phone"
+- tapOn: "Send"
+- assertVisible: "Your computer is starting this task|Starting…"
+- extendedWaitUntil:
+    visible: "Sent from phone · .*" # TODO: stale text, check
+    timeout: 20000

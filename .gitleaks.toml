@@ -1,0 +1,29 @@
+# Default gitleaks rules, plus one for paths into someone's home folder.
+# Names of unrelated internal projects are not listed here (that would publish them):
+# put them one per line in .git/info/internal-words, which never leaves the machine.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "home-folder-path"
+description = "Absolute path into a person's home folder"
+regex = '''/(Users|home)/[A-Za-z0-9._-]+/'''
+
+# macOS's shared folder (/Users/Shared) belongs to no one.
+[[allowlists]]
+description = "macOS shared folder, not a person's home"
+regexTarget = "match"
+regexes = ['''^/Users/Shared/$''']
+
+# CocoaPods writes a SHA-1 checksum per pod in Podfile.lock; "RNKeychain: <hex>" looks like a key to the generic rule.
+# Only that exact line shape is allowed (a path allowlist would make gitleaks skip the whole file).
+[[allowlists]]
+description = "CocoaPods checksum of the keychain pod"
+regexTarget = "line"
+regexes = ['''^\s+RNKeychain: [0-9a-f]{40}$''']
+
+# A fixed UUID used as an Idempotency-Key in a test; it's not a secret.
+[[allowlists]]
+description = "Idempotency-Key UUID in the account service tests"
+regexTarget = "line"
+regexes = ['''^\s+const key = '0f8fad5b-d9cb-469f-a165-70867728950e';?$''']  # the formatter dropped the semicolon

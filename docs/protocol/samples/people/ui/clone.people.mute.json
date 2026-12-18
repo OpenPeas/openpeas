@@ -1,0 +1,5 @@
+{
+  "type": "clone.people.mute",
+  "visitor_ref": "vr_2",
+  "muted": true
+}

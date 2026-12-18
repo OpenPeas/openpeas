@@ -1,0 +1,17 @@
+# Things the docs say should exist but are not built yet; this flow fails. Each time one is fixed, that step turns green.
+# A group of "daily suggestions" on the "Me" home (what time each day, read Claude's memory, turn off)
+# When the computer is offline there is also an offline notice at the top of "Me" (simulated computer --sleep-at 20)
+# "Me > Account" can link another sign-in method
+# After turning off push, it says plainly "syncs only while the app is open" (deny the notification permission first)
+appId: ${APP_ID}
+---
+- runFlow: ../common/start.yaml
+- tapOn: "Me"
+- assertVisible: "Daily suggestions" # TODO: stale text, check
+- assertVisible: ".*only.*open.*sync.*" # TODO: stale text, check
+- tapOn: "Account"
+- assertVisible: ".*linked.*" # TODO: stale text, check
+- back
+- extendedWaitUntil:
+    visible: "Computer offline · since .*"
+    timeout: 60000

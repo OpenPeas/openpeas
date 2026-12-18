@@ -1,0 +1,11 @@
+{
+  "type": "task.detail.request",
+  "schema": 1,
+  "device_id": "d_phone_4b20",
+  "created_at": "2026-11-10T08:24:00.000Z",
+  "task_id": "t_41b0",
+  "append": true,
+  "live": true,
+  "seq": 7,
+  "caps": ["parts", "waiting"]
+}

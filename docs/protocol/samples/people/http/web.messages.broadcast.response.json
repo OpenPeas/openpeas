@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "seq": 13,
+      "from": "owner",
+      "text": "I'm traveling next week, so replies will be a bit slower.",
+      "broadcast": true,
+      "server_ms": 1796912047188
+    },
+    {
+      "seq": 14,
+      "from": "system",
+      "event": "no_broadcast",
+      "server_ms": 1796912050188
+    }
+  ],
+  "more": false,
+  "state": "open",
+  "online": true,
+  "over_quota": false
+}

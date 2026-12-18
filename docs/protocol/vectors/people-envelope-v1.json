@@ -1,0 +1,219 @@
+{
+  "note": "Fixed test data, not real keys (every key is hard-coded bytes). How the envelopes, signatures, device lists, 6-digit check and claim numbers between people are computed: see docs/protocol-people.md sections 2 and 3 and architecture-people 4.6. The test bench tests/e2e/static/people-vectors.test.ts and the desktop core crates/crypto/tests/people_vectors.rs both check against this file; the phone tests its envelopes against it too. Seal with the exact bytes of plain_json and the given nonce: the body and sig must match this file byte for byte; the JSON you get from opening the envelope must equal plain_json.",
+  "accounts": {
+    "alice": "a_111111111111111111111111",
+    "bob": "a_222222222222222222222222"
+  },
+  "devices": {
+    "alice_phone": {
+      "device_id": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+      "box_priv": "ChEYHyYtNDtCSVBXXmVsc3qBiI+WnaSrsrnAx87V3OM=",
+      "box_pub": "B6WORzYoAPRntEKSeNareI+qy5FqkBnkd1+6HMiaZR8=",
+      "sign_priv": "CxIZICcuNTxDSlFYX2ZtdHuCiZCXnqWss7rByM/W3eQ=",
+      "sign_pub": "14W0lYPuc2xmz1Xch0dPTzN8lxv8PWnLoeIeZ3Y2U68=",
+      "key_id": "CBehQHk0dJ6Z"
+    },
+    "alice_pc": {
+      "device_id": "d_a2a2a2a2a2a2a2a2a2a2a2a2",
+      "box_priv": "FBsiKTA3PkVMU1phaG92fYSLkpmgp661vMPK0djf5u0=",
+      "box_pub": "/+gRDWgwGSQXnLDaM1ogjVYqhmpPMXccC6NWKES+URQ=",
+      "sign_priv": "FRwjKjE4P0ZNVFtiaXB3foWMk5qhqK+2vcTL0tng5+4=",
+      "sign_pub": "/WsnOVfCd7OeXWk/Kjzb1wSqmmtERZJUqXyBaUNlPbE=",
+      "key_id": "Ep480BcgIjDV"
+    },
+    "bob_phone": {
+      "device_id": "d_b1b1b1b1b1b1b1b1b1b1b1b1",
+      "box_priv": "HiUsMzpBSE9WXWRrcnmAh46VnKOqsbi/xs3U2+Lp8Pc=",
+      "box_pub": "DJl3mk7pltfY76xQgDTdEj87xRXdQIdSlKkZ13ku+GY=",
+      "sign_priv": "HyYtNDtCSVBXXmVsc3qBiI+WnaSrsrnAx87V3OPq8fg=",
+      "sign_pub": "C9NqXXwlhxk4a38wfaOQRnXj/d9JmBjRdQl6Qj073M8=",
+      "key_id": "l9354NQLV_lb"
+    }
+  },
+  "envelopes": [
+    {
+      "name": "Li Ming's phone to Wang Yi's phone: one sentence",
+      "from": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+      "to": "d_b1b1b1b1b1b1b1b1b1b1b1b1",
+      "plain_json": "{\"type\":\"chat.say\",\"schema\":1,\"created_at\":\"2026-12-10T14:14:07.000Z\",\"text\":\"Café at seven? Bring that \\\"draft\\\" \\\\ and emoji 🌱\",\"by\":\"human\"}",
+      "envelope": {
+        "msg_id": "m_616161616161616161616161",
+        "kind": "chat",
+        "from_account": "a_111111111111111111111111",
+        "from_device": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+        "to_account": "a_222222222222222222222222",
+        "to_device": "d_b1b1b1b1b1b1b1b1b1b1b1b1",
+        "sent_at": "2026-12-10T14:14:07.120Z",
+        "dev_seq": 1,
+        "v": 1,
+        "key_id": "l9354NQLV_lb",
+        "nonce": "YWhvdn2Ei5KZoKeu",
+        "body": "X+xa2FQo036gWHlm1oKsNu+mCoXBRjFx8aq5CWHBGIRarTtQ0Sprl4lFDoup7SiH0Zt62xQ8B2UUYDO1Hs0ChFrpZKULZiXQ5rbqvbNXuQAzMXKM9j1gVSTCEpMpg+8cg2cPky6L7k0YIIor3m3LBF8VPHBMQzeVXEIkCMVdX9FP7KADBZ7tPu9SeIjFtBtf/ZpkzkSRJau0AFOA4GxI1Fovdg==",
+        "sig": "tVkBi9C9/NylarJPrdyJ4DqBKmtmjM4C0CqBioT7JLaLI59e9ouGhoPDHIKzoyMnkAYJ0+RAtaCiue1uNVxhBA=="
+      },
+      "nonce_hex": "61686f767d848b9299a0a7ae"
+    },
+    {
+      "name": "The same sentence copied to Li Ming's own computer",
+      "from": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+      "to": "d_a2a2a2a2a2a2a2a2a2a2a2a2",
+      "plain_json": "{\"type\":\"chat.say\",\"schema\":1,\"created_at\":\"2026-12-10T14:14:07.000Z\",\"text\":\"Café at seven? Bring that \\\"draft\\\" \\\\ and emoji 🌱\",\"by\":\"human\"}",
+      "envelope": {
+        "msg_id": "m_626262626262626262626262",
+        "kind": "chat",
+        "from_account": "a_111111111111111111111111",
+        "from_device": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+        "to_account": "a_222222222222222222222222",
+        "to_device": "d_a2a2a2a2a2a2a2a2a2a2a2a2",
+        "sent_at": "2026-12-10T14:14:07.120Z",
+        "dev_seq": 1,
+        "v": 1,
+        "key_id": "Ep480BcgIjDV",
+        "nonce": "Ymlwd36FjJOaoaiv",
+        "body": "gkaF5bEdKDp7/cwdVlV1t6oOMhSe+wqkTMjoYcS9/+IK5a2RltOwDVDGYfgDpuQjCHqg0Ppu9nehi8fH/Uo45QIy5oVQU5BUmgpUcNPMbZro/04MPao7UtG4GFD7eKMdAWQAnuafzNUpGPoSfu5Z4bvcjXmMqOQM0FlHCW2YaOHOrOJKazf1EqFgFQ0zIhbI5su/Yj7XIcT6XKjVn2Ivb8J7FA==",
+        "sig": "etzBmL1SUO0xNCunhCRCt6oZ1IBxVZGFBySVYM+nI3kKQ12HAanF/PiJWiZg3ilcvxDeNArxsIK3YnSRLfwICQ=="
+      },
+      "nonce_hex": "626970777e858c939aa1a8af"
+    },
+    {
+      "name": "Li Ming's computer to his own phone: self.pc.active",
+      "from": "d_a2a2a2a2a2a2a2a2a2a2a2a2",
+      "to": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+      "plain_json": "{\"type\":\"self.pc.active\",\"schema\":1,\"created_at\":\"2026-12-10T14:10:00.000Z\",\"device_id\":\"d_a2a2a2a2a2a2a2a2a2a2a2a2\",\"last_active_at\":\"2026-12-10T14:09:30.000Z\"}",
+      "envelope": {
+        "msg_id": "m_636363636363636363636363",
+        "kind": "self",
+        "from_account": "a_111111111111111111111111",
+        "from_device": "d_a2a2a2a2a2a2a2a2a2a2a2a2",
+        "to_account": "a_111111111111111111111111",
+        "to_device": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+        "sent_at": "2026-12-10T14:14:07.120Z",
+        "dev_seq": 7,
+        "v": 1,
+        "key_id": "CBehQHk0dJ6Z",
+        "nonce": "Y2pxeH+GjZSboqmw",
+        "body": "ZW748hoyIEW2TreJziqcjM18Uikyz5pZQZiVrzGjUiU0EhByHuWeaq/8W+aPty6aLQW7VbiLfT7CA+VqB5gVrVhwnF0YeFX8nak4CwcXLJou+S6vpxQGMzn8hBXnDJtkl85PtB02au7PFTWCJmBgZoM4I6YzOy6uAwbFc7PMkGTyWb/xelwsDd5zi1ilnYebyy6QipWVnNFGWT3iLmr5oIlX12yOKZsWNBP/x3NWm2bA",
+        "sig": "WlmDfX/dBuNkYTGbHaEYGwSnHQGzLcyTqw6r4riK+UREo9CfYQrI3BiuvG/ilFsPBw+bZiVVJTHB1zdwWpGbCg=="
+      },
+      "nonce_hex": "636a71787f868d949ba2a9b0"
+    }
+  ],
+  "refuse": [
+    {
+      "name": "kind says ask, plaintext is chat.say",
+      "from": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+      "to": "d_b1b1b1b1b1b1b1b1b1b1b1b1",
+      "envelope": {
+        "msg_id": "m_646464646464646464646464",
+        "kind": "ask",
+        "from_account": "a_111111111111111111111111",
+        "from_device": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+        "to_account": "a_222222222222222222222222",
+        "to_device": "d_b1b1b1b1b1b1b1b1b1b1b1b1",
+        "sent_at": "2026-12-10T14:14:07.120Z",
+        "dev_seq": 2,
+        "v": 1,
+        "key_id": "l9354NQLV_lb",
+        "nonce": "ZGtyeYCHjpWco6qx",
+        "body": "2eeGb58dA9Ezr3Y2uJKI6Cu51Fgcottjjl18t5Dj5xeCFj7JilGls3A7fS7qCTJFL0+g98eP9CzvyoKvmuuV9vhp15E/qTXr+/5DUO/OyXPMFeVeoLQorzWbhOsx/n/yZwKTNjZg8YiGEeYIMO3F7p1eU/xTG5wX1i7SI8JJP+WYFy/affpBxuDbI028s5OEOxxjRtLZBKGcDUozJT1r36CbUw==",
+        "sig": "uD4jF4BIr/yFqW6iayqvQu747jSxzKwY7gpeKk7SAU2o4ADPtQa78Zp6+nnBPIeUnqwo7Qc6S7FYrxvP+EirAQ=="
+      },
+      "code": "kind_mismatch"
+    },
+    {
+      "name": "First one with dev_seq changed",
+      "from": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+      "to": "d_b1b1b1b1b1b1b1b1b1b1b1b1",
+      "envelope": {
+        "msg_id": "m_616161616161616161616161",
+        "kind": "chat",
+        "from_account": "a_111111111111111111111111",
+        "from_device": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+        "to_account": "a_222222222222222222222222",
+        "to_device": "d_b1b1b1b1b1b1b1b1b1b1b1b1",
+        "sent_at": "2026-12-10T14:14:07.120Z",
+        "dev_seq": 2,
+        "v": 1,
+        "key_id": "l9354NQLV_lb",
+        "nonce": "YWhvdn2Ei5KZoKeu",
+        "body": "X+xa2FQo036gWHlm1oKsNu+mCoXBRjFx8aq5CWHBGIRarTtQ0Sprl4lFDoup7SiH0Zt62xQ8B2UUYDO1Hs0ChFrpZKULZiXQ5rbqvbNXuQAzMXKM9j1gVSTCEpMpg+8cg2cPky6L7k0YIIor3m3LBF8VPHBMQzeVXEIkCMVdX9FP7KADBZ7tPu9SeIjFtBtf/ZpkzkSRJau0AFOA4GxI1Fovdg==",
+        "sig": "tVkBi9C9/NylarJPrdyJ4DqBKmtmjM4C0CqBioT7JLaLI59e9ouGhoPDHIKzoyMnkAYJ0+RAtaCiue1uNVxhBA=="
+      },
+      "code": "bad_sig"
+    },
+    {
+      "name": "First one handed to Li Ming's computer to open (the key is not its)",
+      "from": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+      "to": "d_a2a2a2a2a2a2a2a2a2a2a2a2",
+      "envelope": {
+        "msg_id": "m_616161616161616161616161",
+        "kind": "chat",
+        "from_account": "a_111111111111111111111111",
+        "from_device": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+        "to_account": "a_222222222222222222222222",
+        "to_device": "d_b1b1b1b1b1b1b1b1b1b1b1b1",
+        "sent_at": "2026-12-10T14:14:07.120Z",
+        "dev_seq": 1,
+        "v": 1,
+        "key_id": "l9354NQLV_lb",
+        "nonce": "YWhvdn2Ei5KZoKeu",
+        "body": "X+xa2FQo036gWHlm1oKsNu+mCoXBRjFx8aq5CWHBGIRarTtQ0Sprl4lFDoup7SiH0Zt62xQ8B2UUYDO1Hs0ChFrpZKULZiXQ5rbqvbNXuQAzMXKM9j1gVSTCEpMpg+8cg2cPky6L7k0YIIor3m3LBF8VPHBMQzeVXEIkCMVdX9FP7KADBZ7tPu9SeIjFtBtf/ZpkzkSRJau0AFOA4GxI1Fovdg==",
+        "sig": "tVkBi9C9/NylarJPrdyJ4DqBKmtmjM4C0CqBioT7JLaLI59e9ouGhoPDHIKzoyMnkAYJ0+RAtaCiue1uNVxhBA=="
+      },
+      "code": "wrong_key"
+    }
+  ],
+  "device_list": {
+    "account_sign_priv": "KC82PURLUllgZ251fIOKkZifpq20u8LJ0Nfe5ezz+gE=",
+    "account_fpr": "311473f1f2bdecfee2c644e1a05de773",
+    "canonical": "{\"account_id\":\"a_111111111111111111111111\",\"account_sign_pub\":\"b8PTb+nGNsB8McIi4NAN49694kSML3QW7WMXOzP4O6c=\",\"devices\":[{\"added_at\":\"2026-12-10T13:00:00.000Z\",\"box_pub\":\"B6WORzYoAPRntEKSeNareI+qy5FqkBnkd1+6HMiaZR8=\",\"caps\":[\"people/1\",\"ask/1\"],\"device_id\":\"d_a1a1a1a1a1a1a1a1a1a1a1a1\",\"kind\":\"phone\",\"name\":\"Li Ming's iPhone\",\"sign_pub\":\"14W0lYPuc2xmz1Xch0dPTzN8lxv8PWnLoeIeZ3Y2U68=\"},{\"added_at\":\"2026-12-10T14:00:00.000Z\",\"box_pub\":\"/+gRDWgwGSQXnLDaM1ogjVYqhmpPMXccC6NWKES+URQ=\",\"caps\":[\"people/1\",\"ask/1\"],\"device_id\":\"d_a2a2a2a2a2a2a2a2a2a2a2a2\",\"kind\":\"pc\",\"name\":\"MacBook \\\"Work\\\"\",\"sign_pub\":\"/WsnOVfCd7OeXWk/Kjzb1wSqmmtERZJUqXyBaUNlPbE=\"}],\"issued_at\":\"2026-12-10T14:00:00.000Z\",\"schema\":1,\"type\":\"device_list\",\"version\":3}",
+    "signed": {
+      "type": "device_list",
+      "schema": 1,
+      "account_id": "a_111111111111111111111111",
+      "version": 3,
+      "issued_at": "2026-12-10T14:00:00.000Z",
+      "account_sign_pub": "b8PTb+nGNsB8McIi4NAN49694kSML3QW7WMXOzP4O6c=",
+      "devices": [
+        {
+          "device_id": "d_a1a1a1a1a1a1a1a1a1a1a1a1",
+          "kind": "phone",
+          "name": "Li Ming's iPhone",
+          "box_pub": "B6WORzYoAPRntEKSeNareI+qy5FqkBnkd1+6HMiaZR8=",
+          "sign_pub": "14W0lYPuc2xmz1Xch0dPTzN8lxv8PWnLoeIeZ3Y2U68=",
+          "caps": [
+            "people/1",
+            "ask/1"
+          ],
+          "added_at": "2026-12-10T13:00:00.000Z"
+        },
+        {
+          "device_id": "d_a2a2a2a2a2a2a2a2a2a2a2a2",
+          "kind": "pc",
+          "name": "MacBook \"Work\"",
+          "box_pub": "/+gRDWgwGSQXnLDaM1ogjVYqhmpPMXccC6NWKES+URQ=",
+          "sign_pub": "/WsnOVfCd7OeXWk/Kjzb1wSqmmtERZJUqXyBaUNlPbE=",
+          "caps": [
+            "people/1",
+            "ask/1"
+          ],
+          "added_at": "2026-12-10T14:00:00.000Z"
+        }
+      ],
+      "sig": "wGoxvhT9dxarlJ0woPyS8/8JSjP58ZmMUzC485FHqRN+41iT+7i3Qb4nE4IA2tBdSJLqKp8fIx7uIfm9wxJZBw=="
+    }
+  },
+  "join": {
+    "box_pub": "DJl3mk7pltfY76xQgDTdEj87xRXdQIdSlKkZ13ku+GY=",
+    "sign_pub": "C9NqXXwlhxk4a38wfaOQRnXj/d9JmBjRdQl6Qj073M8=",
+    "nonce_a": "PENKUVhfZm10e4KJkJeepayzusHIz9bd5Ovy+QAHDhU=",
+    "nonce_b": "Rk1UW2JpcHd+hYyTmqGor7a9xMvS2eDn7vX8AwoRGB8=",
+    "commit": "fc26b538c303a3eae5bd562ea499086cec9d2743179e53b88b7ad987692f724a",
+    "code": "112753"
+  },
+  "ask_ref": {
+    "claim_hmac": "MjlAR05VXGNqcXh/ho2Um6KpsLe+xczT2uHo7/b9BAs=",
+    "ask_id": "ask_cccccccccccccccccccccccc",
+    "ask_ref": "f2bf67013408a5023286e0091606b257"
+  }
+}

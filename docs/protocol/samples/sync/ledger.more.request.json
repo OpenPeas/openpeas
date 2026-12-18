@@ -1,0 +1,9 @@
+{
+  "type": "ledger.more.request",
+  "schema": 1,
+  "device_id": "d_phone_4b20",
+  "created_at": "2026-12-04T08:20:00.500Z",
+  "epoch": "k3j9x2ab",
+  "version": 42,
+  "caps": ["parts", "waiting"]
+}

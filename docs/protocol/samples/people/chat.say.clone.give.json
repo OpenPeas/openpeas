@@ -1,0 +1,18 @@
+{
+  "type": "chat.say",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "text": "Sent you \"product-intro.pdf\".",
+  "files": [
+    {
+      "blob_id": "b_8c3ec1f75283ab90768c7d97",
+      "file_key": "base64(32-byte file key)",
+      "sha256": "hex(64)",
+      "mime": "application/pdf",
+      "size": 482113,
+      "name": "product-intro.pdf"
+    }
+  ],
+  "by": "clone",
+  "reply_to": "m_4b1a5f1f1f2e4d3c9a8b7c6d"
+}

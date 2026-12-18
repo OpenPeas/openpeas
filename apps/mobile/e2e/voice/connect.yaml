@@ -1,0 +1,21 @@
+# Voice walkthrough: when already signed in and stopped at "Connect your computer", paste the simulated computer's code to connect (variable CODE).
+appId: com.contrarian.couchship
+---
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now" # the system asks whether to save the password
+- tapOn:
+    below: "Dev only.*"
+- inputText: ${CODE}
+- tapOn: "Connect your computer"
+- tapOn: "Connect with this code"
+- extendedWaitUntil:
+    visible: "Connected"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Not now"
+    commands:
+      - tapOn: "Not now"

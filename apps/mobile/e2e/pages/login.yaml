@@ -1,0 +1,56 @@
+# Sign in, sign up, forgot password (cases LG-*). Needs the dev-stack (the verification code is read from the outbox and passed with -e CODE6).
+# Covers: LG-V1 LG-V5 LG-A2 LG-S1 LG-A3 LG-V6 LG-A4 LG-S4 LG-A10 LG-A11 LG-V8 LG-A12 LG-A7 LG-A8 LG-A13
+# Not covered yet: LG-A5 LG-A6 (Apple and Google official accounts are blocked externally; whether the buttons are present is checked by screenshot walkthrough per LG-V2~V4) LG-A9 LG-A14 LG-S2 LG-S3 LG-S5~LG-S18 LG-V7 LG-V9~LG-V13
+appId: ${APP_ID}
+env:
+  LANG_ARG: "(en)"
+---
+- launchApp:
+    clearState: true
+    arguments:
+      AppleLanguages: ${LANG_ARG}
+# [LG-V1] First launch, not signed in: the sign-in page
+- extendedWaitUntil:
+    visible: "Sign in with email"
+    timeout: 30000
+- tapOn: "Sign in with email"
+# [LG-V5] With the two fields not filled in, "Sign in" cannot be tapped
+- tapOn: "Sign in"
+- assertVisible: "Sign in with email|Sign in"
+# [LG-A2] [LG-S1] Wrong password; tapping "Sign in" twice sends only once (only one error appears)
+- tapOn:
+    below: "Email"
+- inputText: ${EMAIL}
+- tapOn:
+    below: "Password"
+- inputText: "not-the-password-1"
+- tapOn: "Sign in"
+- tapOn: "Sign in"
+- assertVisible: "Wrong email or password."
+# [LG-A3] Forgot password carries over the email already entered
+- tapOn: "Forgot password"
+- assertVisible: ${EMAIL}
+- back
+# [LG-A4] [LG-S4] Sign up for a new account: password too common
+- tapOn: "Create account"
+- assertVisible: "An OpenPeas account. It has nothing to do with your Claude account."
+- tapOn:
+    below: "Choose a password|Password"
+- eraseText: 80
+- inputText: "12345678"
+- tapOn: "Next"
+- assertVisible: ".*too common.*"
+# [LG-A10] [LG-A11] [LG-V8] Sign-up next step -> verification code page; 60-second countdown; auto-submits when 6 digits are entered
+- eraseText: 80
+- inputText: "couchship-launch-${PASSWORD}"
+- tapOn: "Next"
+- assertVisible: "Enter Code"
+- assertVisible: "Resend \\(.*s\\)"
+# [LG-A12] Resend only works when the countdown reaches 0 (use -e WAIT60=1 to wait it out)
+# [LG-A13] Go back to change the email
+- tapOn: "Back"
+- back
+# [LG-A7] [LG-A8] Privacy and open source, privacy policy, terms of use
+- tapOn: "Privacy & open source ›"
+- assertVisible: "OpenPeas is free and open source."
+- tapOn: "OK"

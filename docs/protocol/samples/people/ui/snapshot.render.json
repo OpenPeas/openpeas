@@ -1,0 +1,8 @@
+{
+  "event": "snapshot.render",
+  "request_id": "sr_1",
+  "html": "<!doctype html><html>… (an unfinished page whose ending was filled in and that passed the local check)</html>",
+  "width": 720,
+  "javascript": false,
+  "max_bytes": 409600
+}

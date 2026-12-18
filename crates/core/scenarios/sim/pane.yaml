@@ -1,0 +1,23 @@
+# C10: after pairing, look at the Pane (computer and cards), the task list and a task, one screenshot each.
+appId: com.contrarian.couchship
+---
+- extendedWaitUntil:
+    visible: "Computer online" # with one computer the Pane shows no computer name
+    timeout: 60000
+- extendedWaitUntil:
+    visible: ".*${MARK}.*"
+    timeout: 120000
+- assertVisible: ".*Run: (?!要).*" # zh-ok: a command card's title is the description Claude wrote, not the core's old hard-coded Chinese one
+- takeScreenshot: 02-pane-card
+- tapOn: "Tasks"
+- extendedWaitUntil:
+    visible: ".*pp-c10-work.*"
+    timeout: 30000
+- takeScreenshot: 03-tasks
+- tapOn: ".*pp-c10-work.*"
+- extendedWaitUntil:
+    visible: ".*${MARK}.*"
+    timeout: 30000
+- takeScreenshot: 04-task-detail
+- tapOn: "Allow"
+- takeScreenshot: 05-after-allow

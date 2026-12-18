@@ -1,0 +1,26 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": true,
+    "screen": "address",
+    "color": 1.0,
+    "thinking": false,
+    "trouble": null,
+    "left_out": [],
+    "can_back": true,
+    "can_next": false,
+    "question": null,
+    "address": {
+      "ideas": [
+        "zhouning",
+        "ning.zhou",
+        "zhou-ning",
+        "ning_zhou"
+      ],
+      "looking": false,
+      "id_on_phone": false
+    },
+    "here": "address",
+    "without": []
+  }
+}

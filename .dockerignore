@@ -1,0 +1,9 @@
+# Used only by services/account/Dockerfile, whose build context is the repo root (it needs the admin pages in apps/admin/public):
+# exclude everything, then add back only what the image needs, so the whole repo is not sent to Docker
+*
+!services/account/package.json
+!services/account/package-lock.json
+!services/account/src
+!services/account/scripts
+!services/account/migrations
+!apps/admin/public

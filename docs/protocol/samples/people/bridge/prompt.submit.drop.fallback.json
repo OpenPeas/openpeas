@@ -1,0 +1,9 @@
+{
+  "event": "prompt.submit",
+  "prompt": "@李琴 第 3 条改成留 7 天",
+  "core": "not running / error / timed out with no reply",
+  "reply": {
+    "drop": true,
+    "notice": "这句是给李琴的，没发出去，CouchShip 好了再发"
+  }
+}

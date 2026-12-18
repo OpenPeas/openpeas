@@ -1,0 +1,12 @@
+{
+  "type": "ask.run.result",
+  "schema": 1,
+  "device_id": "d_db4ac7ee437e573cbbeb458c",
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "req_msg_id": "m_9f8e7d6c5b4a39281706f5e4",
+  "what": "retry",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "outcome": "quota",
+  "card_text": "Quota used up. Will keep reading once it resets.",
+  "resets_at": "2026-12-10T19:00:00.000Z"
+}

@@ -1,0 +1,38 @@
+{
+  "_doc": "Developer jargon that must not appear in UI text. `zh` words are matched literally (case-sensitive) against the Chinese translations; `en` entries are case-insensitive regular expressions. `allow` maps a string key to the reason it may use a listed word; a key ending in * is a prefix. Mac keys are the keys in apps/desktop/mac/strings/*.py; phone keys are dotted paths in apps/mobile/src/i18n/locales/*.json. \"merge\" and \"main\" are allowed (\"Merge into main\" is understood); \"branch\" is not. \"API\" and \"worktree\" are allowed (cost is shown as \"API-equivalent cost\", and Worktree matches the Claude app).",
+  "_zh": "zh-ok: Chinese jargon to look for in the Chinese translations", "zh": ["分支", "提交", "发版", "部署", "git", "Git", "GIT", "仓库", "token", "Token", "插件", "钩子", "PR", "commit", "branch", "hook", "plugin", "repo", "核心", "正式代码", "存档"],
+  "en": [
+    "\\bbranch(es)?\\b",
+    "\\bcommit(s|ted|ting)?\\b",
+    "\\bmain (branch|code)\\b",
+    "\\(main\\)",
+    "\\brepo(s|sitory|sitories)?\\b",
+    "\\bgit\\b",
+    "\\btokens?\\b",
+    "\\bplug-?ins?\\b",
+    "\\bhooks?\\b",
+    "\\bPRs?\\b",
+    "\\bpull requests?\\b",
+    "\\bdeploy(s|ed|ing|ment)?\\b",
+    "\\brebas(e|ed|ing)\\b",
+    "\\bstash(ed|es)?\\b"
+  ],
+  "allow": {
+    "mac": {
+      "auto.base.reset_hard": "Quotes the raw command git reset --hard among the commands Auto-approve always asks about, for people who read commands; plain words come first",
+      "auto.base.clean": "Same as above: the raw command git clean -fd",
+      "auto.base.force_push": "Same as above: the raw command git push --force, after the plain-words description",
+      "auto.base.git_alias": "Same as above: a git alias defined inside the command; there is no plainer word, and it only appears among the commands that are always asked about",
+      "auto.base.write_git": "Same as above: .git in parentheses is the folder's real name, after the plain words \"the version history itself\"",
+      "auto.tooBroad": "Same as above: example raw commands (git, npm) when adding an Auto-approve rule"
+    },
+    "mobile": {
+      "auto.base.reset_hard": "Same rule and wording as the Mac key. Quotes the raw command git reset --hard among the commands Auto-approve always asks about, for people who read commands; plain words come first",
+      "auto.base.clean": "Same rule and wording as the Mac key. Same as above: the raw command git clean -fd",
+      "auto.base.force_push": "Same rule and wording as the Mac key. Same as above: the raw command git push --force, after the plain-words description",
+      "auto.base.git_alias": "Same rule and wording as the Mac key. Same as above: a git alias defined inside the command; there is no plainer word, and it only appears among the commands that are always asked about",
+      "auto.base.write_git": "Same rule and wording as the Mac key. Same as above: .git in parentheses is the folder's real name, after the plain words \"the version history itself\"",
+      "rules.tooBroad": "Hint when adding a rule on the Auto-approve rules page; git and npm are raw command names, and only people who read commands open that page"
+    }
+  }
+}

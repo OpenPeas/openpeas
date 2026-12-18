@@ -1,0 +1,57 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+require_relative './patch_rn'
+
+platform :ios, min_ios_version_supported
+# The camera component ships location code by default (to write the location into photos). We do not use location; if it stays in, the package must carry a location usage description, and without one App Store Connect fails the build (90683).
+$VCEnableLocation = false
+prepare_react_native_project!
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+target 'CouchShip' do
+  config = use_native_modules!
+  patch_rn_async_native_errors(config[:reactNativePath])
+  patch_rn_ime_underline(config[:reactNativePath])
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  post_install do |installer|
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+
+    # RN 0.82 bundles fmt 11.0.2, which does not compile with Xcode 27's clang 21
+    # (consteval format strings). Build fmt as C++17 until RN ships a newer fmt.
+    installer.pods_project.targets.each do |target|
+      if target.name == 'fmt'
+        target.build_configurations.each do |config|
+          config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
+        end
+      end
+      # Some pods ship a deployment target that is too low (e.g. 12.4 for RNSVG, 13.4 for RNCAsyncStorage), which Xcode 27 rejects; raise it to iOS 15.
+      target.build_configurations.each do |config|
+        current = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+        if current && Gem::Version.new(current) < Gem::Version.new('15.0')
+          config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+        end
+      end
+    end
+  end
+end

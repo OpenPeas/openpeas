@@ -1,0 +1,29 @@
+# Choosing the model and thinking depth (cases MF-*). The simulated computer t1 reports Opus 5.5 · medium.
+# Covers: MF-A1 MF-S1 MF-A2 MF-A4 MF-A5 MF-S6 MF-V6
+# Not covered yet: MF-A3 MF-A6 MF-S2~MF-S5 MF-S7 MF-S8 MF-V1~MF-V5 (need a real window) MF-V7 (screenshot walkthrough)
+appId: ${APP_ID}
+---
+- runFlow: ../common/start.yaml
+- tapOn: "Tasks"
+- tapOn: "Relay reconnect retry"
+# [MF-A1] [MF-S1] The bottom right of the message box shows the current model and depth (a capsule before 2026-11-25); tapping opens a sheet
+- tapOn: "Model Opus 5.5 Medium" # TODO: stale text, check
+- assertVisible: "Which model for this task" # TODO: stale text, check
+- assertVisible: "Only changes this task, not the default settings on the computer" # TODO: stale text, check
+- assertVisible: "Effort"
+# [MF-A2] Pick a depth; it takes effect immediately and one more line appears in the conversation
+- tapOn: "High"
+- extendedWaitUntil:
+    visible: "Switched to .* · effort High from phone · .*"
+    timeout: 10000
+- back
+- back
+# [MF-A4] [MF-A5] Model at the bottom right of the new-task message box: both are defaults
+- tapOn: "Pane"
+- tapOn: "New task"
+- tapOn: "couchship"
+- tapOn: "Model Default model" # TODO: stale text, check
+- assertVisible: "Only for this task. Higher effort is slower and adds to your usage."
+- back
+- tapOn: "Cancel"
+# [MF-S6] [MF-V6] When the computer is offline the sheet is greyed out (use dev-fake-pc --sleep-at to put it to sleep)

@@ -1,0 +1,80 @@
+"""What can be dragged in the panel. `at` is the line as it stands in the source, {} the number dragged, {*} any other
+number; `times`: how many places it stands in (they go together); `on`: the screens it shows on, none: all."""
+P, A, Q, B, T, O = ("CloneSetup%s.swift" % x for x in ("Page", "Parts", "Question", "About", "Trial", "Poster"))
+
+FIRST, ASK, CARDS = ["01", "02", "38"], ["03", "04", "05", "06", "07", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "25", "3"], ["03", "04", "05", "06", "07", "13", "14", "15", "17", "18", "36"]
+CHIPS, TONES = ["09", "16"], ["11", "19"]
+
+
+def k(group, name, file, at, lo, hi, step=1, on=(), times=1, kind="number", again=False):
+    return dict(id=f"{group}/{name}", group=group, name=name, file=file, at=at, min=lo, max=hi, step=step, on=list(on), times=times, kind=kind, again=again)
+
+
+FACE = FIRST + ASK + ["08", "22", "23"]
+KNOBS = [
+    k("Avatar", "Size (first two screens)", P, 'case nil, "hello": {}\n', 80, 260, on=FIRST),
+    k("Avatar", "Size (almost done)", P, 'case "know": {}\n        default: {*}', 60, 220, on=["22"]),
+    k("Avatar", "Size", P, "default: {}\n        }\n    }\n\n    /// Every choice", 50, 180, on=ASK + ["08", "23"]),
+    k("Avatar", "Distance from window top", P, 'case "tone", "tone_work", "does", "price": {*}\n            default: {}', 0, 160, on=ASK),
+    k("Avatar", "Asleep fade", A, ".opacity(look.asleep ? {} : 1)", 0, 1, 0.01, on=["01", "38"]),
+    k("Avatar", "Asleep blur", A, ".blur(radius: look.asleep ? d * {} : 0)", 0, 0.1, 0.001, on=["01", "38"]),
+    k("Breathing", "Seconds per breath", A, "x.duration = {}", 0.5, 6, 0.1, on=FACE, again=True),
+    k("Breathing", "Swell scale", A, "_ s: CGFloat = {})", 1, 1.2, 0.005, on=FACE, again=True),
+    k("Breathing", "Shadow opacity (inhale)", A, '("shadowOpacity", {*}, {})', 0, 0.6, 0.01, on=FACE, again=True),
+    k("Breathing", "Shadow radius (inhale)", A, '("shadowRadius", {*}, {})', 0, 80, on=FACE, again=True),
+    k("Motion", "Wake color seconds", A, ".easeOut(duration: look.asleep ? {*} : {})", 0.1, 6, 0.1, on=FACE),
+    k("Motion", "Screen change seconds", A, "Animation.smooth(duration: {}, extraBounce: {*})", 0.05, 2, 0.05),
+    k("Motion", "Screen change bounce", A, "Animation.smooth(duration: {*}, extraBounce: {})", 0, 0.6, 0.02),
+    k("Motion", "Question rise offset", Q, ".offset(y: Motion.reduce ? 0 : {})", 0, 120, on=ASK + ["08"]),
+    k("Motion", "First line delay", P, "track: {*}).accessibilityAddTraits(.isHeader), {})", 0, 5, 0.1, on=["02"]),
+    k("Motion", "Second line delay", P, ".foregroundStyle(Color.csSecondary), {})", 0, 5, 0.1, on=["02"]),
+    k("Motion", "Button delay", P, "tap: go), {})", 0, 6, 0.1, on=["02"]),
+    k("Motion", "Rise seconds per line", P, ".easeOut(duration: {}).delay(after), value: up)", 0.1, 3, 0.1, on=["02"]),
+    k("Motion", "Rise height per line", P, ".offset(y: up ? 0 : {})", 0, 80, on=["02"]),
+    k("Motion", "Poster appear seconds", O, "{*}, {*}, {*}, {*}, duration: {})", 0.1, 3, 0.1, on=["26", "39"]),
+    k("Title", "Font size", P, 'L("clone.wakeTitle")).wake({}, ', 20, 72, on=["01", "38"]),
+    k("Title", "Font size ", P, 'L("clone.hello")).wake({}, ', 20, 72, on=["02"]),
+    k("Title", "Distance from avatar", P, "track: {*}).padding(.top, {}).accessibilityAddTraits(.isHeader)", 0, 140, on=["01", "38"]),
+    k("Title", "Distance from avatar ", P, "track: {*}).accessibilityAddTraits(.isHeader), {*}).padding(.top, {})", 0, 140, on=["02"]),
+    k("Title", "Question font size", P, ".wake(big ? {*} : {}, big ? {*} : {*}, .semibold", 18, 60, on=ASK),
+    k("Title", "Question line height", P, ".wake(big ? {*} : {*}, big ? {*} : {}, .semibold", 20, 80, on=ASK),
+    k("Title", "Question distance from avatar", P, ".padding(.top, big ? gap : tight > 0 ? (above == nil ? {*} : {*}) : above == nil ? {} : {*})", 0, 120, on=ASK),
+    k("Subtitle", "Font size", P, 'L("clone.wakeSub")).wake({}, ', 11, 30, on=["01", "38"]),
+    k("Subtitle", "Font size ", P, 'L("clone.helloSub"))).wake({}, ', 11, 30, on=["02"]),
+    k("Subtitle", "Font size (under question)", P, ".wake(big ? {*} : {}, big ? {*} : {*}).foregroundStyle", 11, 30, on=ASK),
+    k("Subtitle", "Distance from question", P, "var subGap: CGFloat = {}", 0, 50, on=ASK),
+    k("Button", "Height", A, "var kind: Kind = .orange\n    var height: CGFloat = {}", 28, 90),
+    k("Button", "Font size", A, "var height: CGFloat = {*}\n    var font: CGFloat = {}\n    var pad: CGFloat = {*}\n    var least", 11, 30),
+    k("Button", "Side padding", A, "pad: wide ? {*} : {}, least", 8, 80, on=ASK + ["08", "22", "23", "24"]),
+    k("Button", "Side padding ", A, "pad: wide ? {} : {*}, least", 8, 100, on=FIRST),
+    k("Opening lines", "Seconds between lines", P, "let after = {*} + Double(i) * {}\n", 0.1, 4, 0.1, on=["01", "38"]),
+    k("Opening lines", "Light-up seconds", P, ".easeOut(duration: {}).delay(after), value: lit)", 0.1, 3, 0.1, on=["01", "38"]),
+    k("Opening lines", "Unlit fade", P, ".opacity(lit ? 1 : {})\n                        .animation(.easeOut", 0, 1, 0.02, on=["01", "38"]),
+    k("Opening lines", "Font size", P, 'L("clone.can." + what)).wake({}, ', 16, 48, on=["01", "38"]),
+    k("Opening lines", "Line spacing", P, "VStack(alignment: .leading, spacing: {}) {\n            ForEach", 0, 70, on=["01", "38"]),
+    k("Button", "Distance from text above", P, "wide: true, tap: wake).padding(.top, {})", 0, 120, on=["01", "38"]),
+    k("Button", "Orange (top)", A, "Capsule(style: .circular).fill(LinearGradient(colors: [{}, {*}]", 0, 1, on=(), kind="rgb"),
+    k("Button", "Orange (bottom)", A, "Capsule(style: .circular).fill(LinearGradient(colors: [{*}, {}]", 0, 1, on=(), kind="rgb"),
+    k("Card", "Distance from text above", A, "case .big, .said: {*}\n        default: {}", 0, 120, on=["03", "04", "13", "14", "15", "17", "18", "36"]),
+    k("Card", "Distance from text above (two big)", A, "case .big, .said: {}\n        default: {*}", 0, 120, on=["05", "06", "07"]),
+    k("Card", "Width (two big)", A, "case .big: {}\n        case .word: {*}\n        case .small: {*}\n        case .line(let w)", 160, 440, on=["05", "06"]),
+    k("Card", "Height (two big)", A, "var height: CGFloat {\n        switch self {\n        case .big: {}", 80, 360, on=["05", "06"]),
+    k("Card", "Spacing (two big)", A, "case .big: {}\n        case .line(270): {*}", 0, 80, on=["05", "06"]),
+    k("Card", "Spacing", A, "case .line(270): {*}\n        default: {}", 0, 60, on=["03", "04", "07", "13", "15", "18", "36"]),
+    k("Card", "Corner radius (two big)", A, "case .big: {}\n        case .word, .small: {*}\n        case .line, .said: {*}", 0, 60, on=["05", "06"]),
+    k("Card", "Corner radius", A, "case .word, .small: {}\n        case .line, .said: {*}", 0, 60, on=["03", "04", "36"]),
+    k("Card", "Corner radius ", A, "case .word, .small: {*}\n        case .line, .said: {}", 0, 60, on=["07", "13", "14", "15", "17", "18"]),
+    k("Card", "Shadow radius", A, "y: {*}).shadow(color: Self.ink.opacity({*}), radius: {}, y: {*})", 0, 60, on=CARDS + CHIPS + TONES),
+    k("Card", "Shadow opacity", A, "y: {*}).shadow(color: Self.ink.opacity({}), radius", 0, 0.4, 0.01, on=CARDS + CHIPS + TONES),
+    k("Card", "Selected fill", A, "clonePicked = pair({}, {*})", 0, 1, on=CARDS + CHIPS + TONES, kind="color"),
+    k("Background", "Whole page", A, "clonePage = pair({}, {*})", 0, 1, kind="color"),
+    k("Background", "Gray button", A, "cloneGray = pair({}, {*})", 0, 1, kind="color"),
+    k("Insight", "Line font size", Q, "line: {*})).wake(tight > 1 ? {*} : {}, tight > 1 ? {*} : {*}, .semibold, track: {*})", 16, 50, on=["08"]),
+    k("Insight", "Card width", Q, ".padding(.vertical, tight > 0 ? {*} : {*})\n            .frame(maxWidth: {})", 360, 860, on=["08"]),
+    k("Insight", "Card corner radius", Q, "RoundedRectangle(cornerRadius: {}, style: .continuous).fill(Color.cloneCard).shadow(color: CloneBlock.ink.opacity({*})", 0, 70, on=["08"]),
+    k("About you", "Section spacing", B, "VStack(alignment: .leading, spacing: {}) {\n                    daily", 0, 90, on=["23"]),
+    k("Poster", "Poster left offset", O, ".padding(.leading, {}).padding(.top, {*})\n            words", 0, 300, on=["26", "39"]),
+    k("Poster", "Poster top offset", O, ".padding(.leading, {*}).padding(.top, {})\n            words", 0, 120, on=["26", "39"]),
+    k("Poster", "Poster shadow opacity", O, ".fill(.white).shadow(color: CloneBlock.ink.opacity({}), radius: {*}, y: {*})", 0, 0.6, 0.01, on=["26", "39"]),
+    k("Poster", "Title font size", O, 'L("clone.here")).wake({}, ', 20, 72, on=["26", "39"]),
+]

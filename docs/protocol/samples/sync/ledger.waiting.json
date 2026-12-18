@@ -1,0 +1,11 @@
+{
+  "type": "ledger.waiting",
+  "schema": 1,
+  "device_id": "d_pc_7c1e",
+  "created_at": "2026-12-12T16:30:00.000Z",
+  "epoch": "k3j9x2ab",
+  "version": 42,
+  "cards": ["c_9f2b"],
+  "tasks": ["t_0c11"],
+  "busy": ["t_71be"]
+}

@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "msg_id": "m_b03e103ede9cf2132747e3a2",
+  "kind": "chat",
+  "from_account": "a_a1d89c8988c8ea1479d2fd34",
+  "from_device": "d_db4ac7ee437e573cbbeb458c",
+  "to_account": "a_ff572c28f6c8bb8b94058dac",
+  "to_device": "d_b96b50c0af7fe583124d2ab0",
+  "sent_at": "2026-12-10T14:14:07.120Z",
+  "dev_seq": 412,
+  "key_id": "Q2x1YmVzMnFh",
+  "nonce": "base64(12 bytes)",
+  "body": "base64(AES-256-GCM ciphertext)",
+  "sig": "base64(64-byte Ed25519 signature)"
+}

@@ -1,0 +1,21 @@
+{
+  "_": "Which tier a person counts as right now: the phone (people/clone.ts tierNow) and the computer (ask_take.rs tier_of) both test against this table. awake and online null = not known yet; picked null = never chosen; web = a person who came from the web",
+  "rows": [
+    {"awake": true, "online": true, "picked": null, "key_changed": false, "web": false, "tier": "receive"},
+    {"awake": true, "online": true, "picked": "me", "key_changed": false, "web": false, "tier": "me"},
+    {"awake": true, "online": true, "picked": "receive", "key_changed": false, "web": false, "tier": "receive"},
+    {"awake": true, "online": true, "picked": "receive_work", "key_changed": false, "web": false, "tier": "receive_work"},
+    {"awake": true, "online": true, "picked": "receive_work", "key_changed": true, "web": false, "tier": "receive"},
+    {"awake": true, "online": false, "picked": null, "key_changed": false, "web": false, "tier": "me"},
+    {"awake": false, "online": false, "picked": null, "key_changed": false, "web": false, "tier": "me"},
+    {"awake": true, "online": false, "picked": "receive", "key_changed": false, "web": false, "tier": "me"},
+    {"awake": false, "online": false, "picked": "receive", "key_changed": false, "web": false, "tier": "me"},
+    {"awake": true, "online": false, "picked": "receive_work", "key_changed": false, "web": false, "tier": "me"},
+    {"awake": false, "online": false, "picked": "receive_work", "key_changed": false, "web": false, "tier": "me"},
+    {"awake": null, "online": null, "picked": null, "key_changed": false, "web": false, "tier": "me"},
+    {"awake": null, "online": null, "picked": "receive", "key_changed": false, "web": false, "tier": "receive"},
+    {"awake": true, "online": true, "picked": null, "key_changed": false, "web": true, "tier": "receive"},
+    {"awake": true, "online": false, "picked": null, "key_changed": false, "web": true, "tier": "me"},
+    {"awake": false, "online": false, "picked": null, "key_changed": false, "web": true, "tier": "me"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "clone.setup.answer",
+  "answer": {
+    "question_id": "q_13",
+    "text": "ID card 110101199003071234"
+  },
+  "reply": {
+    "ok": false,
+    "error": "sensitive",
+    "what": [
+      "id_number"
+    ],
+    "card_text": "It looks like an ID number is in there, so I didn't keep it."
+  }
+}

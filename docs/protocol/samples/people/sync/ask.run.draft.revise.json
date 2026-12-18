@@ -1,0 +1,35 @@
+{
+  "type": "ask.run",
+  "schema": 1,
+  "device_id": "d_0e03df48a594f5f1ffc08180",
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "what": "draft",
+  "step": "revise",
+  "draft_id": "dr_af72250d489ae165bf74a26d",
+  "to": "a_ff572c28f6c8bb8b94058dac",
+  "said": "Write dates like 2026-12-10",
+  "brief": {
+    "title": "Export button on iPad",
+    "one_line": "The export button gets squeezed out in iPad two-column view; fix it and add the date",
+    "want": "In iPad landscape two-column view, the export button at the top right of the task page is not visible. Fix it, and put the date in the exported file name.",
+    "items": [
+      {
+        "item_id": "it_1",
+        "text": "The export button is visible in iPad two-column view too",
+        "level": "must"
+      },
+      {
+        "item_id": "it_2",
+        "text": "Exported file names include the date",
+        "level": "must"
+      },
+      {
+        "item_id": "it_3",
+        "text": "Keep old data for 30 days",
+        "level": "nice"
+      }
+    ],
+    "origin_said": "Li Qin, the export button is gone on iPad. Please fix it, put the date in the file name, and keep old data for a month"
+  },
+  "turn": 4
+}

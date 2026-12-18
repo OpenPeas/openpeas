@@ -1,0 +1,45 @@
+# Shared start: launch the app (language LANG_ARG); if not signed in, go through "use my own server": paste the code CODE from the simulated computer (the server in the code is the local dev-stack),
+# sign in with EMAIL/PASSWORD, and after sign-in this computer connects too; finally stop at Pane. The account must exist first (e2e/run-ios.sh does that).
+appId: ${APP_ID}
+env:
+  LANG_ARG: "(en)"
+---
+- launchApp:
+    arguments:
+      AppleLanguages: ${LANG_ARG}
+- extendedWaitUntil:
+    visible: "Sign in with email|Use my own server|Computer online|Computer offline.*"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Use my own server"
+    commands:
+      - tapOn: "Use my own server"
+      - tapOn:
+          below: "Dev only.*"
+      - inputText: ${CODE}
+      - tapOn: "Connect with this code"
+      - extendedWaitUntil:
+          visible: "Sign in"
+          timeout: 20000
+      - tapOn:
+          below: "Email"
+      - eraseText: 80
+      - inputText: ${EMAIL}
+      - tapOn:
+          below: "Password"
+      - inputText: ${PASSWORD}
+      - tapOn: "Sign in"
+- runFlow:
+    when:
+      visible: "Not Now|Later"
+    commands:
+      - tapOn: "Not Now|Later"
+- runFlow:
+    when:
+      visible: "Not now"
+    commands:
+      - tapOn: "Not now"
+- extendedWaitUntil:
+    visible: "Computer online"
+    timeout: 40000

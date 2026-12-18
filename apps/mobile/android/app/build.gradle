@@ -1,0 +1,162 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+// FCM: after creating the Firebase project, put google-services.json in android/app/ (not in git) and the next build includes push; without the file the build works as usual, just no push token
+if (file("google-services.json").exists()) {
+    apply plugin: "com.google.gms.google-services"
+}
+
+import groovy.json.JsonSlurper
+
+// The version comes only from apps/mobile/version.json (the README "Development" section has the rules): version -> versionName, build -> versionCode
+def appVersion = new JsonSlurper().parse(file("../../version.json"))
+
+// Release signing: the upload key (Play App Signing holds the real key). Read from keystore.properties, not in git. Lookup order:
+// the file named by the COUCHSHIP_KEYSTORE_PROPERTIES environment variable -> android/keystore.properties -> ~/.config/couchship/keystore.properties.
+// If none exists, release is not signed (the output is an unsigned build that cannot be uploaded but can be inspected); the debug key is no longer used to sign release.
+def keystorePropsFile = [System.getenv("COUCHSHIP_KEYSTORE_PROPERTIES"), "${rootDir}/keystore.properties", "${System.getProperty("user.home")}/.config/couchship/keystore.properties"]
+    .findAll { it }
+    .collect { new File(it) }
+    .find { it.exists() }
+def keystoreProps = new Properties()
+if (keystorePropsFile != null) keystorePropsFile.withInputStream { keystoreProps.load(it) }
+
+/**
+ * This is the configuration block to customize your React Native Android app.
+ * By default you don't need to apply any configuration, just uncomment the lines you need.
+ */
+react {
+    // Dependencies are installed in the repo root node_modules (pnpm hoisted, .npmrc), not apps/mobile/node_modules: point there as settings.gradle does
+    reactNativeDir = file("../../../../node_modules/react-native")
+    codegenDir = file("../../../../node_modules/@react-native/codegen")
+    cliFile = file("../../../../node_modules/react-native/cli.js")
+    // Release builds compile JS to Hermes bytecode: the compiler is also in the repo root node_modules (the plugin looks in apps/mobile/node_modules by default and does not find it)
+    hermesCommand = "${rootDir}/../../../node_modules/react-native/sdks/hermesc/%OS-BIN%/hermesc"
+
+    /* Folders */
+    //   The root of your project, i.e. where "package.json" lives. Default is '../..'
+    // root = file("../../")
+    //   The folder where the react-native NPM package is. Default is ../../node_modules/react-native
+    // reactNativeDir = file("../../node_modules/react-native")
+    //   The folder where the react-native Codegen package is. Default is ../../node_modules/@react-native/codegen
+    // codegenDir = file("../../node_modules/@react-native/codegen")
+    //   The cli.js file which is the React Native CLI entrypoint. Default is ../../node_modules/react-native/cli.js
+    // cliFile = file("../../node_modules/react-native/cli.js")
+
+    /* Variants */
+    //   The list of variants to that are debuggable. For those we're going to
+    //   skip the bundling of the JS bundle and the assets. By default is just 'debug'.
+    //   If you add flavors like lite, prod, etc. you'll have to list your debuggableVariants.
+    // debuggableVariants = ["liteDebug", "prodDebug"]
+
+    /* Bundling */
+    //   A list containing the node command and its flags. Default is just 'node'.
+    // nodeExecutableAndArgs = ["node"]
+    //
+    //   The command to run when bundling. By default is 'bundle'
+    // bundleCommand = "ram-bundle"
+    //
+    //   The path to the CLI configuration file. Default is empty.
+    // bundleConfig = file(../rn-cli.config.js)
+    //
+    //   The name of the generated asset file containing your JS bundle
+    // bundleAssetName = "MyApplication.android.bundle"
+    //
+    //   The entry file for bundle generation. Default is 'index.android.js' or 'index.js'
+    // entryFile = file("../js/MyApplication.android.js")
+    //
+    //   A list of extra flags to pass to the 'bundle' commands.
+    //   See https://github.com/react-native-community/cli/blob/main/docs/commands.md#bundle
+    // extraPackagerArgs = []
+
+    /* Hermes Commands */
+    //   The hermes compiler command to run. By default it is 'hermesc'
+    // hermesCommand = "$rootDir/my-custom-hermesc/bin/hermesc"
+    //
+    //   The list of flags to pass to the Hermes compiler. By default is "-O", "-output-source-map"
+    // hermesFlags = ["-O", "-output-source-map"]
+
+    /* Autolinking */
+    autolinkLibrariesWithApp()
+}
+
+/**
+ * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
+ */
+def enableProguardInReleaseBuilds = false
+
+/**
+ * The preferred build flavor of JavaScriptCore (JSC)
+ *
+ * For example, to use the international variant, you can use:
+ * `def jscFlavor = io.github.react-native-community:jsc-android-intl:2026004.+`
+ *
+ * The international variant includes ICU i18n library and necessary data
+ * allowing to use e.g. `Date.toLocaleString` and `String.localeCompare` that
+ * give correct results when using with locales other than en-US. Note that
+ * this variant is about 6MiB larger per architecture than default.
+ */
+def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
+
+android {
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+
+    namespace "com.contrarian.couchship"
+    defaultConfig {
+        applicationId "com.contrarian.couchship"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode appVersion.build as int
+        versionName appVersion.version
+    }
+    signingConfigs {
+        // debug uses the debug key bundled with the Android Gradle plugin (~/.android/debug.keystore, generated on the first build); no key file is kept in the repo.
+        // The release key is configured separately and is not in the repo (https://reactnative.dev/docs/signed-apk-android).
+        debug {
+        }
+        if (keystorePropsFile != null) {
+            release {
+                storeFile file(keystoreProps["storeFile"])
+                storePassword keystoreProps["storePassword"]
+                keyAlias keystoreProps["keyAlias"]
+                keyPassword keystoreProps["keyPassword"]
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            if (keystorePropsFile != null) signingConfig signingConfigs.release
+            minifyEnabled enableProguardInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        }
+    }
+}
+
+dependencies {
+    // The version of react-native is set by the React Native Gradle Plugin
+    implementation("com.facebook.react:react-android")
+    // Google sign-in: the system credential manager
+    implementation("androidx.credentials:credentials:1.5.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
+    // Compress video to a short side of 720 before sending (src/sync/video.ts): Media3 Transformer
+    implementation("androidx.media3:media3-transformer:1.10.1")
+    implementation("androidx.media3:media3-effect:1.10.1")
+    implementation("androidx.media3:media3-common:1.10.1")
+    // Push (FCM, push/PushModule.kt, PushService.kt)
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-messaging")
+    // Real-phone check before claiming an ID (people/PeopleModule.kt phoneProof)
+    implementation("com.google.android.play:integrity:1.4.0")
+
+    if (hermesEnabled.toBoolean()) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation jscFlavor
+    }
+}

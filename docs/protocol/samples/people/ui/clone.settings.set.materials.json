@@ -1,0 +1,14 @@
+{
+  "type": "clone.settings.set",
+  "materials": [
+    {
+      "path": "~/Documents/price-quote.pdf",
+      "can_send": true,
+      "text": "Mini programs from 8000; mini games from 3000."
+    },
+    {
+      "path": "~/Documents/product-intro",
+      "can_send": false
+    }
+  ]
+}

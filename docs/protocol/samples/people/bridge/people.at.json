@@ -1,0 +1,19 @@
+{
+  "path": "/v1/people/at",
+  "body": {
+    "window": "w1",
+    "instance": "i1",
+    "call_id": "at_4f1c9e0b7a2d4e58",
+    "text": "@李琴 第 3 条改成留 7 天",
+    "contact_ref": "cr_1"
+  },
+  "reply": {
+    "drop": true,
+    "to_people": {
+      "contact_ref": "cr_1",
+      "text": "第 3 条改成留 7 天"
+    },
+    "state": "sent",
+    "notice": "发给李琴了"
+  }
+}

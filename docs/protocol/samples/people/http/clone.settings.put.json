@@ -1,0 +1,41 @@
+{
+  "online": true,
+  "approval_required": true,
+  "visitor_daily_limit": 50,
+  "total_daily_limit": 500,
+  "build_per_visitor": 3,
+  "build_daily_limit": 20,
+  "builds_enabled_kinds": "game,page,intro,quiz",
+  "accept_files": true,
+  "card_one_liner": "Builds apps, hikes on weekends",
+  "become_home": true,
+  "can_help": [
+    "Answer how the little ledger works and what it costs",
+    "Send the product intro and price list",
+    "Pin down the features you want and hand them to Ning"
+  ],
+  "clone_name": "Little Ning",
+  "can_help_by_lang": {
+    "zh-CN": [
+      "回答小账本怎么用、多少钱",
+      "发产品介绍和价目表",
+      "把你要的功能问清楚交给宁"
+    ],
+    "en": [
+      "Get answers about Ning",
+      "Tell Ning exactly what you need"
+    ],
+    "ja": [
+      "Ningさんについての質問に答える"
+    ],
+    "ko": [
+      "Ning 님에 관한 질문에 답하기"
+    ],
+    "fr": [
+      "Répondre à vos questions sur Ning"
+    ],
+    "es": [
+      "Responder preguntas sobre Ning"
+    ]
+  }
+}

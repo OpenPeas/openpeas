@@ -1,0 +1,12 @@
+{
+  "to_account": "a_a1d89c8988c8ea1479d2fd34",
+  "msg_id": "m_3d1d156d066adb312b85576a",
+  "kind": "self",
+  "device_list_version": 5,
+  "copies": {
+    "d_0e03df48a594f5f1ffc08180": "eyJ2IjoxLCJtc2dfaWQiOiJtXzNkMWQxNTZkMDY2YWRiMzEyYjg1NTc2YSIsImtpbmQiOiJzZWxmIiwiZnJvbV9hY2NvdW50IjoiYV9hMWQ4OWM4OTg4YzhlYTE0NzlkMmZkMzQiLCJmcm9tX2RldmljZSI6ImRfZGI0YWM3ZWU0MzdlNTczY2JiZWI0NThjIiwidG9fYWNjb3VudCI6ImFfYTFkODljODk4OGM4ZWExNDc5ZDJmZDM0IiwidG9fZGV2aWNlIjoiZF8wZTAzZGY0OGE1OTRmNWYxZmZjMDgxODAiLCJzZW50X2F0IjoiMjAyNi0xMi0xMFQxNDoxNDowNy4xMjBaIiwiZGV2X3NlcSI6NDEyLCJrZXlfaWQiOiJRMngxWW1Wek1uRmgiLCJub25jZSI6ImJhc2U2NCgxMiDlrZfoioIpIiwiYm9keSI6ImJhc2U2NChBRVMtMjU2LUdDTSDlr4bmlocpIiwic2lnIjoiYmFzZTY0KDY0IOWtl+iKgiBFZDI1NTE5IOetvuWQjSkifQ=="
+  },
+  "self_copies": {},
+  "push_class": "people_decide",
+  "ask_ref": "ef2d64132ea33bf4e079d41246488cb2"
+}

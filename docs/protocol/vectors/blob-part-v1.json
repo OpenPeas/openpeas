@@ -1,0 +1,19 @@
+{
+  "name": "blob-part-v1",
+  "note": "docs/protocol.md: nonce(12) | AES-256-GCM ciphertext | tag(16), aad = \"{blob_id}|{index}\". Made with Python cryptography (standard GCM layout, same as the phone's @noble/ciphers gcm). The file's key is the 32 bytes 0, 1, 2, ..., 31 (not written out here, so the leak scanner stays quiet).",
+  "blob_id": "b_0123456789abcdef01234567",
+  "parts": [
+    {
+      "index": 0,
+      "plain_b64": "56ys5LiA5Z2X77ya5omL5py65Y+R5p2l55qE5Zu+54mH",
+      "sealed_b64": "AQEBAQEBAQEBAQEBkG9J0dAFjftDu9uC/u7ZPlfUalQAZYt5FEGDCQa3Gbgrh07Lg5sKzCRiNF6m+uKr6Q=="
+    },
+    {
+      "index": 1,
+      "plain_b64": "AAECIHNlY29uZCBwYXJ0",
+      "sealed_b64": "AgICAgICAgICAgICmykbm8q8UjSl4YKIUguuCNqZNJNcUi13cPomkDj/TQ=="
+    }
+  ],
+  "sha256": "677ada240a71dcb27ea9465a8d0418c5da56b899fc60df8e88d3e062946a2a53",
+  "size": 48
+}

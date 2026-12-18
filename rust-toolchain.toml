@@ -1,0 +1,4 @@
+[toolchain]
+# An application pins its exact toolchain so every build is reproducible; bump it together with rust-version.
+channel = "1.99.1"
+components = ["rustfmt", "clippy"]

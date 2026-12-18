@@ -1,0 +1,15 @@
+{
+  "type": "task.detail",
+  "schema": 1,
+  "device_id": "d_pc_7c1e",
+  "created_at": "2026-11-10T08:24:01.000Z",
+  "task_id": "t_41b0",
+  "started_at": "2026-11-10T07:50:00Z",
+  "running": [{ "command": "npm test", "since": "2026-11-10T08:23:30Z" }],
+  "commands": [{ "command": "git status", "at": "2026-11-10T07:51:00Z" }],
+  "messages": [
+    { "who": "you", "via": "phone", "text": "Run the tests first", "at": "2026-11-10T08:23:00Z" },
+    { "who": "claude", "text": "OK, running the tests first.", "at": "2026-11-10T08:23:05Z" }
+  ],
+  "earlier": 0
+}

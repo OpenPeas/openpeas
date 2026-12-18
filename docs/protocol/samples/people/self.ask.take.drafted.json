@@ -1,0 +1,18 @@
+{
+  "type": "self.ask.take",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "device_id": "d_db4ac7ee437e573cbbeb458c",
+  "step": "working",
+  "read_version": 1,
+  "words": {
+    "about": "question",
+    "text": "Is writing dates like 2026-12-10 okay?",
+    "question_id": "q_4"
+  },
+  "drafted": {
+    "about": "giveup",
+    "text": "I can’t carry on with this on my side, so I’m stopping here and letting you know."
+  }
+}

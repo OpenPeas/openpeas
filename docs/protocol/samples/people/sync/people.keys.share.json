@@ -1,0 +1,11 @@
+{
+  "type": "people.keys.share",
+  "schema": 1,
+  "device_id": "d_0e03df48a594f5f1ffc08180",
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "account_sign_priv": "base64(32)",
+  "profile_key": "base64(32)",
+  "claim_key": "base64(32)",
+  "device_list_version": 5,
+  "profile_version": 3
+}

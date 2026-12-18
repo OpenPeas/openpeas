@@ -1,0 +1,8 @@
+{
+  "type": "clone.setup.address.check",
+  "name": "ning.zhou",
+  "reply": {
+    "ok": true,
+    "result": "available"
+  }
+}

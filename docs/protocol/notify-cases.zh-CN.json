@@ -1,0 +1,1007 @@
+{
+ "_": "事的通知锁屏上写什么、响不响（people-notify.md 第 2 节；CC-209）。三份实现拿这一张表测：apps/mobile/src/people/askNotice.ts、ios/CouchShipNotify/NotificationService.swift、安卓 PeopleNotify.kt。strings 照 zh-CN.json 的 ask.notice，用 python 改了字要重写这一份（askNotice.test.ts 会核对两边一样）",
+ "strings": {
+  "brief": "{name}托付给你一件事",
+  "briefClone": "{name}托付给你一件事，你的分身先看",
+  "deliver": "{name}交付了「{title}」",
+  "checked": "{name}查清楚了「{title}」",
+  "fixed": "{name}改完了「{title}」",
+  "allDone": "{n} 条都做到了，等你验收",
+  "someUnknown": "{n} 条做到了，{m} 条还不知道，等你验收",
+  "toReview": "等你验收",
+  "accept": "{name}收下了「{title}」",
+  "acceptBody": "这件事办完了",
+  "partial": "{name}收下了「{title}」做到的部分",
+  "partialBody": "剩下的 {m} 条另开了一件，你的分身接着做",
+  "evidence": "{name}请你查清楚「{title}」",
+  "reject": "{name}退回了「{title}」",
+  "revise": "{name}改了「{title}」",
+  "reviseItem": "第 {n} 条：{from} → {to}",
+  "reviseField": "{from} → {to}",
+  "reviseBody": "点开看改了哪里",
+  "cancel": "{name}取消了「{title}」",
+  "cancelWorking": "为这件事开的任务停下了，改了的文件还在",
+  "cancelBody": "不用做了",
+  "decline": "{name}没接受「{title}」",
+  "noReason": "{name}没说原因",
+  "giveup": "{name}停下了「{title}」",
+  "question": "{name}问你「{title}」里的一处",
+  "escalate": "{name}的分身答不上「{title}」里的一处",
+  "escalateBody": "等{name}本人来答",
+  "accepted": "{name}接受了「{title}」",
+  "acceptedBody": "开始做了",
+  "other": "{name}那边有新进展",
+  "otherBody": "点开看看",
+  "nAccept": "「{title}」等你接受",
+  "nDone": "「{title}」做完了",
+  "nProject": "「{title}」开在哪个项目？",
+  "nMismatch": "「{title}」有对不上的地方",
+  "nFirst": "「{title}」写之前先问你",
+  "nReady": "「{title}」写好了",
+  "nTheirs": "{name}那边问「{title}」",
+  "nDue": "「{title}」快到期了",
+  "nRevised": "「{title}」的交代改了"
+ },
+ "cases": [
+  {
+   "what": "到了，我自己来",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {},
+   "plain": {
+    "type": "ask.brief",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "title": "清理旧日志"
+   },
+   "want": {
+    "title": "李琴托付给你一件事",
+    "body": "清理旧日志",
+    "quiet": false
+   }
+  },
+  {
+   "what": "到了，分身接待：安静送达",
+   "tier": "receive",
+   "name": "李琴",
+   "asks": {},
+   "plain": {
+    "type": "ask.brief",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "title": "清理旧日志"
+   },
+   "want": {
+    "title": "李琴托付给你一件事，你的分身先看",
+    "body": "清理旧日志",
+    "quiet": true
+   }
+  },
+  {
+   "what": "到了，分身接待并直接干活：也是安静送达",
+   "tier": "receive_work",
+   "name": "李琴",
+   "asks": {},
+   "plain": {
+    "type": "ask.brief",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "title": "清理旧日志"
+   },
+   "want": {
+    "title": "李琴托付给你一件事，你的分身先看",
+    "body": "清理旧日志",
+    "quiet": true
+   }
+  },
+  {
+   "what": "事名里带着像模板的字：原样写",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {},
+   "plain": {
+    "type": "ask.brief",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "title": "改 {name} 和 {title}"
+   },
+   "want": {
+    "title": "李琴托付给你一件事",
+    "body": "改 {name} 和 {title}",
+    "quiet": false
+   }
+  },
+  {
+   "what": "点名问我",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.question",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "to": "human",
+    "text": "日期用\n哪种写法？"
+   },
+   "want": {
+    "title": "李琴问你「iPad 上的导出按钮」里的一处",
+    "body": "日期用 哪种写法？",
+    "quiet": false
+   }
+  },
+  {
+   "what": "他的分身答不上，等他本人",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.escalate",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "question_id": "q_1"
+   },
+   "want": {
+    "title": "李琴的分身答不上「iPad 上的导出按钮」里的一处",
+    "body": "等李琴本人来答",
+    "quiet": true
+   }
+  },
+  {
+   "what": "改了一条",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.revise",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "items": [
+     {
+      "item_id": "it_3",
+      "text": "x"
+     }
+    ],
+    "changes": [
+     {
+      "item_id": "it_3",
+      "from": "旧数据留 30 天",
+      "to": "旧数据留 7 天"
+     }
+    ]
+   },
+   "want": {
+    "title": "李琴改了「iPad 上的导出按钮」",
+    "body": "第 3 条：旧数据留 30 天 → 旧数据留 7 天",
+    "quiet": false
+   }
+  },
+  {
+   "what": "改了期限这类栏",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.revise",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "changes": [
+     {
+      "field": "due_at",
+      "from": "周五",
+      "to": "周三"
+     }
+    ]
+   },
+   "want": {
+    "title": "李琴改了「iPad 上的导出按钮」",
+    "body": "周五 → 周三",
+    "quiet": false
+   }
+  },
+  {
+   "what": "加了一条（没有原来的）",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.revise",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "changes": [
+     {
+      "item_id": "it_9",
+      "to": "文件名带日期"
+     }
+    ]
+   },
+   "want": {
+    "title": "李琴改了「iPad 上的导出按钮」",
+    "body": "文件名带日期",
+    "quiet": false
+   }
+  },
+  {
+   "what": "照我自己说的那句记下的：安静送达",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.revise",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "source_account": "a_me",
+    "changes": [
+     {
+      "item_id": "it_3",
+      "from": "旧数据留 30 天",
+      "to": "旧数据留 7 天"
+     }
+    ]
+   },
+   "want": {
+    "title": "「iPad 上的导出按钮」的交代改了",
+    "body": "第 3 条：旧数据留 30 天 → 旧数据留 7 天",
+    "quiet": true
+   }
+  },
+  {
+   "what": "没写改了哪里",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.revise",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "changes": []
+   },
+   "want": {
+    "title": "李琴改了「iPad 上的导出按钮」",
+    "body": "点开看改了哪里",
+    "quiet": false
+   }
+  },
+  {
+   "what": "交付，都做到了",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.deliver",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "by": "clone",
+    "items": [
+     {
+      "item_id": "it_1",
+      "result": "done"
+     },
+     {
+      "item_id": "it_2",
+      "result": "done"
+     },
+     {
+      "item_id": "it_3",
+      "result": "done"
+     }
+    ]
+   },
+   "want": {
+    "title": "李琴交付了「iPad 上的导出按钮」",
+    "body": "3 条都做到了，等你验收",
+    "quiet": false
+   }
+  },
+  {
+   "what": "交付，有不知道的",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.deliver",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "items": [
+     {
+      "item_id": "it_1",
+      "result": "done"
+     },
+     {
+      "item_id": "it_2",
+      "result": "unknown"
+     },
+     {
+      "item_id": "it_3",
+      "result": "not_done"
+     }
+    ]
+   },
+   "want": {
+    "title": "李琴交付了「iPad 上的导出按钮」",
+    "body": "1 条做到了，2 条还不知道，等你验收",
+    "quiet": false
+   }
+  },
+  {
+   "what": "查清楚了再交",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     },
+     "m": "awaiting_evidence"
+    }
+   },
+   "plain": {
+    "type": "ask.deliver",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "items": [
+     {
+      "item_id": "it_1",
+      "result": "done"
+     },
+     {
+      "item_id": "it_2",
+      "result": "done"
+     },
+     {
+      "item_id": "it_3",
+      "result": "moved"
+     }
+    ]
+   },
+   "want": {
+    "title": "李琴查清楚了「iPad 上的导出按钮」",
+    "body": "2 条都做到了，等你验收",
+    "quiet": false
+   }
+  },
+  {
+   "what": "退回以后改完再交",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     },
+     "m": "rejected"
+    }
+   },
+   "plain": {
+    "type": "ask.deliver",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "items": [
+     {
+      "item_id": "it_1",
+      "result": "done"
+     }
+    ]
+   },
+   "want": {
+    "title": "李琴改完了「iPad 上的导出按钮」",
+    "body": "1 条都做到了，等你验收",
+    "quiet": false
+   }
+  },
+  {
+   "what": "退回",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.review",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "outcome": "reject",
+    "items": [
+     {
+      "item_id": "it_1",
+      "verdict": "not_done",
+      "note": "竖屏还是看不到"
+     }
+    ],
+    "note": "竖屏也要看得到"
+   },
+   "want": {
+    "title": "李琴退回了「iPad 上的导出按钮」",
+    "body": "竖屏也要看得到",
+    "quiet": false
+   }
+  },
+  {
+   "what": "退回，只在那一条上写了原因",
+   "tier": "receive",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.review",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "outcome": "reject",
+    "items": [
+     {
+      "item_id": "it_1",
+      "verdict": "not_done",
+      "note": "竖屏还是看不到"
+     }
+    ]
+   },
+   "want": {
+    "title": "李琴退回了「iPad 上的导出按钮」",
+    "body": "竖屏还是看不到",
+    "quiet": false
+   }
+  },
+  {
+   "what": "请查清楚",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.review",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "outcome": "needs_evidence",
+    "items": [
+     {
+      "item_id": "it_1",
+      "verdict": "ok"
+     },
+     {
+      "item_id": "it_2",
+      "verdict": "need_proof",
+      "note": "没写怎么验的"
+     }
+    ]
+   },
+   "want": {
+    "title": "李琴请你查清楚「iPad 上的导出按钮」",
+    "body": "没写怎么验的",
+    "quiet": false
+   }
+  },
+  {
+   "what": "收下了",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.review",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "outcome": "accept",
+    "items": []
+   },
+   "want": {
+    "title": "李琴收下了「iPad 上的导出按钮」",
+    "body": "这件事办完了",
+    "quiet": false
+   }
+  },
+  {
+   "what": "先收下做到的",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.review",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "outcome": "accept_partial",
+    "items": [
+     {
+      "item_id": "it_1",
+      "verdict": "ok"
+     },
+     {
+      "item_id": "it_2",
+      "verdict": "moved"
+     }
+    ]
+   },
+   "want": {
+    "title": "李琴收下了「iPad 上的导出按钮」做到的部分",
+    "body": "剩下的 1 条另开了一件，你的分身接着做",
+    "quiet": false
+   }
+  },
+  {
+   "what": "取消，我这边开工了",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     },
+     "w": 1
+    }
+   },
+   "plain": {
+    "type": "ask.cancel",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "note": "不用了"
+   },
+   "want": {
+    "title": "李琴取消了「iPad 上的导出按钮」",
+    "body": "为这件事开的任务停下了，改了的文件还在",
+    "quiet": false
+   }
+  },
+  {
+   "what": "取消，还没开工，他说了一句",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.cancel",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "note": "不用了，我自己改了"
+   },
+   "want": {
+    "title": "李琴取消了「iPad 上的导出按钮」",
+    "body": "不用了，我自己改了",
+    "quiet": false
+   }
+  },
+  {
+   "what": "取消，没说话",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.cancel",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+   },
+   "want": {
+    "title": "李琴取消了「iPad 上的导出按钮」",
+    "body": "不用做了",
+    "quiet": false
+   }
+  },
+  {
+   "what": "没接受，说了原因",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.decline",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "reason": "这周排满了"
+   },
+   "want": {
+    "title": "李琴没接受「iPad 上的导出按钮」",
+    "body": "这周排满了",
+    "quiet": false
+   }
+  },
+  {
+   "what": "没接受，没说原因",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.decline",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+   },
+   "want": {
+    "title": "李琴没接受「iPad 上的导出按钮」",
+    "body": "李琴没说原因",
+    "quiet": false
+   }
+  },
+  {
+   "what": "停下了",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.giveup",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "note": "这周做不了"
+   },
+   "want": {
+    "title": "李琴停下了「iPad 上的导出按钮」",
+    "body": "这周做不了",
+    "quiet": false
+   }
+  },
+  {
+   "what": "接受了：安静送达",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.accept",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+   },
+   "want": {
+    "title": "李琴接受了「iPad 上的导出按钮」",
+    "body": "开始做了",
+    "quiet": true
+   }
+  },
+  {
+   "what": "小目录里没有这件事：不编事名",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {},
+   "plain": {
+    "type": "ask.cancel",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "note": "不用了"
+   },
+   "want": {
+    "title": "李琴那边有新进展",
+    "body": "点开看看",
+    "quiet": false
+   }
+  },
+  {
+   "what": "不认识的来往",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "ask.future",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+   },
+   "want": {
+    "title": "李琴那边有新进展",
+    "body": "点开看看",
+    "quiet": false
+   }
+  },
+  {
+   "what": "我的电脑：分身读完，等我接受（这时才响）",
+   "tier": "receive",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "self.notice",
+    "notice_id": "nt_1",
+    "kind": "ask_wait_accept",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "title": "iPad 上的导出按钮",
+    "line": "你的分身和李琴那边对过了，等你接受",
+    "buttons": []
+   },
+   "want": {
+    "title": "「iPad 上的导出按钮」等你接受",
+    "body": "你的分身和李琴那边对过了，等你接受",
+    "quiet": false
+   }
+  },
+  {
+   "what": "我的电脑：做完等交付",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "self.notice",
+    "notice_id": "nt_1",
+    "kind": "ask_done_wait_deliver",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "title": "iPad 上的导出按钮",
+    "line": "做完了，等你点交付",
+    "buttons": []
+   },
+   "want": {
+    "title": "「iPad 上的导出按钮」做完了",
+    "body": "做完了，等你点交付",
+    "quiet": false
+   }
+  },
+  {
+   "what": "我的电脑：快到期",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "self.notice",
+    "notice_id": "nt_1",
+    "kind": "due_soon",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "title": "iPad 上的导出按钮",
+    "line": "《iPad 上的导出按钮》明天到期，李琴还在做",
+    "buttons": []
+   },
+   "want": {
+    "title": "「iPad 上的导出按钮」快到期了",
+    "body": "《iPad 上的导出按钮》明天到期，李琴还在做",
+    "quiet": false
+   }
+  },
+  {
+   "what": "我的电脑：照他的话改了要求",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "self.notice",
+    "notice_id": "nt_1",
+    "kind": "ask_revised",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "title": "iPad 上的导出按钮",
+    "line": "第 3 条：旧数据留 30 天 → 旧数据留 7 天",
+    "buttons": []
+   },
+   "want": {
+    "title": "「iPad 上的导出按钮」的交代改了",
+    "body": "第 3 条：旧数据留 30 天 → 旧数据留 7 天",
+    "quiet": false
+   }
+  },
+  {
+   "what": "我的电脑：分身答不上网页访客",
+   "tier": "me",
+   "name": "",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "self.notice",
+    "kind": "clone_question",
+    "title": "王一问的，你的分身答不上",
+    "line": "周末能上门装吗？"
+   },
+   "want": {
+    "title": "王一问的，你的分身答不上",
+    "body": "周末能上门装吗？",
+    "quiet": false
+   }
+  },
+  {
+   "what": "我的电脑：收卡的那一条不弹",
+   "tier": "me",
+   "name": "李琴",
+   "asks": {
+    "ask_fddbb3e1dfefc9f3ccf5dd21": {
+     "t": "iPad 上的导出按钮",
+     "n": {
+      "it_1": 1,
+      "it_2": 2,
+      "it_3": 3
+     }
+    }
+   },
+   "plain": {
+    "type": "self.notice",
+    "notice_id": "nt_1",
+    "kind": "ask_wait_accept",
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "title": "iPad 上的导出按钮",
+    "line": "x",
+    "buttons": [],
+    "done": true
+   },
+   "want": null
+  }
+ ]
+}

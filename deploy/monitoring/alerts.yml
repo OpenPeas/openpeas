@@ -1,0 +1,125 @@
+# Alert rules: send email and phone notifications to the operators when something goes wrong (recipients are set in alertmanager.yml).
+# The thresholds are conservative starting values; tune them to your own real traffic.
+groups:
+  - name: couchship-account
+    rules:
+      - alert: AccountServiceDown
+        expr: up{job="account"} == 0
+        for: 2m
+        labels: { severity: page }
+        annotations:
+          summary: "The account service cannot be scraped (down or internal network unreachable) for over 2 minutes"
+      - alert: DependencyDown
+        expr: pp_dependency_up == 0
+        for: 2m
+        labels: { severity: page }
+        annotations:
+          summary: "The account service cannot reach {{ $labels.dependency }} for over 2 minutes"
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(pp_http_requests_total{status=~"5.."}[10m]))
+            / clamp_min(sum(rate(pp_http_requests_total[10m])), 0.001) > 0.05
+          and sum(increase(pp_http_requests_total{status=~"5.."}[10m])) > 5
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: "Server errors (5xx) above 5% over 10 minutes"
+      - alert: HighLatency
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(pp_http_request_duration_seconds_bucket{kind="normal"}[10m]))) > 2
+        for: 10m
+        labels: { severity: warn }
+        annotations:
+          summary: "Excluding long polling, the 95th percentile request latency is above 2 seconds"
+      - alert: RateLimitedSpike
+        expr: sum(increase(pp_http_rate_limited_total[10m])) > 200
+        labels: { severity: warn }
+        annotations:
+          summary: "More than 200 rate-limited requests in 10 minutes (possible abuse)"
+      - alert: DeniedSpike
+        expr: sum(increase(pp_http_denied_total[10m])) > 300
+        labels: { severity: warn }
+        annotations:
+          summary: "More than 300 permission denials (401, 403) in 10 minutes"
+      - alert: EmailCodeFailuresSpike
+        expr: |
+          sum(increase(pp_email_code_failures_total[15m])) > 30
+          and sum(increase(pp_email_code_failures_total[15m]))
+            > 3 * ((sum(increase(pp_email_code_failures_total[1d] offset 15m)) or vector(0)) / 96 + 1)
+        labels: { severity: page }
+        annotations:
+          summary: "Verification code failures spiked (over 30 in 15 minutes and over 3 times the usual rate; with less than a day of history the usual rate counts as 0)"
+      - alert: OnlinePcsDropped
+        expr: |
+          max_over_time(pp_online_pcs[1h] offset 15m) >= 5
+          and pp_online_pcs < 0.5 * max_over_time(pp_online_pcs[1h] offset 15m)
+        for: 10m
+        labels: { severity: warn }
+        annotations:
+          summary: "Online computers dropped by more than half from the peak within the last hour (the relay or the network may have a problem)"
+      - alert: WalArchiveFailing
+        expr: increase(pp_db_wal_archive_failed_total[15m]) > 0
+        for: 15m
+        labels: { severity: page }
+        annotations:
+          summary: "Continuous database backup (WAL archiving) is failing; the restorable point in time has stopped advancing"
+      - alert: WalArchiveStale
+        expr: pp_db_wal_archive_last_success_timestamp_seconds > 0 and time() - pp_db_wal_archive_last_success_timestamp_seconds > 3600
+        for: 10m
+        labels: { severity: warn }
+        annotations:
+          summary: "No new WAL archived for over 1 hour (archive_timeout defaults to 5 minutes, so there should always be some)"
+      # Scheduled backups (deploy/postgres/pp-backup-loop.sh writes a status file, which the account service exposes as pp_backup_*).
+      # "Deleted data disappears from backups within 14 days at the latest" relies on full backups finishing on time and expire running on time (the premise of pp-retention-check.sh):
+      # if full backups keep failing, the oldest one never expires, so alert. The full backup interval defaults to 19 hours; alert when there is no successful full backup for more than 22 hours
+      - alert: BackupFullStale
+        expr: time() - pp_backup_last_full_success_timestamp_seconds > 22 * 3600
+        for: 15m
+        labels: { severity: page }
+        annotations:
+          summary: "No successful full backup for over 22 hours (the full backup interval is 19 hours): the oldest backup cannot expire, and deleted accounts' data may stay in backups for more than 14 days"
+      - alert: BackupExpireStale
+        expr: time() - pp_backup_last_expire_success_timestamp_seconds > 3 * 3600
+        for: 15m
+        labels: { severity: page }
+        annotations:
+          summary: "No successful expiry of old backups for over 3 hours (it runs hourly): deleted accounts' data may stay in backups for more than 14 days"
+      - alert: BackupStatusMissing
+        expr: absent(pp_backup_last_full_success_timestamp_seconds) and on() (up{job="account"} == 1)
+        for: 30m
+        labels: { severity: warn }
+        annotations:
+          summary: "The account service is up but cannot read the scheduled backup status (status file missing or malformed), so it is unknown whether backups are running"
+
+      # Three rules added for unified IDs and cross-server messaging
+      - alert: PeerOutboxGrowing
+        expr: |
+          pp_peer_outbox_items > 50
+          and deriv(pp_peer_outbox_items[1h]) > 0
+        for: 2h
+        labels: { severity: warn }
+        annotations:
+          summary: "Messages queued for other servers keep growing ({{ $value }} now, not falling for two hours): the other server is down, or address resolution or certificates on our side are broken; check last_error in peer_outbox"
+      - alert: IdJobsFailing
+        expr: sum by (kind) (increase(pp_job_failures_total{kind=~"sweepIds|sweepRecoveries|probeRecoveries"}[2h])) > 0
+        labels: { severity: warn }
+        annotations:
+          summary: "Scheduled job {{ $labels.kind }} failed within the last two hours: failures only log a warning and do not stop the service; check the account service warnings in the logs"
+      - alert: IdClaimSurge
+        expr: sum(increase(pp_id_claim_surge_total[2h])) > 0
+        labels: { severity: warn }
+        annotations:
+          summary: "ID claims spiked (at least 20 in one hour, over 5 times the previous 7-day average): check for abuse; to tighten limits, use the one-click tighten button on the admin ID page"
+
+  # Availability target 99% (at most about 7 hours of downtime per month): computed as the share of the last 30 days in which the account service could be scraped.
+  # Prometheus must keep at least 30 days of data (--storage.tsdb.retention.time=31d in compose). For a monthly report, look at couchship:account_availability:30d.
+  - name: couchship-availability
+    rules:
+      - record: couchship:account_availability:30d
+        expr: avg_over_time(up{job="account"}[30d])
+      - alert: AvailabilityBelowTarget
+        expr: avg_over_time(up{job="account"}[30d]) < 0.99
+        for: 1h
+        labels: { severity: ticket }
+        annotations:
+          summary: "Account service availability over the past 30 days is {{ $value | humanizePercentage }}, below the 99% target"

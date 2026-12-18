@@ -1,0 +1,7 @@
+{
+  "type": "clone.quiz.seen",
+  "quiz_ids": [
+    "qz_1",
+    "qz_2"
+  ]
+}

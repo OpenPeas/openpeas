@@ -1,0 +1,8 @@
+{
+  "type": "self.ask.handover",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "to_device": "d_8f157d8c07bb131a4112caa3",
+  "reason": "project_there"
+}

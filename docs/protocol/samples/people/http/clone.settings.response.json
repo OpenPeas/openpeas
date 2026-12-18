@@ -1,0 +1,29 @@
+{
+  "address": "ning.dev",
+  "address_disabled": false,
+  "url": "https://openpeas.com/u/ning.dev",
+  "awake": true,
+  "home_device_id": "d_0e03df48a594f5f1ffc08180",
+  "home_online": true,
+  "online": true,
+  "online_since_ms": 1796911200000,
+  "effective_online": true,
+  "approval_required": true,
+  "visitor_daily_limit": 50,
+  "total_daily_limit": 500,
+  "build_per_visitor": 3,
+  "build_daily_limit": 20,
+  "builds_enabled_kinds": "game,page,intro,quiz",
+  "accept_files": true,
+  "card_one_liner": "Builds apps, hikes on weekends",
+  "can_help": [
+    "Answer how the little ledger works and what it costs",
+    "Send the product intro and price list",
+    "Pin down the features you want and hand them to Ning"
+  ],
+  "clone_name": "Little Ning",
+  "today": {
+    "msgs": 12,
+    "builds": 1
+  }
+}

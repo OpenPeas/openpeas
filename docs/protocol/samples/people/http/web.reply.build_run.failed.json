@@ -1,0 +1,12 @@
+{
+  "text": "This one can't be made. Let's pick another.",
+  "by": "clone",
+  "actions": {
+    "kind": "build_run",
+    "build_id": "build-7f3a91c2",
+    "title": "Lin Xiao's Fruit Catch",
+    "page_kind": "game",
+    "state": "failed"
+  },
+  "client_id": "say-7f3a91c3"
+}

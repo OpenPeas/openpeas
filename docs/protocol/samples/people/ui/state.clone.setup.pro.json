@@ -1,0 +1,66 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": false,
+    "screen": "question",
+    "color": 0.9,
+    "thinking": false,
+    "trouble": null,
+    "left_out": [],
+    "can_back": true,
+    "can_next": false,
+    "question": {
+      "id": "q_23",
+      "kind": "pro",
+      "above": {
+        "kind": "job",
+        "text": "lawyer",
+        "words": [
+          {
+            "text": "lawyer",
+            "key": "job.lawyer"
+          }
+        ]
+      },
+      "title": "For anything that needs a judgement, I won't answer for you yet",
+      "sub": "By default I only answer what you have written down: fees, process, common questions. For anything that needs a judgement, I ask about the situation and pass it to you. If you open this up, I judge from your material, and if I get it wrong the responsibility is yours.",
+      "tag": "lawyer",
+      "pick": "one",
+      "options": [
+        {
+          "title": "Keep it this way, pass judgement calls to me",
+          "title_key": "pro.0",
+          "sub": "",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Open it up, judge from my material",
+          "title_key": "pro.1",
+          "sub": "",
+          "sub_key": "",
+          "args": []
+        }
+      ],
+      "picked": [],
+      "chosen": null,
+      "wrote": "",
+      "skipped": false,
+      "can_skip": false,
+      "can_write": false,
+      "can_reroll": false,
+      "fallback": false,
+      "key": "pro",
+      "title_key": "pro",
+      "sub_key": "pro.sub",
+      "args": [
+        {
+          "text": "lawyer",
+          "key": "job.lawyer"
+        }
+      ]
+    },
+    "here": "q_23",
+    "without": []
+  }
+}

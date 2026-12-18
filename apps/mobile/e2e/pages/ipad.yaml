@@ -1,0 +1,25 @@
+# iPad and wide screens (cases IP-R*). Use the iPad simulator, run once in landscape and once in portrait full screen; half-screen split must be dragged by hand (Maestro cannot drag windows, so do a screenshot walkthrough).
+# Covers: IP-R (>=700 two columns, right column opens the longest-waiting item by default, tapping the left swaps the right, other pages capped at width 640)
+# Not covered yet: split view, slide over, Stage Manager, dragging down to half or less and returning to the list (Maestro cannot drag windows, screenshot walkthrough)
+appId: ${APP_ID}
+---
+- runFlow: ../common/start.yaml
+# Two columns: list on the left; the right opens by default the item that owns the longest-waiting card (the one from node chaos.mjs, t1)
+- assertVisible: "Waiting for you" # TODO: stale text, check
+- assertVisible: "Relay reconnect retry"
+- assertVisible: "Conversation" # TODO: stale text, check
+# [IP-R: that item is gone, switch to another] Answer the longest-waiting item's card in the right column, and the right column switches to the next one (or the one with recent activity), never left empty
+- tapOn: "Allow"
+- extendedWaitUntil:
+    notVisible: "node chaos.mjs --drop 0.3 --duration 60"
+    timeout: 8000
+- assertVisible: "Conversation" # TODO: stale text, check
+# Tasks page, two columns: tap a row on the left and the right switches to that item
+- tapOn: "Tasks"
+- tapOn: "Install flow"
+- assertVisible: "Conversation" # TODO: stale text, check
+# After switching between landscape and portrait it relays out immediately, no need to reopen
+- setOrientation: LANDSCAPE_LEFT
+- assertVisible: "Conversation" # TODO: stale text, check
+- setOrientation: PORTRAIT
+- assertVisible: "Conversation" # TODO: stale text, check

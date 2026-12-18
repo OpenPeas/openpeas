@@ -1,0 +1,11 @@
+{
+  "event": "prompt.submit",
+  "prompt": "@李琴 第 3 条改成留 7 天",
+  "reply": {
+    "drop": true,
+    "to_people": {
+      "contact_ref": "cr_1",
+      "text": "第 3 条改成留 7 天"
+    }
+  }
+}

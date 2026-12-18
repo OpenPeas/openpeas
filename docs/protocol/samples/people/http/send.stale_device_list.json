@@ -1,0 +1,9 @@
+{
+  "version": 8,
+  "self_version": 5,
+  "error": {
+    "code": "stale_device_list",
+    "message": "The other party's devices changed, fetch the device list again before sending",
+    "request_id": "r_3b8f0d6a1c2e4f5a7b9c0d1e"
+  }
+}

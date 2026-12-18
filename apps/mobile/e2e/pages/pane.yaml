@@ -1,0 +1,60 @@
+# Pane page (cases PA-*).
+# Simulated computer: node apps/mobile/scripts/dev-fake-pc.ts --pc-answers-after 40 --sleep-at 90 --sleep-for 60
+#   (c1 = the permission card from node chaos.mjs, c3 = the plan card; at 40 seconds the computer answers the first card, and from 90 seconds the computer sleeps for 60 seconds)
+# This flow covers: PA-S1 PA-A1 PA-A8 PA-A12 PA-A14 PA-A15 PA-A5 PA-S9 PA-V4 PA-S4 PA-A3 PA-V3 PA-S2 PA-V2
+# Not covered yet (need other simulated-computer switches): PA-A10 (needs more than 6 cards) PA-A2 (needs a packet-loss switch) PA-A4 (expired) PA-A6 (the floating bar when a new card arrives) PA-A7 PA-A9 PA-A11 PA-A13 PA-S3 PA-S5 PA-S6 PA-S7 PA-S8 PA-V1 PA-V5 (covered statically by a11y.test) PA-V6
+appId: ${APP_ID}
+---
+- runFlow: ../common/start.yaml
+# [PA-S1] Normal: status card, waiting for your decision, full command
+- assertVisible: "Computer online"
+- assertVisible: "Waiting for you" # TODO: stale text, check
+# [PA-V2] Full command, not truncated
+- assertVisible: "node chaos.mjs --drop 0.3 --duration 60"
+- assertVisible: "QR pairing implementation plan"
+# [PA-A8] Tap the card outside the buttons -> task detail
+- tapOn: "QR pairing implementation plan"
+- assertVisible: "Conversation" # TODO: stale text, check
+- back
+# [PA-A14] [PA-A15] Entries under the status card
+- tapOn: ".* suggestions"
+- assertVisible: "Suggestions"
+- tapOn: "Pane"
+- tapOn: ".* tasks running"
+- assertVisible: "By stage" # TODO: stale text, check
+- tapOn: "Pane"
+# [PA-A12] New task
+- tapOn: "New task"
+- assertVisible: "Which project?"
+- tapOn: "Cancel"
+# [PA-A5] [PA-S9] [PA-V4] Answered first on the computer (simulated computer, second 40): collapses to one grey line, folds away after 5 seconds
+- extendedWaitUntil:
+    visible: "Handled on computer · .*"
+    timeout: 60000
+- extendedWaitUntil:
+    notVisible: "Handled on computer · .*"
+    timeout: 8000
+# [PA-A1] Answer on the card: Allow -> Sending -> folds away
+- tapOn: "Allow"
+- extendedWaitUntil:
+    notVisible: "Sending.*"
+    timeout: 5000
+# [PA-S4] [PA-A3] [PA-V3] The computer is asleep (simulated computer, second 90): offline bar; answering still works, and before delivery it shows "Will be delivered when the computer is back online"
+- extendedWaitUntil:
+    visible: "Computer offline · since .*"
+    timeout: 60000
+- assertVisible: "It may be asleep or offline. Answers you give now are delivered when it comes back; expired ones are not run."
+- runFlow:
+    when:
+      visible: "Approve"
+    commands:
+      - tapOn: "Approve"
+      - assertVisible: "Answered .* · will send when the computer is back"
+- extendedWaitUntil:
+    visible: "Computer online"
+    timeout: 90000
+# [PA-S2] All answered: nothing waiting for a decision
+- extendedWaitUntil:
+    visible: "Nothing needs you right now"
+    timeout: 20000
+- assertVisible: "Questions from your windows show up here" # TODO: stale text, check

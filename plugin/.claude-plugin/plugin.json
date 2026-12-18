@@ -1,0 +1,5 @@
+{
+  "name": "couchship",
+  "version": "0.0.0",
+  "description": "Lets the CouchShip desktop app see this window and pass your answers back. Does nothing until the desktop app is running."
+}

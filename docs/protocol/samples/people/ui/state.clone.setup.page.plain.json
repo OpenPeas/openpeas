@@ -1,0 +1,77 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": true,
+    "screen": "page",
+    "color": 1.0,
+    "thinking": false,
+    "trouble": null,
+    "left_out": [],
+    "can_back": true,
+    "can_next": true,
+    "question": null,
+    "page": {
+      "ready": true,
+      "gender": "Female",
+      "age": "25 to 34",
+      "daily": [
+        {
+          "line_id": "ab_1",
+          "text": "Can't sit still on weekends, always wants to go out.",
+          "edited": false,
+          "private": false,
+          "others": [],
+          "key": "weekend.0.line",
+          "args": []
+        },
+        {
+          "line_id": "ab_2",
+          "text": "Can't stop talking about cooking and walking the dog.",
+          "edited": false,
+          "private": false,
+          "others": [],
+          "key": "line.hobbies",
+          "args": [
+            {
+              "text": "cooking",
+              "key": "hobbies.0"
+            },
+            {
+              "text": "walking the dog",
+              "key": ""
+            }
+          ]
+        }
+      ],
+      "voice": [
+        {
+          "line_id": "ab_3",
+          "text": "Speaks in an easygoing way.",
+          "edited": false,
+          "private": false,
+          "others": [],
+          "key": "line.tone",
+          "args": [
+            {
+              "text": "Easygoing",
+              "key": "tone.0"
+            }
+          ]
+        }
+      ],
+      "example": {
+        "q": "I'm late again, you won't be mad, right?",
+        "q_key": "ask.friend",
+        "a": "Depends on my mood, either out for a wander or staying in~",
+        "a_key": "tone.0.sub"
+      },
+      "work": null,
+      "gender_key": "gender.1",
+      "age_key": "age.1"
+    },
+    "here": "page",
+    "without": [
+      "work"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+name: Bug report
+description: Something in OpenPeas doesn't work the way it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Two things first:
+        - **Found a security problem?** Don't post it here. Follow [SECURITY.md](../blob/main/SECURITY.md).
+        - **Remove secrets** (API keys, tokens, passwords, private code) from anything you paste below.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: I tapped Allow on my phone. I expected the window to run the command, but the card stayed on screen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a task from the phone with "Ask me every time"
+        2. Wait for a permission prompt
+        3. Tap Allow
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where did it happen
+      multiple: true
+      options:
+        - iPhone app
+        - iPad app
+        - Android app
+        - Mac app (menu bar or main window)
+        - Claude Code window (terminal)
+        - Claude Code desktop app window
+        - Self-hosted server
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone or tablet and system version
+      placeholder: iPhone 17 Pro, iOS 27.1
+  - type: input
+    id: mac
+    attributes:
+      label: macOS version
+      placeholder: macOS 27.1
+  - type: input
+    id: couchship-version
+    attributes:
+      label: OpenPeas versions
+      description: The version of the phone app and of the Mac app.
+      placeholder: "Phone 1.0 (12), Mac 1.0 (8)"
+    validations:
+      required: true
+  - type: input
+    id: claude-code-version
+    attributes:
+      label: Claude Code version
+      description: Run `claude --version`.
+      placeholder: 2.1.330
+  - type: dropdown
+    id: server
+    attributes:
+      label: Server
+      options:
+        - Official server
+        - Self-hosted
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or logs (optional)
+      description: Remove anything private before you paste.
+      render: text

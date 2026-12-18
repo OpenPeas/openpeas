@@ -1,0 +1,28 @@
+{
+  "by": "clone",
+  "actions": {
+    "kind": "build_run",
+    "build_id": "build-7f3a91c2",
+    "title": "Lin Xiao's Fruit Catch",
+    "page_kind": "game",
+    "steps": [
+      {
+        "label": "Work out how to play",
+        "state": "done",
+        "note": "Fruit falls down, faster the more you catch"
+      },
+      {
+        "label": "Write the scoring",
+        "state": "doing",
+        "note": "Each catch scores 1 point, missing 3 ends the game"
+      },
+      {
+        "label": "Play it through myself",
+        "state": "todo"
+      }
+    ]
+  },
+  "files": [
+    "vf_2d4b6f8a0c1e3a5b7d9f1e3c"
+  ]
+}

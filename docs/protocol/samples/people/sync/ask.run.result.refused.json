@@ -1,0 +1,11 @@
+{
+  "type": "ask.run.result",
+  "schema": 1,
+  "device_id": "d_db4ac7ee437e573cbbeb458c",
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "req_msg_id": "m_1a2b3c4d5e6f708192a3b4c5",
+  "what": "draft",
+  "draft_id": "dr_af72250d489ae165bf74a26d",
+  "outcome": "refused",
+  "card_text": "1 still unanswered"
+}

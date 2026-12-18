@@ -1,0 +1,63 @@
+{
+  "note": "Fixed test data, not real keys. Rules are in docs/protocol.md; the phone and desktop tests must compute the same values. Signatures are Ed25519 (deterministic), so recomputing must match byte for byte.",
+  "pc": {
+    "id": "d_0123456789abcdef01234567",
+    "signPriv": "Aw4ZJC86RVBbZnF8h5KdqLO+ydTf6vUACxYhLDdCTVg=",
+    "signPub": "cf3+ltjeIkl3P/qpFPiuw1/FXzkKLcgHxn9IrfaN/TI=",
+    "agreePriv": "BA8aJTA7RlFcZ3J9iJOeqbS/ytXg6/YBDBciLThDTlk=",
+    "agreePub": "wPR5zlOka6lpZoJGlOgjZT4qRpmauN1pacsbba5qGBE="
+  },
+  "phone": {
+    "id": "d_89abcdef0123456789abcdef",
+    "signPriv": "BRAbJjE8R1JdaHN+iZSfqrXAy9bh7PcCDRgjLjlET1o=",
+    "signPub": "nKDahnJtgoLOTgcZ320fTbKQK9/nhjKsSJDQuajjjic=",
+    "agreePriv": "BhEcJzI9SFNeaXR/ipWgq7bBzNfi7fgDDhkkLzpFUFs=",
+    "agreePub": "z6x6Pp8zHrvq0QK2hNL1t1lXCmCqVDLY25d/uuMBYlg="
+  },
+  "signed": [
+    {
+      "name": "pp-action-v1 (device-signed request, path without query)",
+      "by": "d_0123456789abcdef01234567",
+      "message": "pp-action-v1\nd_0123456789abcdef01234567\nn_5f4e3d2c1b0a\nGET /v1/access-requests",
+      "signature": "YVFAn+OKf/T3mSA9A48VAMUaw/bYDb8Wy2u3BBaalU8hqQfVbdyx6s/369rwvqGzHz6QGzCTjl7U6eI2AMybBg=="
+    },
+    {
+      "name": "pp-challenge-v1 (exchange for a relay credential)",
+      "by": "d_0123456789abcdef01234567",
+      "message": "pp-challenge-v1\nd_0123456789abcdef01234567\nn_5f4e3d2c1b0a",
+      "signature": "+LJtkMymRTSnelb6W27Fk6T/DcrioZzsiyS8CqnbxfndNjLV4vqVImFXzEZp8aPH40AZN0xlv3+IPXY2Z+OUAw=="
+    },
+    {
+      "name": "pp-pcallow-v1 (the computer lets one phone in)",
+      "by": "d_0123456789abcdef01234567",
+      "message": "pp-pcallow-v1\nar_0f1e2d3c4b5a69788796a5b4\nd_0123456789abcdef01234567\nd_89abcdef0123456789abcdef\nnKDahnJtgoLOTgcZ320fTbKQK9/nhjKsSJDQuajjjic=\nz6x6Pp8zHrvq0QK2hNL1t1lXCmCqVDLY25d/uuMBYlg=",
+      "signature": "9TrAGE8sVin7muBxTq+pmgOzbtMg+5NeJZocg9ZjyeHYzRoMWLPK2HJjVfHgliMxFFIjN2rYKWUcP+jHnN7zBQ=="
+    },
+    {
+      "name": "pp-action-v1 (phone, an ordinary path)",
+      "by": "d_89abcdef0123456789abcdef",
+      "message": "pp-action-v1\nd_89abcdef0123456789abcdef\nn_5f4e3d2c1b0a\nPOST /v1/access-requests",
+      "signature": "k8Ul64JOIGeddBbVlqfkwl457Nn+ojYrhMiAuck9caLgrShec4ifi/254k+CGaJ7inMjaq2tzitTVqZZzQmbBA=="
+    }
+  ],
+  "check": {
+    "request_id": "ar_0f1e2d3c4b5a69788796a5b4",
+    "phone_nonce": "AQIDBAUGBwgJCgsMDQ4PEA==",
+    "pc_nonce": "yMfGxcTDwsHAv769vLu6uQ==",
+    "phone_commit": "LyrPlzOz/aQeAHamyxicnQjKy+wxQxFNm8ynRbaKOW8=",
+    "safety_code": "234 395"
+  },
+  "payload": {
+    "fields": {
+      "v": 1,
+      "s": "https://account.example.com",
+      "o": "po_7a6b5c4d3e2f1a0b9c8d7e6f",
+      "d": "d_0123456789abcdef01234567",
+      "n": "Office MacBook Pro",
+      "sk": "cf3+ltjeIkl3P/qpFPiuw1/FXzkKLcgHxn9IrfaN/TI=",
+      "ak": "wPR5zlOka6lpZoJGlOgjZT4qRpmauN1pacsbba5qGBE=",
+      "e": 1794300000
+    },
+    "text": "cs1:eyJ2IjoxLCJzIjoiaHR0cHM6Ly9hY2NvdW50LmV4YW1wbGUuY29tIiwibyI6InBvXzdhNmI1YzRkM2UyZjFhMGI5YzhkN2U2ZiIsImQiOiJkXzAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2NyIsIm4iOiJPZmZpY2UgTWFjQm9vayBQcm8iLCJzayI6ImNmMytsdGplSWtsM1AvcXBGUGl1dzEvRlh6a0tMY2dIeG45SXJmYU4vVEk9IiwiYWsiOiJ3UFI1emxPa2E2bHBab0pHbE9nalpUNHFScG1hdU4xcGFjc2JiYTVxR0JFPSIsImUiOjE3OTQzMDAwMDB9"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "daily.action.result",
+  "schema": 1,
+  "device_id": "d_7f3a9c1e",
+  "created_at": "2026-11-06T08:14:05+08:00",
+  "action_id": "a_01J9ZM1T5H",
+  "outcome": "applied",
+  "detail": { "task_ref": { "window": "w_91c2e0" } }
+}

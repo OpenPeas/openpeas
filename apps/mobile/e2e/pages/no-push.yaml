@@ -1,0 +1,32 @@
+# Works without push as well (App Store review guideline 4.5.4).
+# Deny notifications the first time it connects to the computer (tap "Don't Allow" in the iOS system dialog; the same from Android 13), then answer cards in Pane and send messages in the task detail, all as usual.
+# Covers: after denying push, Pane works as usual, answering on a card, sending a message, and the reminder row appearing at the top of "Me"
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- runFlow: ../common/start.yaml
+- runFlow:
+    when:
+      visible: "Turn on notifications"
+    commands:
+      - tapOn: "Turn on notifications"
+- runFlow:
+    when:
+      visible: "Don’t Allow|Don't Allow"
+    commands:
+      - tapOn: "Don’t Allow|Don't Allow"
+- assertVisible: "Computer online"
+- tapOn: "Allow"
+- extendedWaitUntil:
+    notVisible: "Sending.*"
+    timeout: 5000
+- tapOn: "Tasks"
+- tapOn: "Install flow"
+- tapOn: "Your message"
+- inputText: "Sends even with notifications off"
+- tapOn: "Send"
+- assertVisible: "Sent from phone · .*" # TODO: stale text, check
+- back
+- tapOn: "Me"
+- assertVisible: ".*Notifications are off.*"

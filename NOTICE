@@ -1,0 +1,21 @@
+OpenPeas
+Copyright 2026 Contrarian Algorithms LLC
+
+This product includes software developed by Contrarian Algorithms LLC
+(https://openpeas.com).
+
+The phone app (apps/mobile), the Mac app (apps/desktop/mac), the Mac app core
+(crates/), the Claude Code plugin (plugin/) and the shared types (packages/)
+are licensed under the Apache License, Version 2.0 (LICENSE).
+
+The server (services/, including the push relay in services/push-relay) and
+the admin console (apps/admin) are licensed under the GNU Affero General
+Public License, version 3 (services/LICENSE, apps/admin/LICENSE).
+
+Third-party components and their licenses are listed in
+THIRD_PARTY_LICENSES.md.
+
+OpenPeas is an independent product and is not made, endorsed or sponsored by
+Anthropic. Claude and Claude Code are trademarks of Anthropic. OpenPeas and
+the OpenPeas icon are trademarks of Contrarian Algorithms LLC. A version
+you change and publish needs a name and an icon of its own.

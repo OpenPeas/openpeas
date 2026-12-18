@@ -1,0 +1,14 @@
+{
+  "type": "chat.say",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "text": "Hand over to Ning",
+  "by": "human",
+  "card": {
+    "kind": "intro_card",
+    "card_id": "card_2f8e1d0c9b7a6f5e4d3c2b1a",
+    "who": "Xiao Bei, runs a barbershop",
+    "about": "Looking for someone to build a mini program for bookings",
+    "want": "Please reply whether you can take it"
+  }
+}

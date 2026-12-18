@@ -1,0 +1,42 @@
+{
+  "type": "self.history.batch",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "request_id": "hr_1",
+  "peer": "a_a1d89c8988c8ea1479d2fd34",
+  "items": [
+    {
+      "msg_id": "m_5d0f3c1a9b7e24680a1b2c3d",
+      "server_ms": 1796911000000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "from_device": "d_db4ac7ee437e573cbbeb458c",
+      "plain": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-10T13:56:40.000Z",
+        "scope": "project",
+        "project": "CouchShip",
+        "peers": [
+          "a_ff572c28f6c8bb8b94058dac"
+        ],
+        "project_id": "p_3fa2c81b90de",
+        "device_id": "d_db4ac7ee437e573cbbeb458c"
+      }
+    },
+    {
+      "msg_id": "m_6e1f4d2b0c8f35791b2c3d4e",
+      "server_ms": 1796912047120,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "from_device": "d_db4ac7ee437e573cbbeb458c",
+      "plain": {
+        "type": "self.ask.links",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "origin_task_id": "t_41b0",
+        "project": "CouchShip"
+      }
+    }
+  ],
+  "more": false
+}

@@ -1,0 +1,23 @@
+{
+  "type": "task.detail.append",
+  "schema": 1,
+  "device_id": "d_pc_7c1e",
+  "created_at": "2026-12-03T08:24:00.000Z",
+  "task_id": "t_41b0",
+  "base": 7,
+  "seq": 8,
+  "messages": {
+    "drop": 1,
+    "keep": 40,
+    "add": [
+      {
+        "who": "claude",
+        "text": "All tests pass.",
+        "at": "2026-12-03T08:23:58.000Z"
+      }
+    ]
+  },
+  "running": [],
+  "turn_done_at": "2026-12-03T08:23:59.000Z",
+  "earlier": 13
+}

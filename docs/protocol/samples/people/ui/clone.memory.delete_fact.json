@@ -1,0 +1,5 @@
+{
+  "type": "clone.memory.delete_fact",
+  "visitor_ref": "vr_1",
+  "fact_id": "f_3"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@pocketpane/plugin",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@pocketpane/protocol": "workspace:*"
+  }
+}

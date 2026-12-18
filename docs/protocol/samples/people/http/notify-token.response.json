@@ -1,0 +1,4 @@
+{
+  "notify_token": "(opaque string, only accepted by GET /v1/people/inbox/item)",
+  "expires_ms": 1799504047120
+}

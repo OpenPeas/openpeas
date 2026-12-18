@@ -1,0 +1,27 @@
+# Forced update (cases FU-*). Start the dev-stack with MIN_APP_VERSION_IOS=9.9.9 (or MIN_APP_VERSION_ANDROID for Android).
+# Covers: FU-V2 FU-A2 FU-S2
+# Not covered yet: FU-A3 (back to the app after updating, needs the store) FU-S1 FU-S3 FU-S4 (screenshot walkthrough, narration) FU-V3
+appId: ${APP_ID}
+---
+- launchApp:
+    arguments:
+      AppleLanguages: "(en)"
+# [FU-V2] The whole page is blocked, no other page can be entered
+- extendedWaitUntil:
+    visible: "Update OpenPeas"
+    timeout: 30000
+- assertVisible: "You have 1.0.0; 9.9.9 or later is required"
+- assertNotVisible: "Pane"
+# [FU-A2] Go update
+- tapOn: "Update"
+# [FU-S2] The server lowers the minimum version again (restart the dev-stack without MIN_APP_VERSION_IOS); after the app reopens there is no need to sign in again, the connected computer is still there, and settings are still there
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Computer online"
+    timeout: 30000
+- assertNotVisible: "Sign in with email"
+- tapOn: "Me"
+- assertVisible: "1 computer · .*" # TODO: stale text, check
+- tapOn: "Settings"
+- assertVisible: "System"

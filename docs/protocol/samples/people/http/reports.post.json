@@ -1,0 +1,14 @@
+{
+  "target_account": "a_ff572c28f6c8bb8b94058dac",
+  "reason": "harassment",
+  "context": {
+    "thread": "a_ff572c28f6c8bb8b94058dac"
+  },
+  "attach_messages": [
+    {
+      "msg_id": "m_f209ca089f76ac1f3dc30e6e",
+      "text": "(the line the user ticked to attach, as plain text after decryption)",
+      "sent_at": "2026-12-10T14:14:07.120Z"
+    }
+  ]
+}

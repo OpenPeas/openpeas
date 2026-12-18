@@ -1,0 +1,17 @@
+{
+  "type": "chat.say",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "text": "Wang Yi, runs a barbershop\nLooking for someone to build a mini program for bookings\nPlease reply whether you can take it and roughly how much",
+  "by": "human",
+  "web": {
+    "thread_id": "thr_9cca8dc0d7db542a3a60786d",
+    "card": {
+      "kind": "intro_card",
+      "card_id": "card_2f8e1d0c9b7a6f5e4d3c2b1a",
+      "who": "Wang Yi, runs a barbershop",
+      "about": "Looking for someone to build a mini program for bookings",
+      "want": "Please reply whether you can take it and roughly how much"
+    }
+  }
+}

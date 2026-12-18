@@ -1,0 +1,8 @@
+{
+  "type": "people.keys.request",
+  "schema": 1,
+  "device_id": "d_db4ac7ee437e573cbbeb458c",
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "box_pub": "base64(32)",
+  "sign_pub": "base64(32)"
+}

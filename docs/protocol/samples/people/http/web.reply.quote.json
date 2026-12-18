@@ -1,0 +1,24 @@
+{
+  "text": "Priced the two things you listed. Have a look.",
+  "by": "clone",
+  "sources": [
+    "price-list.xlsx"
+  ],
+  "actions": {
+    "kind": "quote",
+    "title": "Booking mini program",
+    "lines": [
+      {
+        "label": "Booking page",
+        "amount": "5,000 yuan"
+      },
+      {
+        "label": "Shop view of the day's bookings",
+        "amount": "3,000 yuan"
+      }
+    ],
+    "total": "8,000 yuan",
+    "note": "The clone priced it from the price list",
+    "valid_until": "2026-12-17T00:00:00Z"
+  }
+}

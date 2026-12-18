@@ -1,0 +1,13 @@
+{
+  "type": "daily.action",
+  "schema": 1,
+  "device_id": "d_phone_4b20",
+  "created_at": "2026-11-06T08:14:02+08:00",
+  "action_id": "a_01J9ZM1T5H",
+  "batch_id": "b_01J9ZK3Q8M",
+  "item_id": "s_2026-11-06_01",
+  "stable_key": "brand-studio-ad-first-night",
+  "action": "start",
+  "start_text": "Check how many orders the new checkout retry saved on its first night live: starting from the failed-payment step, count the orders that paid after a retry and the ones that were abandoned.",
+  "project_key": "p_9c21d4"
+}

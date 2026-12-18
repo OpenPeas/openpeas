@@ -1,0 +1,32 @@
+{
+  "type": "chat.say",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "text": "",
+  "by": "clone",
+  "card": {
+    "kind": "build_run",
+    "build_id": "bd_0c7f3a91c25d4e6f8a1b2c3d",
+    "title": "Li Qin Catches Fruit",
+    "page_kind": "game",
+    "steps": [
+      {
+        "label": "Worked out the gameplay: fruit falls down, faster the more you catch",
+        "state": "done"
+      },
+      {
+        "label": "Drew the scene: an orchard and a bamboo basket",
+        "state": "done"
+      },
+      {
+        "label": "Wrote the scoring",
+        "state": "doing",
+        "note": "Catch one for 1 point; miss 3 and it’s over"
+      },
+      {
+        "label": "Playing it through myself first; will hand it over if all is fine",
+        "state": "todo"
+      }
+    ]
+  }
+}

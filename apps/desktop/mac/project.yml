@@ -1,0 +1,144 @@
+# The Mac UI. Generate the Xcode
+# project with `xcodegen` (the .xcodeproj is not committed): `cd apps/desktop/mac && xcodegen`.
+name: CouchShip
+options:
+  bundleIdPrefix: com.couchship
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+packages:
+  # Automatic updates (MIT). 2.10.1 released 2026-10-25.
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.1
+  # The terminal beside the main window (MIT, a copy of 1.18.0).
+  SwiftTerm:
+    path: Vendor/SwiftTerm
+settings:
+  base:
+    MARKETING_VERSION: "0.0.0" # the same version as the core (crates/core) and the plugin
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    CODE_SIGN_IDENTITY: "-" # ad hoc for development
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+targets:
+  CouchShip:
+    type: application
+    platform: macOS
+    sources:
+      - path: CouchShip
+    info:
+      path: CouchShip/Info.plist
+      properties:
+        CFBundleDisplayName: CouchShip
+        # On disk the app stays CouchShip.app; people see OpenPeas, from each language's InfoPlist.strings. Finder takes that name
+        # only with this on and the one above the same as the file's.
+        LSHasLocalizedDisplayName: true
+        # The About window's small print: the company as the website's footer writes it (build_site.py COMPANY).
+        NSHumanReadableCopyright: "© 2026 Contrarian Algorithms LLC"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSUIElement: true # a menu bar app: no Dock icon until the main window opens
+        # A notification stays until answered or closed, its buttons showing
+        # (the window waits for it). Only the default for a new install; System Settings decides after.
+        NSUserNotificationAlertStyle: alert
+        LSMinimumSystemVersion: "14.0"
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, zh-Hans, ja, ko, fr, es]
+        # Sparkle: the feed on the website's downloads/ (CloudFront), the EdDSA public
+        # key whose private half signs every update. The app asks
+        # once whether to update automatically, so Sparkle's own first-launch prompt is off.
+        SUFeedURL: https://openpeas.com/downloads/appcast.xml
+        SUPublicEDKey: XfBt2a0TWEMU+SQRBHUPYUYr0mNpkTLi/E20kiCw53w= # gitleaks:allow (public half; the private one is in a keychain)
+        SUEnableAutomaticChecks: true # privacy policy: at launch and about once a day
+        SUScheduledCheckInterval: 86400
+        SUVerifyUpdateBeforeExtraction: true
+        # Going to the tab a task is open in (TheirTerminal.swift); each language in its InfoPlist.strings.
+        NSAppleEventsUsageDescription: "To take you to the tab a task is open in. OpenPeas only switches tabs; it doesn’t read what’s in them."
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true # the local update test feeds http://127.0.0.1
+    dependencies:
+      - package: Sparkle
+      - package: SwiftTerm
+      - target: couchship-media
+        embed: false
+      - target: couchship-apart
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.couchship.mac
+        PRODUCT_NAME: CouchShip
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon # the export with a 10% margin
+        ENABLE_APP_SANDBOX: NO # the core starts `claude` and reads the person's Claude settings
+    postBuildScripts:
+      - name: Put the core and the plugin in the app
+        script: '"${PROJECT_DIR}/scripts/bundle-core.sh"'
+        basedOnDependencyAnalysis: false
+  # The video → 4 frames tool, copied into Contents/MacOS by bundle-core.sh.
+  couchship-media:
+    type: tool
+    platform: macOS
+    sources: [Media]
+    settings:
+      base:
+        PRODUCT_NAME: couchship-media
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+  # Starts Claude Code so that it answers for itself (Apart/main.c), copied the same way.
+  couchship-apart:
+    type: tool
+    platform: macOS
+    sources: [Apart]
+    settings:
+      base:
+        PRODUCT_NAME: couchship-apart
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+  CouchShipTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [CouchShipTests]
+    dependencies:
+      - target: CouchShip
+    postBuildScripts:
+      # The tests read only their own bundle: the repo may sit on another volume, and the app
+      # process touching it would ask for "files on a removable volume" (seen 2026-11-13).
+      - name: Copy the test fixtures into the bundle
+        script: |
+          set -eu
+          ROOT="$(cd "${PROJECT_DIR}/../../.." && pwd)"
+          OUT="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+          mkdir -p "$OUT"
+          cp "$ROOT/docs/protocol/samples/ui/state.json" "$OUT/state.json"
+          cp "$ROOT/target/debug/couchship-fake-core" "$OUT/couchship-fake-core"
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.couchship.mac.tests
+        GENERATE_INFOPLIST_FILE: YES
+  CouchShipUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [CouchShipUITests]
+    dependencies:
+      - target: CouchShip
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.couchship.mac.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: CouchShip
+schemes:
+  CouchShip:
+    build:
+      targets:
+        CouchShip: all
+    test:
+      targets: [CouchShipTests]
+  CouchShipUITests:
+    build:
+      targets:
+        CouchShip: all
+        CouchShipUITests: [test]
+    test:
+      targets: [CouchShipUITests]

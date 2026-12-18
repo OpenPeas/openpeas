@@ -1,0 +1,23 @@
+{
+  "name": "couchship-push-relay",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "selfcheck": "sh scripts/selfcheck.sh"
+  },
+  "dependencies": {
+    "fastify": "5.6.1",
+    "pg": "8.16.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1",
+    "@types/pg": "8.15.5"
+  }
+}

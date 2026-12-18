@@ -1,0 +1,15 @@
+#!/bin/bash
+# Every pgBackRest call goes through here (archive_command, scheduled backups, restore, backup info).
+# PP_BACKUP_S3_KEY_TYPE=temp (official hosting): temporary S3 credentials are read from /run/pp-s3 on every call (refreshed periodically by the host)
+# and handed to pgBackRest through environment variables; they are never written to a config file.
+set -euo pipefail
+if [ "${PP_BACKUP_S3_KEY_TYPE:-}" = temp ]; then
+  for f in key secret token; do
+    [ -s "/run/pp-s3/$f" ] || { echo "pp-pgbackrest: missing temporary S3 credential /run/pp-s3/$f" >&2; exit 1; }
+  done
+  PGBACKREST_REPO1_S3_KEY=$(cat /run/pp-s3/key)
+  PGBACKREST_REPO1_S3_KEY_SECRET=$(cat /run/pp-s3/secret)
+  PGBACKREST_REPO1_S3_TOKEN=$(cat /run/pp-s3/token)
+  export PGBACKREST_REPO1_S3_KEY PGBACKREST_REPO1_S3_KEY_SECRET PGBACKREST_REPO1_S3_TOKEN
+fi
+exec pgbackrest "$@"

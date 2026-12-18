@@ -1,0 +1,118 @@
+name: CI
+
+# The checks of the public repository. Every step here runs on files that are in this repository.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    # The core, the ledger, the protocol types and the crypto: formatting, lints, every test.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+
+  typescript:
+    # Types of the phone app and the shared packages; then the list of
+    # third-party licenses, which fails when a client part depends on GPL-family code.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -r typecheck
+      - run: python3 -I scripts/third_party_licenses.py --modules . --out "$RUNNER_TEMP/third-party.md"
+
+  phone:
+    # The phone app's unit tests. Some of them talk to the real core (the phone and the computer must
+    # agree on every byte), so the core is built first. The few that need a running account service
+    # skip themselves here; the server job below tests the service itself.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: cargo build --locked -p pocketpane-core
+      - run: cd apps/mobile && npx tsc -p . --noEmit
+      - run: cd apps/mobile && node --test 'src/**/*.test.ts'
+
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: node --test plugin/src/*.nodetest.ts
+
+  server:
+    # Account service and push relay, against a real PostgreSQL 16 and a Mosquitto with its dynamic
+    # security plugin. selfcheck.sh starts and stops both. (The admin console's page tests need Chrome
+    # and run on a developer's machine.)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: PostgreSQL 16 and Mosquitto
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16 mosquitto mosquitto-clients
+          sudo systemctl stop mosquitto || true
+      - run: cd services/account && npm ci && npx tsc --noEmit
+      - run: cd services/push-relay && npm ci && npx tsc --noEmit
+      - name: Account service tests
+        env:
+          PG_BIN: /usr/lib/postgresql/16/bin
+          MOSQUITTO_BIN: /usr/sbin/mosquitto
+          MOSQUITTO_CTRL: /usr/bin/mosquitto_ctrl
+          MOSQUITTO_DYNSEC: /usr/lib/x86_64-linux-gnu/mosquitto_dynamic_security.so
+        run: cd services/account && sh scripts/selfcheck.sh
+      - name: Push relay tests
+        env:
+          PG_BIN: /usr/lib/postgresql/16/bin
+        run: cd services/push-relay && sh scripts/selfcheck.sh
+
+  mac-strings:
+    # The Mac app's language files: every key in every language, no developer jargon on screen. The
+    # drawing page: the committed copy is the built one. The Swift tests need Xcode and run with
+    # apps/desktop/mac/scripts/test-all.sh.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 apps/desktop/mac/strings/build.py --check
+      - run: python3 packages/drawing/build.py --check
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks git --redact --no-banner

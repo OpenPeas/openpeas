@@ -1,0 +1,14 @@
+{
+  "claim": {
+    "ask_ref": "ef2d64132ea33bf4e079d41246488cb2",
+    "device_id": "d_d48616cc4b41ba113a26b669",
+    "claimed_ms": 1796912047188,
+    "reason": "received",
+    "transfer_to": null
+  },
+  "error": {
+    "code": "conflict",
+    "message": "This task already belongs to another computer",
+    "request_id": "r_9d1c4b7e2a0f6c3d8e5b1a2c"
+  }
+}

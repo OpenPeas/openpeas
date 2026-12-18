@@ -1,0 +1,11 @@
+{
+  "type": "ask.run",
+  "schema": 1,
+  "device_id": "d_0e03df48a594f5f1ffc08180",
+  "created_at": "2026-12-17T20:14:12.000Z",
+  "what": "draft",
+  "draft_id": "dr_af72250d489ae165bf74a26d",
+  "step": "aside",
+  "text": "Oh, and it needs to support dark mode",
+  "turn": 1
+}

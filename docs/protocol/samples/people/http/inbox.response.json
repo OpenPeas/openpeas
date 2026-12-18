@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "seq": 1842,
+      "server_ms": 1796912047188,
+      "sealed_by": "e2e",
+      "envelope": {
+        "see": "envelope.json"
+      }
+    },
+    {
+      "seq": 1843,
+      "server_ms": 1796912060031,
+      "sealed_by": "server",
+      "envelope": {
+        "see": "envelope.web.json"
+      }
+    }
+  ],
+  "more": false
+}

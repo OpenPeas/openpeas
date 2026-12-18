@@ -1,0 +1,5 @@
+{
+  "type": "snapshot.done",
+  "request_id": "sr_1",
+  "jpeg_b64": "base64(JPEG)"
+}

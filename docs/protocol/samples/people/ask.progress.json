@@ -1,0 +1,15 @@
+{
+  "type": "ask.progress",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "by": "clone",
+  "role": "taker",
+  "seen_event_id": "m_79a3599e0d0c0fa3576bd03d",
+  "text": "The button has been moved to where both columns can see it; now changing the file name",
+  "doing": "working",
+  "item_states": {
+    "it_1": "done",
+    "it_2": "working"
+  }
+}

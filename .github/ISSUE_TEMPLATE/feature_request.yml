@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest something OpenPeas should do.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to get done
+      description: Describe the situation, not the solution. Where are you, what's running on your computer, what do you need from your phone?
+      placeholder: I'm away from my desk and three windows are waiting. I want to approve the safe ones without reading each command.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you handle it today
+      placeholder: I open each card and read the command, which takes a few minutes.
+  - type: textarea
+    id: wish
+    attributes:
+      label: What would you like to happen
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else (optional)
+      description: Screenshots, sketches, links to similar tools.

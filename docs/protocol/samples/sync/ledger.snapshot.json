@@ -1,0 +1,72 @@
+{
+  "type": "ledger.snapshot",
+  "schema": 1,
+  "device_id": "d_pc_7c1e",
+  "created_at": "2026-11-10T08:20:00.000Z",
+  "epoch": "k3j9x2ab",
+  "version": 42,
+  "computer": {
+    "label": "Office MacBook Pro",
+    "quota": { "h5": { "pct": 62, "reset_at": "2026-11-10T12:00:00Z" }, "d7": null },
+    "today_tokens": 1200000
+  },
+  "cards": [
+    {
+      "id": "c_9f2a",
+      "kind": "permission",
+      "task_id": "t_41b0",
+      "since": "2026-11-10T08:06:00Z",
+      "choices": ["allow", "deny"],
+      "title": "Run a command",
+      "command": "node chaos.mjs --drop 0.3",
+      "tool": "bash"
+    },
+    {
+      "id": "c_9f2b",
+      "kind": "permission",
+      "task_id": "t_41b0",
+      "since": "2026-11-10T08:07:00Z",
+      "choices": ["allow", "deny"],
+      "title": "Edit a file",
+      "tool": "edit",
+      "file": "src/relay.ts",
+      "diff": [{ "op": "-", "text": "retry(3)" }, { "op": "+", "text": "retry(5)" }],
+      "add": 1,
+      "del": 1
+    },
+    {
+      "id": "c_9f2c",
+      "kind": "question",
+      "task_id": "t_52c1",
+      "since": "2026-11-10T08:10:00Z",
+      "question": "Chinese first, or Chinese and English together?",
+      "options": [{ "id": "o1", "label": "Chinese first" }, { "id": "o2", "label": "Both together", "description": "Two more days" }],
+      "multi": false
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t_41b0",
+      "name": "Resend after relay drop",
+      "project": "pocketpane",
+      "branch": "relay-retry",
+      "stage": "doing",
+      "busy": true,
+      "window": "open",
+      "tier": "ask",
+      "last_activity": "2026-11-10T08:07:00Z",
+      "windows": ["9b3c7a87-0f30-4091-bd9b-0a802d3f46fd"],
+      "last_command": "npm test"
+    },
+    {
+      "id": "t_52c1",
+      "name": "Organize the research notes",
+      "project": "notes",
+      "stage": "doing",
+      "busy": false,
+      "window": "stopped",
+      "tier": "official",
+      "last_activity": "2026-11-10T08:10:00Z"
+    }
+  ]
+}

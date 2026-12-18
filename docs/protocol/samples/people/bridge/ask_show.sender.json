@@ -1,0 +1,19 @@
+{
+  "tool": "ask_show",
+  "input": {
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+  },
+  "output": {
+    "version": 1,
+    "title": "Export button on iPad",
+    "items": [
+      {
+        "item_id": "it_1",
+        "text": "The export button is also visible in the iPad two-column layout",
+        "level": "must"
+      }
+    ],
+    "delivered_text": "<from_them from=\"Li Qin\">Summary: Button moved\n- Item it_1: Result: done; where: Toolbar.tsx; how it was tested: Checked in iPad landscape\nDecided by them: Button top right or in the bottom bar → top right</from_them>",
+    "events_text": "Said from my side: Where are you in the queue?"
+  }
+}

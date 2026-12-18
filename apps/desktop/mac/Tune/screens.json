@@ -1,0 +1,12 @@
+{
+ "01-asleep": "1 Still asleep", "02-hello": "2 Hello, I'm awake", "03-gender": "3 Who are you?", "04-age": "4 Age", "05-either": "5 Pick one of two", "06-either2": "6 Pick one of two (second)",
+ "07-scene": "7 Small scene", "08-insight": "8 What I see in you", "08b-insight-others": "8 · Another phrasing", "09-hobbies": "9 Hobbies", "10-hobby-more": "10 One more hobby question",
+ "11-tone": "11 Tone of voice", "11b-tone-own": "11 · Write your own", "12-free": "12 Free talk", "13-fork": "13 Talk about work?", "14-work-what": "14 What you do", "14b-projects-said-nothing": "14 · Can't tell which kind", "14c-no-projects": "14 · No projects",
+ "15-work-kind": "15 Kind of work", "16-serves": "16 Who comes to you", "17-does": "17 How it can help", "18-price": "18 Price", "19-tone-work": "19 Tone at work", "20-free-work": "20 Free talk about work",
+ "20b-pro": "20 · Make it public?", "20c-pro-sure": "20 · Ask again", "21-materials": "21 Any ready materials?", "21b-materials-given": "21 · Some added", "21c-materials-page": "21 · Paste a URL",
+ "22-know": "22 Almost know you", "22b-know-without": "22 · Missing a few", "23-about": "23 This is the you I know", "23b-about-edit": "23 · Editing a line", "23c-about-plain": "23 · No work talk", "23d-about-pricing": "23 · Editing price",
+ "23e-about-writing": "23 · Writing", "24-trial": "24 Try a chat first", "24b-trial-empty": "24 · Not started yet", "24c-trial-fixed": "24 · Fixed", "24d-trial-failed": "24 · No reply", "24e-trial-own": "24 · What's wrong with my own",
+ "25-address": "25 Give it an address", "25b-address-taken": "25 · Taken", "25c-address-sure": "25 · Ask again", "25d-address-looking": "25 · Thinking of a name", "25e-address-reserved": "25 · Reserved name", "26-poster": "26 Poster",
+ "30-thinking": "Thinking of the next question", "31-quota": "Quota used up", "32-offline": "Offline", "33-no-claude": "No Claude Code", "34-left-out": "One line not saved", "35-back": "Back one question", "36-keys": "Choose with keyboard", "37-moving": "Waiting after answering",
+ "38-asleep-noface": "Still asleep · no photo", "39-poster-noface": "Poster · no photo"
+}

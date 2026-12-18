@@ -1,0 +1,32 @@
+{
+  "type": "self.ask.check",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "items": [
+    {
+      "item_id": "it_1",
+      "verdict": "ok",
+      "note": "The button is visible in the screenshot"
+    },
+    {
+      "item_id": "it_3",
+      "verdict": "doubt",
+      "note": "The other side hasn’t tried it yet",
+      "rounds": 2
+    }
+  ],
+  "delivery_event_id": "m_5c1e0b5ad7f2e4b1c9a80d31",
+  "decisions": [
+    {
+      "decision_id": "dc_1",
+      "text": "Put the button at the top right or in the bottom bar",
+      "chose": "Top right",
+      "options": [
+        "Top right",
+        "Bottom bar"
+      ],
+      "kind": "clone_decided"
+    }
+  ]
+}

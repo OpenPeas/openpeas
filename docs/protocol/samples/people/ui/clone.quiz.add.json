@@ -1,0 +1,10 @@
+{
+  "type": "clone.quiz.add",
+  "text": "Which mountain do I go to most often?",
+  "options": [
+    "Fragrant Hills",
+    "Baiwang Mountain",
+    "Phoenix Ridge"
+  ],
+  "answer": 2
+}

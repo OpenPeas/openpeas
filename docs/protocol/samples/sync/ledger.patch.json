@@ -1,0 +1,46 @@
+{
+  "type": "ledger.patch",
+  "schema": 1,
+  "device_id": "d_pc_7c1e",
+  "created_at": "2026-11-10T08:21:00.000Z",
+  "epoch": "k3j9x2ab",
+  "base_version": 42,
+  "version": 43,
+  "to_version": 43,
+  "ops": [
+    { "op": "remove", "coll": "cards", "id": "c_9f2a", "reason": "answered_on_pc" },
+    {
+      "op": "upsert",
+      "coll": "tasks",
+      "item": {
+        "id": "t_41b0",
+        "name": "Resend after relay drop",
+        "project": "pocketpane",
+        "branch": "relay-retry",
+        "stage": "doing",
+        "busy": false,
+        "window": "open",
+        "tier": "ask",
+        "last_activity": "2026-11-10T08:21:00Z"
+      }
+    },
+    {
+      "op": "upsert",
+      "coll": "cards",
+      "item": {
+        "id": "c_a001",
+        "kind": "permission",
+        "task_id": "t_41b0",
+        "since": "2026-11-10T08:21:00Z",
+        "choices": ["allow", "deny"],
+        "command": "git push"
+      }
+    },
+    {
+      "op": "set",
+      "coll": "computer",
+      "item": { "label": "Office MacBook Pro", "quota": { "h5": null, "d7": null }, "today_tokens": null }
+    },
+    { "op": "remove", "coll": "tasks", "id": "t_0001" }
+  ]
+}

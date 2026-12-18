@@ -1,0 +1,43 @@
+{
+  "type": "self.ask.draft",
+  "schema": 1,
+  "created_at": "2026-12-17T20:14:07.120Z",
+  "draft_id": "dr_af72250d489ae165bf74a26d",
+  "to": "a_ff572c28f6c8bb8b94058dac",
+  "stage": "looking",
+  "turn": 1,
+  "said": "Add a contacts row to the usage page so you can see who the clone’s spending goes to; needed before Friday",
+  "brief": {
+    "title": "Add a contacts row to the usage page"
+  },
+  "steps": [
+    {
+      "kind": "say",
+      "at": "2026-12-17T20:13:51.004Z",
+      "text": "I’ll first find the usage page and where spending is recorded in the project."
+    },
+    {
+      "kind": "search",
+      "at": "2026-12-17T20:13:53.410Z",
+      "what": "UsageScreen"
+    },
+    {
+      "kind": "read",
+      "at": "2026-12-17T20:13:55.902Z",
+      "file": "src/screens/usage/UsageScreen.tsx"
+    },
+    {
+      "kind": "read",
+      "at": "2026-12-17T20:14:01.233Z",
+      "file": "src/people/ask/cost.ts"
+    },
+    {
+      "kind": "say",
+      "at": "2026-12-17T20:14:05.871Z",
+      "text": "The usage page is currently laid out in three blocks: today, this week and this month. Each matter’s cost is recorded in src/people/ask/cost.ts and hasn’t been totaled per person yet."
+    }
+  ],
+  "doing": "Reading docs/screens/usage.md",
+  "project": "p_3f2a91c0d4e5",
+  "project_name": "CouchShip"
+}

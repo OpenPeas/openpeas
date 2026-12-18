@@ -1,0 +1,54 @@
+{
+  "device_list": {
+    "type": "device_list",
+    "schema": 1,
+    "account_id": "a_ff572c28f6c8bb8b94058dac",
+    "version": 7,
+    "issued_at": "2026-12-10T14:14:07.120Z",
+    "account_sign_pub": "base64(32)",
+    "devices": [
+      {
+        "device_id": "d_b96b50c0af7fe583124d2ab0",
+        "kind": "phone",
+        "name": "iPhone",
+        "box_pub": "base64(32)",
+        "sign_pub": "base64(32)",
+        "caps": [
+          "people/1",
+          "ask/1"
+        ],
+        "added_at": "2026-12-10T09:00:07.120Z"
+      },
+      {
+        "device_id": "d_d48616cc4b41ba113a26b669",
+        "kind": "pc",
+        "name": "Li Qin's MacBook",
+        "box_pub": "base64(32)",
+        "sign_pub": "base64(32)",
+        "caps": [
+          "people/1",
+          "ask/1",
+          "clone/1",
+          "made/1"
+        ],
+        "added_at": "2026-12-10T10:30:07.120Z"
+      }
+    ],
+    "sig": "base64(64)"
+  },
+  "pending_devices": [
+    {
+      "device_id": "d_5e0a9c3f71b24d8e6a1c0f93",
+      "kind": "pc",
+      "name": "Mac mini",
+      "box_pub": "base64(32)",
+      "sign_pub": "base64(32)",
+      "caps": [
+        "people/1",
+        "ask/1"
+      ],
+      "registered_ms": 1796990047120,
+      "pending": true
+    }
+  ]
+}

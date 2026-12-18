@@ -1,0 +1,10 @@
+{
+  "tool": "ask_progress",
+  "input": {
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "text": "Button moved, now working on the file name"
+  },
+  "output": {
+    "ok": true
+  }
+}

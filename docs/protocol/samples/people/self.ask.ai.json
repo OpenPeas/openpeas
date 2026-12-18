@@ -1,0 +1,9 @@
+{
+  "type": "self.ask.ai",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "purpose": "said",
+  "outcome": "quota",
+  "card_text": "Out of usage. Reading resumes after 14:00",
+  "resets_at": "2026-12-10T22:00:00Z"
+}

@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "seq": 12,
+      "from": "clone",
+      "text": "All done. I played it through once myself.",
+      "card": {
+        "kind": "build_done",
+        "build_id": "build-7f3a91c2",
+        "page_id": "pg_0eb236e50de35c59c03b6362",
+        "page_kind": "game",
+        "title": "Lin Xiao's Fruit Catch",
+        "url": "https://d111111abcdef8.cloudfront.net/p/4f2a9c0e7b1d4a6f8e3c5b7d9a1f2e4c",
+        "expires_ms": 1799504047188,
+        "builds_left": 2,
+        "page_state": "live"
+      },
+      "files": [
+        {
+          "file_id": "vf_2d4b6f8a0c1e3a5b7d9f1e3c",
+          "name": "screenshot.jpg",
+          "size": 48211,
+          "mime": "image/jpeg"
+        }
+      ],
+      "server_ms": 1796912047188
+    }
+  ],
+  "more": false,
+  "state": "open",
+  "online": true,
+  "over_quota": false
+}

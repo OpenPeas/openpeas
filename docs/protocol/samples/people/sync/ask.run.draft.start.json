@@ -1,0 +1,15 @@
+{
+  "type": "ask.run",
+  "schema": 1,
+  "device_id": "d_0e03df48a594f5f1ffc08180",
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "what": "draft",
+  "step": "start",
+  "draft_id": "dr_af72250d489ae165bf74a26d",
+  "to": "a_ff572c28f6c8bb8b94058dac",
+  "said": "Li Qin, the export button is gone on iPad. Please fix it, put the date in the file name, and keep old data for a month",
+  "project": "p_3f2a91c0d4e5",
+  "project_name": "CouchShip",
+  "turn": 1,
+  "lang": "en"
+}

@@ -1,0 +1,11 @@
+{
+  "tool": "people_list",
+  "input": {},
+  "output": [
+    {
+      "contact_ref": "cr_1",
+      "name": "李琴",
+      "scope": "project"
+    }
+  ]
+}

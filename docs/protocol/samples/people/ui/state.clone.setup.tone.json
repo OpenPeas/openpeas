@@ -1,0 +1,80 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": false,
+    "screen": "question",
+    "color": 0.7,
+    "thinking": false,
+    "trouble": null,
+    "left_out": [],
+    "can_back": true,
+    "can_next": false,
+    "question": {
+      "id": "q_12",
+      "kind": "tone",
+      "above": null,
+      "title": "A friend says \"I'm late again, you won't be mad, right?\" How do you reply?",
+      "sub": "Pick the one that sounds most like you, and I'll talk in that tone.",
+      "tag": "",
+      "pick": "one",
+      "options": [
+        {
+          "title": "Easygoing",
+          "title_key": "tone.0",
+          "sub": "Going out for a wander~ You?",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Short",
+          "title_key": "tone.1",
+          "sub": "Heading out.",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Jokey",
+          "title_key": "tone.2",
+          "sub": "Breaking up with the sofa, heading out.",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Warm",
+          "title_key": "tone.3",
+          "sub": "Want to go everywhere! Let's go together!",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Formal",
+          "title_key": "tone.4",
+          "sub": "I would usually go out for a walk.",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Gentle and thoughtful",
+          "title_key": "tone.5",
+          "sub": "If the weather's nice I go out for a walk and look at the trees.",
+          "sub_key": "",
+          "args": []
+        }
+      ],
+      "picked": [],
+      "chosen": null,
+      "wrote": "",
+      "skipped": false,
+      "can_skip": true,
+      "can_write": true,
+      "can_reroll": true,
+      "fallback": false,
+      "key": "",
+      "title_key": "tone",
+      "sub_key": "sub.tone",
+      "args": []
+    },
+    "here": "q_12",
+    "without": []
+  }
+}

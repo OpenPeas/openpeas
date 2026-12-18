@@ -1,0 +1,10 @@
+{
+  "type": "ledger.sync.request",
+  "schema": 1,
+  "device_id": "d_phone_4b20",
+  "created_at": "2026-11-10T08:19:59.000Z",
+  "have_version": -1,
+  "reason": "connected",
+  "connects": 1,
+  "caps": ["parts", "waiting"]
+}

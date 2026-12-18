@@ -1,0 +1,14 @@
+{
+  "type": "clone.setup.set",
+  "about_me": [
+    {
+      "section": "daily",
+      "line_id": "ab_2",
+      "text": "On weekends I just want to lie around."
+    }
+  ],
+  "topics": {
+    "family": false
+  },
+  "name": "Xiao Ning"
+}

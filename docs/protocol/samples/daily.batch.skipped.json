@@ -1,0 +1,21 @@
+{
+  "type": "daily.batch",
+  "schema": 1,
+  "device_id": "d_7f3a9c1e",
+  "created_at": "2026-11-08T13:05:00+08:00",
+  "batch_id": "b_01JA2M9D4C",
+  "revision": 1,
+  "day": "2026-11-08",
+  "status": "skipped",
+  "valid_until": "2026-11-08T23:59:59+08:00",
+  "source": {
+    "generated_at": "2026-11-08T13:05:00+08:00",
+    "windows_read": 0,
+    "windows_empty": 0,
+    "verified": "none"
+  },
+  "suggestions": [],
+  "revisit": [],
+  "skipped_notes": [],
+  "notice": "no_run"
+}

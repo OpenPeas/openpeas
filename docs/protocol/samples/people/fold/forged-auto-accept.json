@@ -1,0 +1,103 @@
+{
+  "note": "auto_accepted does not match the parent (no accept_partial in the parent points to it): treat it as an ordinary new matter starting from sent",
+  "sender": "a_a1d89c8988c8ea1479d2fd34",
+  "taker": "a_ff572c28f6c8bb8b94058dac",
+  "parent_events": [
+    {
+      "msg_id": "m_9ee9feb37285c52a219fef00",
+      "server_ms": 1000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.brief",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "human",
+        "role": "sender",
+        "seen_event_id": null,
+        "title": "t",
+        "one_line": "o",
+        "want": "w",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 30 days",
+            "level": "nice"
+          }
+        ],
+        "origin_said": "…",
+        "decider": "sender"
+      }
+    },
+    {
+      "msg_id": "m_c5b74de1b1faa51081dd7d53",
+      "server_ms": 2000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.accept",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "human",
+        "role": "taker",
+        "seen_event_id": "m_9ee9feb37285c52a219fef00"
+      }
+    }
+  ],
+  "events": [
+    {
+      "msg_id": "m_5f9642dd9bdedbfe1b02f8e2",
+      "server_ms": 4100,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.brief",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_ed964d7bdd01e6b4a968d9cc",
+        "by": "clone",
+        "role": "sender",
+        "seen_event_id": null,
+        "parent_ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "auto_accepted": true,
+        "title": "t",
+        "one_line": "o",
+        "want": "w",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 30 days",
+            "level": "nice"
+          }
+        ],
+        "origin_said": "…",
+        "decider": "sender"
+      }
+    }
+  ],
+  "expect": {
+    "state": "sent",
+    "version": 1,
+    "conflicts": [],
+    "skipped": []
+  }
+}

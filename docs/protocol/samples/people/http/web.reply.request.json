@@ -1,0 +1,18 @@
+{
+  "text": "Happy to take it. Could you tell me roughly what you need?",
+  "by": "clone",
+  "actions": {
+    "kind": "clarify",
+    "question": "Roughly when do you need it?",
+    "options": [
+      {
+        "label": "This month",
+        "note": "Start with the most important parts"
+      },
+      {
+        "label": "No rush, take your time"
+      }
+    ]
+  },
+  "client_id": "c_2b90e17c44"
+}

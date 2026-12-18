@@ -1,0 +1,11 @@
+<resources>
+    <string name="push_channel_name">Notifications</string>
+    <!-- Channels for contact push notifications (PushService.kt), one per kind -->
+    <string name="people_channel_msg">Messages de vos contacts</string>
+    <string name="people_channel_request">Demandes de contact</string>
+    <string name="people_channel_decide">En attente de votre décision</string>
+    <string name="people_channel_event">Avancement des tâches confiées</string>
+    <string name="people_default_msg">Vous avez un nouveau message</string>
+    <string name="people_default_decide">Quelque chose attend votre décision</string>
+    <string name="people_default_event">Il y a du nouveau</string>
+</resources>

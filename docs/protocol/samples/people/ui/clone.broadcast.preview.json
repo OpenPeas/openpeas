@@ -1,0 +1,9 @@
+{
+  "type": "clone.broadcast.preview",
+  "text": "I'm away next week, so replies will be a bit slow",
+  "to": "all",
+  "reply": {
+    "rewritten": "Ning is away next week, so replies will be a bit slow. Leave a message if it's urgent.",
+    "recipients": 12
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "type": "ask.deliver",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "by": "clone",
+  "role": "taker",
+  "seen_event_id": "m_3039e44e1460a26cdae42fe4",
+  "summary": "All three are changed; checked on iPad, iPhone untouched.",
+  "items": [
+    {
+      "item_id": "it_1",
+      "result": "done",
+      "where": "apps/mobile/src/screens/task/Toolbar.tsx",
+      "how_verified": "iPad simulator landscape two-column screenshot",
+      "evidence": [
+        {
+          "blob_id": "b_8c3ec1f75283ab90768c7d97",
+          "file_key": "base64(32-byte file key)",
+          "sha256": "hex(64)",
+          "mime": "image/jpeg",
+          "size": 482113,
+          "name": "home-screenshot.jpg",
+          "thumb_jpeg_b64": "base64(thumbnail, 8 KB or less)"
+        }
+      ],
+      "files_changed": [
+        "src/pages/Usage.tsx",
+        "src/pages/Usage.test.tsx"
+      ]
+    },
+    {
+      "item_id": "it_2",
+      "result": "done",
+      "where": "apps/mobile/src/export/name.ts",
+      "how_verified": "Unit test export-name: 3 cases pass",
+      "evidence": []
+    },
+    {
+      "item_id": "it_3",
+      "result": "unknown",
+      "where": "services/account/src/sweep.ts",
+      "how_verified": "Not verified",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "dc_1",
+      "text": "Put the button at the top right or in the bottom bar",
+      "chose": "Top right",
+      "options": [
+        "Top right",
+        "Bottom bar"
+      ],
+      "by": "clone"
+    }
+  ]
+}

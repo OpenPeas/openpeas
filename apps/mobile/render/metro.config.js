@@ -1,0 +1,4 @@
+const path = require('path'); const base = require('../metro.config.js'); const { mergeConfig } = require('@react-native/metro-config');
+const R = path.join(__dirname, 'rn.js'), S = path.join(__dirname, 'stub.js'), L = path.join(__dirname, 'fakeLink.ts');
+const natives = /^(react-native-(?!get-random)|@react-native-async-storage|@react-native-documents|@dr\.pogodin|@react-navigation)/;
+module.exports = mergeConfig(base, { maxWorkers: 2, serializer: { getPolyfills: () => [], getModulesRunBeforeMainModule: () => [] }, resolver: { resolveRequest: (c, n, p) => { if (n === 'react-native') return { type: 'sourceFile', filePath: R }; if (n.startsWith('react-native/')) return { type: 'sourceFile', filePath: S }; if (n === 'react-native-get-random-values') return { type: 'empty' }; if (natives.test(n)) return { type: 'sourceFile', filePath: S }; if (/mqttLink(\.ts)?$/.test(n)) return { type: 'sourceFile', filePath: L }; return c.resolveRequest(c, n, p); } } });

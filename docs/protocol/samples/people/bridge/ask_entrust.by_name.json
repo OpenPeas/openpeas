@@ -1,0 +1,25 @@
+{
+  "tool": "ask_entrust",
+  "input": {
+    "name": "李琴",
+    "title": "Export button on iPad",
+    "one_line": "The export button is squeezed out in the iPad two-column layout",
+    "want": "…",
+    "items": [
+      {
+        "text": "The export button is also visible in the iPad two-column layout",
+        "level": "must"
+      },
+      {
+        "text": "Exported file names include the date",
+        "level": "nice"
+      }
+    ],
+    "estimate": "half a day",
+    "origin_said": "Ask Li Qin to fix the export button on iPad"
+  },
+  "output": {
+    "draft_id": "dr_af72250d489ae165bf74a26d",
+    "adds_to_window": true
+  }
+}

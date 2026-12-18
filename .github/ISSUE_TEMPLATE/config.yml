@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea to discuss
+    url: https://github.com/OpenPeas/openpeas/discussions
+    about: Ask how something works or talk through an idea.
+  - name: Security problem
+    url: https://github.com/OpenPeas/openpeas/security/advisories/new
+    about: Report it privately. Please don't open a public issue.

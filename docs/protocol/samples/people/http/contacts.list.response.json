@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "account_id": "a_ff572c28f6c8bb8b94058dac",
+      "email": "li@example.com",
+      "since_ms": 1796825647120,
+      "notify": "all",
+      "sealed_profile_version": 3,
+      "reach": "ok",
+      "server": null,
+      "by_code": "k7m2qx4vb7tz3hn6ycw6rd"
+    }
+  ]
+}

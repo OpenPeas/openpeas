@@ -1,0 +1,14 @@
+{
+  "type": "clone.settings.set",
+  "lang": "zh-Hans",
+  "rules": [
+    {
+      "name": "Sign-up",
+      "text": "Ask for the name, the number of people and the day."
+    },
+    {
+      "name": "Venue booking",
+      "text": "Ask which day, from what time to what time, and how many people; not available on Mondays."
+    }
+  ]
+}

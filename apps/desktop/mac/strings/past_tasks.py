@@ -1,0 +1,8 @@
+# Open a task from before install to see its conversation (“Tasks from before install”): the computer reads it live from Claude’s own records;
+# when it cannot, the top of the conversation says why in one line. Same thing as on the phone (detail.past*).
+ROWS = [
+    ('detail.pastReading', 'Reading this task’s earlier conversation', '正在读这件任务以前的对话', 'このタスクの以前の会話を読み込み中', '이 작업의 이전 대화를 읽는 중', 'Lecture de l’ancienne conversation de cette tâche', 'Leyendo la conversación anterior de esta tarea'),
+    ('detail.pastNone', 'Claude keeps conversations for 30 days; this task’s is gone', 'Claude 只留最近 30 天的对话，这件任务的已经没有了', 'Claude が残す会話は最近 30 日分だけで、このタスクの会話はもうありません', 'Claude는 최근 30일 동안의 대화만 남겨서, 이 작업의 대화는 더 이상 없어요', 'Claude ne garde les conversations que 30 jours ; celle de cette tâche n’existe plus', 'Claude guarda las conversaciones 30 días; la de esta tarea ya no está'),
+    ('detail.pastFailed', 'Couldn’t read the earlier conversation this time. Open it again in a moment', '这次没读到以前的对话，过一会儿再打开试试', '今回は以前の会話を読み込めませんでした。少ししてからもう一度開いてください', '이번에는 이전 대화를 읽지 못했어요. 잠시 후 다시 열어 보세요', 'Impossible de lire l’ancienne conversation cette fois. Rouvrez-la dans un instant', 'Esta vez no se pudo leer la conversación anterior. Vuelve a abrirla en un momento'),
+    ('detail.pastUnsupported', 'This Mac can’t read earlier conversations: it needs Apple silicon', '这台 Mac 读不了以前的对话：要用苹果芯片的 Mac', 'この Mac では以前の会話を読めません（Apple シリコンの Mac が必要です）', '이 Mac에서는 이전 대화를 읽을 수 없어요. Apple 실리콘 Mac이 필요해요', 'Ce Mac ne peut pas lire les anciennes conversations : il faut une puce Apple', 'Esta Mac no puede leer conversaciones anteriores: necesita un chip de Apple'),
+]

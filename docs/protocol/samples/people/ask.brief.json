@@ -1,0 +1,60 @@
+{
+  "type": "ask.brief",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "by": "clone",
+  "role": "sender",
+  "seen_event_id": null,
+  "title": "Export button on iPad",
+  "one_line": "The export button gets squeezed out in iPad two-column view; fix it and add the date",
+  "estimate": "Half a day",
+  "due_at": "2026-12-12T09:00:00.000Z",
+  "decider": "sender",
+  "want": "In iPad landscape two-column view, the export button at the top right of the task page is not visible. Fix it, and put the date in the exported file name.",
+  "why": "Users can’t export anything on iPad; two people asked about it this week.",
+  "know_first": "The iPhone layout was just settled last week. Don’t touch it.",
+  "items": [
+    {
+      "item_id": "it_1",
+      "text": "The export button is visible in iPad two-column view too",
+      "level": "must"
+    },
+    {
+      "item_id": "it_2",
+      "text": "Exported file names include the date",
+      "level": "must"
+    },
+    {
+      "item_id": "it_3",
+      "text": "Keep old data for 30 days",
+      "level": "nice"
+    }
+  ],
+  "fixed": [
+    "Don’t change how the button looks, only where it is"
+  ],
+  "your_choices": [
+    "Write dates like 2026-12-10"
+  ],
+  "open": [
+    "How long to keep old data isn’t finally decided yet"
+  ],
+  "unsure": [
+    "Whether to change iPad portrait too"
+  ],
+  "careful": "Don’t touch the layout on iPhone",
+  "attachments": [
+    {
+      "blob_id": "b_8c3ec1f75283ab90768c7d97",
+      "file_key": "base64(32-byte file key)",
+      "sha256": "hex(64)",
+      "mime": "image/jpeg",
+      "size": 482113,
+      "name": "home-screenshot.jpg",
+      "thumb_jpeg_b64": "base64(thumbnail, 8 KB or less)"
+    }
+  ],
+  "project_hint": "CouchShip",
+  "origin_said": "Li Qin, the export button is gone on iPad. Please fix it, put the date in the file name, and keep old data for a month"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "msg.ack",
+  "schema": 1,
+  "device_id": "d_phone_4b20",
+  "created_at": "2026-11-10T08:22:00.500Z",
+  "ack_of": "3e0b7f54-c6dd-4a3a-9b88-9f4a5c6d7e8f"
+}

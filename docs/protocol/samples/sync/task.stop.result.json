@@ -1,0 +1,9 @@
+{
+  "type": "task.stop.result",
+  "schema": 1,
+  "device_id": "d_pc_7c1e",
+  "created_at": "2026-11-10T08:25:01.000Z",
+  "task_id": "t_41b0",
+  "stop_msg_id": "2d9a6e43-b5cc-4f2f-8a77-8e3f4b5c6d7e",
+  "outcome": "stopped"
+}

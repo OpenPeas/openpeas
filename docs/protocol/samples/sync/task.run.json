@@ -1,0 +1,8 @@
+{
+  "type": "task.run",
+  "schema": 1,
+  "device_id": "d_phone_4b20",
+  "created_at": "2026-12-08T15:40:00.000Z",
+  "task_id": "t_41b0",
+  "command": "npm test -- --watch=false"
+}

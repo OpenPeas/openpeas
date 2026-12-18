@@ -1,0 +1,178 @@
+{
+  "note": "How an \"@name\" at the start of a line is recognised (protocol-bridge 10.2). name is null: the line is not for a person and goes to Claude as usual; text is what is left to send after the name, and if it is empty nothing is sent and the notice says only a name was written. A case without names uses the list at the top. Many cases are Chinese on purpose: they test @-mentions of CJK names, full-width spaces and punctuation.",
+  "names": [
+    "李琴",
+    "李琴明",
+    "Li Qin"
+  ],
+  "cases": [
+    {
+      "line": "@李琴 明天再说",
+      "name": "李琴",
+      "text": "明天再说"
+    },
+    {
+      "line": "  @李琴\n第一行\n第二行 ",
+      "name": "李琴",
+      "text": "第一行\n第二行"
+    },
+    {
+      "line": "@李琴明 在吗",
+      "name": "李琴明",
+      "text": "在吗"
+    },
+    {
+      "line": "@Li Qin hello",
+      "name": "Li Qin",
+      "text": "hello"
+    },
+    {
+      "line": "@李琴　全角空格也算",
+      "name": "李琴",
+      "text": "全角空格也算"
+    },
+    {
+      "line": "@李琴，明天再说",
+      "name": "李琴",
+      "text": "明天再说"
+    },
+    {
+      "line": "@李琴：第 3 条改成留 7 天",
+      "name": "李琴",
+      "text": "第 3 条改成留 7 天"
+    },
+    {
+      "line": "@李琴。在吗",
+      "name": "李琴",
+      "text": "在吗"
+    },
+    {
+      "line": "@李琴；在吗",
+      "name": "李琴",
+      "text": "在吗"
+    },
+    {
+      "line": "@李琴！！ 快看",
+      "name": "李琴",
+      "text": "快看"
+    },
+    {
+      "line": "@李琴？在吗",
+      "name": "李琴",
+      "text": "在吗"
+    },
+    {
+      "line": "@李琴、在吗",
+      "name": "李琴",
+      "text": "在吗"
+    },
+    {
+      "line": "@李琴, 在吗",
+      "name": "李琴",
+      "text": "在吗"
+    },
+    {
+      "line": "@李琴:在吗",
+      "name": "李琴",
+      "text": "在吗"
+    },
+    {
+      "line": "@Li Qin; hi",
+      "name": "Li Qin",
+      "text": "hi"
+    },
+    {
+      "line": "@Li Qin! hi",
+      "name": "Li Qin",
+      "text": "hi"
+    },
+    {
+      "line": "@李琴?在吗",
+      "name": "李琴",
+      "text": "在吗"
+    },
+    {
+      "line": "@李琴明，在吗",
+      "name": "李琴明",
+      "text": "在吗"
+    },
+    {
+      "line": "＠李琴 在吗",
+      "name": "李琴",
+      "text": "在吗"
+    },
+    {
+      "line": "＠李琴，在吗",
+      "name": "李琴",
+      "text": "在吗"
+    },
+    {
+      "line": "@李琴 ，标点在空格后面是他要说的",
+      "name": "李琴",
+      "text": "，标点在空格后面是他要说的"
+    },
+    {
+      "line": "@李琴",
+      "name": "李琴",
+      "text": ""
+    },
+    {
+      "line": "@李琴：",
+      "name": "李琴",
+      "text": ""
+    },
+    {
+      "line": "@李琴明天再说",
+      "name": null
+    },
+    {
+      "line": "@李琴.md 看看这个文件",
+      "name": null
+    },
+    {
+      "line": "@李琴/笔记.md",
+      "name": null
+    },
+    {
+      "line": "@李琴-草稿.txt",
+      "name": null
+    },
+    {
+      "line": "@src/app.ts 看看",
+      "name": null
+    },
+    {
+      "line": "问问 @李琴 行不行",
+      "name": null
+    },
+    {
+      "line": "李琴 你好",
+      "name": null
+    },
+    {
+      "line": "@ 李琴 在吗",
+      "name": null
+    },
+    {
+      "line": "@",
+      "name": null
+    },
+    {
+      "line": "",
+      "name": null
+    },
+    {
+      "line": "@王芳 在吗",
+      "name": null
+    },
+    {
+      "line": "/compact",
+      "name": null
+    },
+    {
+      "line": "@李琴 在吗",
+      "name": null,
+      "names": []
+    }
+  ]
+}

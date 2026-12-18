@@ -1,0 +1,11 @@
+{
+  "type": "self.device.welcome",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "join_msg_id": "m_de61eac8c9f609fcc85d996b",
+  "account_sign_priv": "base64(32-byte Ed25519 private key)",
+  "profile_key": "base64(32)",
+  "claim_key": "base64(32)",
+  "device_list_version": 8,
+  "profile_version": 3
+}

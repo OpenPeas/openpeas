@@ -1,0 +1,11 @@
+{
+  "tool": "ask_question",
+  "input": {
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "text": "Should portrait be changed too?",
+    "about_item_id": "it_1"
+  },
+  "output": {
+    "question_id": "q_3"
+  }
+}

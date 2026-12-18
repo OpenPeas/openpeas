@@ -1,0 +1,54 @@
+# Tasks page (cases TK-*). Simulated computer: dev-fake-pc.ts (t1~t9).
+# Covers: TK-S1 TK-V2 TK-V3 TK-A3 TK-A4 TK-V5 TK-S6 TK-A5 TK-A6 TK-A1 TK-A9
+# Not covered yet: TK-A2 (needs a released task in awaiting verification, t8) TK-A7 TK-A8 TK-S2 TK-S3 TK-S4 TK-S5 TK-S7 TK-V1 TK-V4 TK-V6
+appId: ${APP_ID}
+---
+- runFlow: ../common/start.yaml
+- tapOn: "Tasks"
+# [TK-S1] Groups
+- assertVisible: "Done, one step left"
+- assertVisible: "Working on it" # TODO: stale text, check
+# [TK-V2] Windows that were closed (folded away) and not wrapped up are not under "In progress"; they go into the row below and are still there when tapped (the t4 session list adds history)
+- scrollUntilVisible:
+    element: "Closed windows not wrapped up .*" # TODO: stale text, check
+- tapOn: "Closed windows not wrapped up .*" # TODO: stale text, check
+- assertVisible: "Backfill session list history"
+- back
+# [TK-V3] Ones with no changed files and idle go into "No changes" (t6, tidying the research notes)
+- scrollUntilVisible:
+    element: "Tidy research notes"
+- assertVisible: "No changes"
+# [TK-A3] Tap a row to enter the task detail
+- tapOn: "Relay reconnect retry"
+- assertVisible: "Conversation" # TODO: stale text, check
+- back
+# [TK-A4] [TK-V5] Search: matches only name, project, and branch
+- tapOn: "Search"
+- inputText: "relay-retry"
+- assertVisible: "Relay reconnect retry"
+- assertVisible: "Searches task names and projects only, not conversations"
+# [TK-S6] No results
+- eraseText: 40
+- inputText: "what was said in the chaos stress test"
+- assertVisible: "Nothing found for “what was said in the chaos stress test”"
+- tapOn: "Cancel"
+# [TK-A5] [TK-A6] By project, start a new task inside a project (project already chosen)
+- tapOn: "By project"
+- tapOn: "couchship"
+- tapOn: "New task"
+- assertVisible: "In couchship" # TODO: stale text, check
+- tapOn: "Cancel"
+- back
+- tapOn: "By stage" # TODO: stale text, check
+# [TK-A1] Ask the window to merge (t3, the implementation plan for QR pairing, already committed)
+- tapOn: "Ask the window to merge into main" # TODO: stale text, check
+- assertVisible: "Will send to the window for you: merge pairing into main"
+# [TK-A9] Sending a message to a task whose window is not open: first asks whether to continue in the background (task-detail TDS2)
+- scrollUntilVisible:
+    element: "Closed windows not wrapped up .*" # TODO: stale text, check
+- tapOn: "Closed windows not wrapped up .*" # TODO: stale text, check
+- tapOn: "Backfill session list history"
+- tapOn: "Your message"
+- inputText: "Carry on"
+- tapOn: "Send"
+- assertVisible: "The window isn't open" # TODO: stale text, check

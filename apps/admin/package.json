@@ -1,0 +1,12 @@
+{
+  "name": "couchship-admin-web",
+  "private": true,
+  "type": "module",
+  "description": "CouchShip admin web pages. There is no build step: the account service serves the files in public/ unchanged under /admin.",
+  "scripts": {
+    "test": "cd ../../services/account && ADMIN_PAGES=1 sh scripts/selfcheck.sh"
+  },
+  "devDependencies": {
+    "playwright-core": "1.64.1"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "ask.brief",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "ask_id": "ask_07fb06d7e272ec380b78e6a0",
+  "by": "human",
+  "role": "sender",
+  "seen_event_id": null,
+  "title": "Booking mini program",
+  "one_line": "Customers can book a time in WeChat",
+  "decider": "sender",
+  "want": "Customers can book a time in WeChat",
+  "items": [
+    {
+      "item_id": "it_1",
+      "text": "Customers can pick a time and book",
+      "level": "must"
+    },
+    {
+      "item_id": "it_2",
+      "text": "The shop can see the day’s bookings",
+      "level": "must"
+    },
+    {
+      "item_id": "it_3",
+      "text": "Needed by: end of the month",
+      "level": "must"
+    }
+  ],
+  "origin_said": "Customers can book a time in WeChat",
+  "card_id": "card_995dc07728a5581f305414be"
+}

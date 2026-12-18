@@ -1,0 +1,7 @@
+/* 系统权限弹窗的说明文字（zh-Hans）。和 Info.plist 里的英文一一对应，界面语言见 src/i18n。 */
+"NSCameraUsageDescription" = "用来扫电脑上的码、联系人的码，拍头像，和拍照发给电脑上的窗口。";
+"NSMicrophoneUsageDescription" = "点一下话筒说话时录音，转成文字，看过再发给电脑上的窗口；拍视频发给电脑上的窗口时也录声音。";
+/* 选图走系统选图器，不弹这个框；图片和文件组件里带读相册的代码，没这句包会被 App Store Connect 判失败（90683） */
+"NSPhotoLibraryUsageDescription" = "只在你选头像，或选照片、视频发给电脑上的窗口时用。";
+/* 「我的二维码」存成图片：走系统分享面板的「存储图像」，没有这句会闪退 */
+"NSPhotoLibraryAddUsageDescription" = "只在你把自己的二维码存成图片时用。";

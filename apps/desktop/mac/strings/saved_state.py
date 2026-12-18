@@ -1,0 +1,45 @@
+
+ROWS = [
+    # changes that are done only say saved; do not guess “not merged yet” for the computer (same wording as the phone’s detail.whereSaved, tasks.stSaved)
+    ('where.saved', 'Done and saved', '改好了，都存好了', '変更は保存済みです', '변경을 모두 저장했습니다', 'Modifié et enregistré', 'Hecho y guardado'),
+    # “Recent tasks” under “Working on it” on Home (same wording as the phone’s home.recent)
+    ('home.recent', 'Recent tasks', '最近的任务', '最近のタスク', '최근 작업', 'Tâches récentes', 'Tareas recientes'),
+    # open “still running in the background” to see details (same wording as the phone’s bg.*)
+    ('bg.listTitle %lld', '%lld still running', '后台还有 %lld 件', '裏でまだ %lld 件', '백그라운드에 %lld건 남음', '%lld encore en cours', '%lld siguen en marcha'),
+    ('bg.listBack', 'All running work', '后台还有几件', '裏の作業一覧', '백그라운드 작업 목록', 'Tout le travail en cours', 'Todo el trabajo en marcha'),
+    ('bg.kindShell', 'Background command', '后台命令', '裏のコマンド', '백그라운드 명령', 'Commande en arrière-plan', 'Comando en segundo plano'),
+    ('bg.kindHelper', 'Helper', '帮手', 'ヘルパー', '도우미', 'Assistant', 'Ayudante'),
+    ('bg.kindMonitor', 'Watching', '盯着', '見張り', '지켜보기', 'Surveillance', 'Vigilancia'),
+    ('bg.kindFlow', 'Workflow', '一套流程', '一連の作業', '작업 흐름', 'Enchaînement', 'Flujo'),
+    ('bg.kindWatch', 'Watching a page', '盯着网页', 'ページの見張り', '페이지 지켜보기', 'Surveille une page', 'Vigila una página'),
+    ('bg.kindOther', 'Background work', '后台的活', '裏の作業', '백그라운드 작업', 'Travail en arrière-plan', 'Trabajo en segundo plano'),
+    ('bg.brief', 'What it was sent to do', '派它去做什么', '頼んだこと', '맡긴 일', 'Ce qui lui a été demandé', 'Lo que se le pidió'),
+    ('bg.doing', 'What it’s doing', '它在做什么', '今していること', '지금 하는 일', 'Ce qu’il fait', 'Lo que está haciendo'),
+    ('bg.report', 'What it reported back', '它交回来的', '返ってきた報告', '돌려준 결과', 'Ce qu’il a rapporté', 'Lo que entregó'),
+    ('bg.doneTitle', 'Done', '做完了', '完了', '완료', 'Terminé', 'Listo'),
+    ('bg.expand', 'Show all', '展开全文', '全文を表示', '전체 보기', 'Tout afficher', 'Ver todo'),
+    ('bg.collapse', 'Show less', '收起', '閉じる', '접기', 'Réduire', 'Ver menos'),
+    ('bg.stopThis', 'Stop this', '停掉这件', 'これを止める', '이것 중지', 'Arrêter', 'Detener'),
+    # background command page: the command is collapsed by default, the latest output (same wording as the phone’s bg.*)
+    ('bg.command', 'The command', '跑的是哪条命令', '実行中のコマンド', '실행 중인 명령', 'La commande', 'El comando'),
+    ('bg.output', 'Latest output', '最新的输出', '最新の出力', '최신 출력', 'Dernière sortie', 'Última salida'),
+    ('bg.noOutput', 'No output yet', '还没有输出', 'まだ出力がありません', '아직 출력이 없어요', 'Pas encore de sortie', 'Todavía no hay salida'),
+    ('bg.stillRunning', 'Still running — this updates by itself', '还在跑，输出会自己刷新', '実行中。出力は自動で更新されます', '아직 실행 중이에요. 출력은 자동으로 새로고침돼요', 'Toujours en cours — se met à jour tout seul', 'Sigue en marcha; se actualiza solo'),
+    ('bg.sep', ', ', '、', '、', ', ', ', ', ', '),
+    ('bg.nRun %lld', 'Ran %lld commands', '跑了 %lld 条命令', 'コマンドを %lld 回実行', '명령 %lld개 실행', '%lld commandes lancées', '%lld comandos ejecutados'),
+    ('bg.nEdit %lld', 'Edited %lld files', '改了 %lld 个文件', '%lld 個のファイルを編集', '파일 %lld개 수정', '%lld fichiers modifiés', '%lld archivos editados'),
+    ('bg.nRead %lld', 'Read %lld files', '看了 %lld 个文件', '%lld 個のファイルを読みました', '파일 %lld개 읽음', '%lld fichiers lus', '%lld archivos leídos'),
+    ('bg.nSearch %lld', 'Searched %lld times', '查找了 %lld 次', '%lld 回検索', '%lld번 찾음', '%lld recherches', '%lld búsquedas'),
+    ('bg.nAgent %lld', 'Sent %lld helpers', '派了 %lld 个帮手', 'ヘルパーに %lld 回頼みました', '도우미 %lld명 보냄', '%lld assistants envoyés', '%lld ayudantes enviados'),
+    ('bg.nWeb %lld', 'Looked online %lld times', '查了 %lld 次网页', 'Web を %lld 回調べました', '웹 %lld번 찾아봄', '%lld recherches web', '%lld búsquedas web'),
+    ('bg.nowRead %@', 'Reading %@', '正在看 %@', '%@ を読んでいます', '%@ 읽는 중', 'Lit %@', 'Leyendo %@'),
+    ('bg.nowEdit %@', 'Editing %@', '正在改 %@', '%@ を編集中', '%@ 수정 중', 'Modifie %@', 'Editando %@'),
+    ('bg.nowSearch', 'Searching', '正在查找', '検索中', '찾는 중', 'Recherche', 'Buscando'),
+    ('bg.nowWeb', 'Looking things up online', '正在查网页', 'Web を調べています', '웹을 찾아보는 중', 'Cherche sur le web', 'Buscando en la web'),
+    ('bg.nowCmd', 'Running a command', '正在跑一条命令', 'コマンドを実行中', '명령 실행 중', 'Lance une commande', 'Ejecutando un comando'),
+    ('bg.nowAgent', 'Sent another helper', '又派了一个帮手', '別のヘルパーに頼みました', '도우미를 하나 더 보냄', 'A envoyé un autre assistant', 'Envió otro ayudante'),
+    ('bg.nowOther', 'Working out the next step', '在想下一步', '次の手を考えています', '다음 단계를 생각하는 중', 'Réfléchit à la suite', 'Pensando el siguiente paso'),
+    # “Not now” (same wording as the phone’s today.again*)
+    ('today.againNothing', 'Nothing new this time', '这次没想到新的', '今回は新しい案がありません', '이번에는 새 제안이 없습니다', 'Rien de nouveau cette fois', 'Nada nuevo esta vez'),
+    ('today.againFailed', 'That didn’t work. Click again', '这次没想出来，再点一次', 'うまくいきませんでした。もう一度どうぞ', '이번에는 되지 않았습니다. 다시 눌러 주세요', 'Ça n’a pas marché. Réessayez', 'No salió. Vuelve a hacer clic'),
+]

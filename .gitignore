@@ -1,0 +1,38 @@
+.DS_Store
+__pycache__/
+
+# Output of local suggestion trial runs; stays on this machine
+docs/daily-suggestions/
+
+target/
+dist/
+*.tsbuildinfo
+node_modules/
+
+# Mobile: local link to the flat root node_modules, used by Gradle (not committed)
+apps/mobile/node_modules
+apps/mobile/android/local.properties
+
+# Mobile: relay credentials for development (written by scripts/dev-relay-pair.ts)
+apps/mobile/dev-relay*.local.json
+apps/mobile/dev-pc-code.local.txt
+apps/mobile/.phone-inbox.local/
+
+# Per-machine Claude Code permission settings, not committed (shared hooks live in .claude/settings.json)
+.claude/settings.local.json
+
+# Promo video: frame captures and renders stay out of git
+assets/video/frames/
+assets/video/out/
+assets/video/**/*.mp4
+assets/video/**/*.mov
+# Except the final cut, kept in git so it survives cleaning the working tree
+!assets/video/films/*.mp4
+# The Mac UI's Xcode project is generated from apps/desktop/mac/project.yml (xcodegen)
+apps/desktop/mac/CouchShip.xcodeproj/
+
+# Screenshots from image exports and UI reviews stay out of git
+/output/
+
+# Output of the UI tuning tool (apps/desktop/mac/Tune)
+apps/desktop/mac/.tune/

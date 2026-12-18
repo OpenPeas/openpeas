@@ -1,0 +1,16 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": false,
+    "screen": "hello",
+    "color": 0.1,
+    "thinking": false,
+    "trouble": null,
+    "left_out": [],
+    "can_back": false,
+    "can_next": true,
+    "question": null,
+    "here": "hello",
+    "without": []
+  }
+}

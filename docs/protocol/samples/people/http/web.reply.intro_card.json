@@ -1,0 +1,11 @@
+{
+  "text": "I tidied it into three lines for you. Take a look.",
+  "by": "clone",
+  "actions": {
+    "kind": "intro_card",
+    "card_id": "card_2f8e1d0c9b7a6f5e4d3c2b1a",
+    "who": "Wang Yi, runs a barbershop",
+    "about": "Looking for someone to build a mini program with booking",
+    "want": "Reply on whether you can take it and roughly how much"
+  }
+}

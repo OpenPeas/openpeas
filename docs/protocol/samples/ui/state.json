@@ -1,0 +1,101 @@
+{
+  "ask": null,
+  "badge": 1,
+  "banners": [],
+  "core_version": "0.0.0",
+  "main": null,
+  "mini": {
+    "cards": [
+      {
+        "always": "npm test",
+        "answer_here": true,
+        "asks_recent": 1,
+        "choices": [
+          "allow",
+          "allow_always",
+          "deny",
+          "explain"
+        ],
+        "command": "npm test",
+        "explain": {
+          "impact": "local",
+          "more": 0,
+          "steps": [
+            {
+              "k": "test"
+            }
+          ]
+        },
+        "id": "c1",
+        "kind": "permission",
+        "since": "2026-12-05T10:51:57.795Z",
+        "task_id": "t_1_ep1_d_pc_ui",
+        "title": "Run the tests",
+        "tool": "bash"
+      }
+    ],
+    "computer": {
+      "relay": {
+        "since": 0,
+        "up": true
+      }
+    },
+    "daily": null,
+    "projects": [],
+    "tasks": [
+      {
+        "branch": "main",
+        "id": "t_1_ep1_d_pc_ui",
+        "last_activity": "2026-12-05T10:51:57.795Z",
+        "last_turn_at": "2026-12-05T10:51:57.795Z",
+        "name": "main",
+        "project": "couchship",
+        "stage": "doing",
+        "started_at": "2026-12-05T10:51:57.795Z",
+        "tier": "ask",
+        "window": "open"
+      }
+    ]
+  },
+  "notify": [
+    {
+      "card_id": "c1",
+      "id": "c1",
+      "kind": "cmd",
+      "task_name": "main"
+    }
+  ],
+  "results": [],
+  "screen": "mini",
+  "settings": {
+    "about": {
+      "claude_version": null,
+      "core_version": "0.0.0",
+      "plugin_bundled": null,
+      "plugin_version": "1"
+    },
+    "claude_version": null,
+    "daily": false,
+    "daily_time": "07:30",
+    "habits": [],
+    "hand_over": [],
+    "home": "terminal",
+    "home_picked": false,
+    "hotkey": null,
+    "keep_awake": true,
+    "keep_awake_refused": false,
+    "launch_at_login": false,
+    "notifications": true,
+    "pinned": false,
+    "plugin_version": null,
+    "presence_quiet": true,
+    "quota_alert": true,
+    "retention_days": 30,
+    "uninstall": null
+  },
+  "setup": null,
+  "version": 7,
+  "people": {
+    "status": "no_phone"
+  }
+}

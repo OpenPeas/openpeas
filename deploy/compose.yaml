@@ -1,0 +1,362 @@
+# CouchShip server: the one setup shared by self-hosting and official hosting.
+# Start: cd deploy && cp .env.example .env (fill in domain and SMTP) && docker compose up -d
+# Only the reverse proxy (caddy) opens public ports 80 and 443; the account service, PostgreSQL, Mosquitto and the metrics port are reachable only on the compose internal network.
+# The push relay (services/push-relay) is a public service run by the product team and is not part of the self-hosted stack: the account service points at https://push.couchship.com by default (see PUSH_RELAY_URL in the account service).
+# No secrets are stored here: on first start secrets-init generates them randomly into volumes mounted only into the services that need them (services/account/scripts/gen-secrets.sh).
+name: couchship
+
+# The stdout log of every container (what docker compose logs shows) is size-limited: at most 3 files of 10 MB, rotated when full.
+# Only the account service's request log records IPs and addresses containing device ids; it does not write to stdout but to the account-logs volume by day, and whole files are deleted when they expire (LOG_DIR, see the account service).
+# The reverse proxy keeps no access log (configs.caddyfile) and Mosquitto logs only errors and warnings (broker-setup.sh).
+x-logging: &pp-logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  # ---------- One-off preparation ----------
+  secrets-init:
+    image: ${COUCHSHIP_ACCOUNT_IMAGE:-${PP_ACCOUNT_IMAGE:-couchship/account:local}}
+    logging: *pp-logging
+    build:
+      # The build context is the repository root: the image must include the admin web pages (apps/admin/public); the root .dockerignore admits only the few things needed
+      context: ..
+      dockerfile: services/account/Dockerfile
+    user: "0:0"
+    entrypoint: ["sh", "/app/scripts/gen-secrets.sh"]
+    network_mode: none
+    restart: "no"
+    volumes:
+      - secrets-account:/out/account
+      - secrets-migrate:/out/migrate
+      - secrets-postgres:/out/postgres
+      - secrets-broker:/out/broker
+
+  broker-conf:
+    image: ${COUCHSHIP_ACCOUNT_IMAGE:-${PP_ACCOUNT_IMAGE:-couchship/account:local}}
+    logging: *pp-logging
+    user: "0:0"
+    entrypoint: ["sh", "/app/scripts/broker-setup.sh"]
+    network_mode: none
+    restart: "no"
+    environment:
+      BROKER_ADMIN_USER: ${BROKER_ADMIN_USER:-pp-admin}
+      BROKER_SERVICE_USER: ${BROKER_SERVICE_USER:-account-service}
+      RELAY_OFFLINE_TTL_SEC: ${RELAY_OFFLINE_TTL_SEC:-604800}
+      RELAY_QUEUE_MAX_MESSAGES: ${RELAY_QUEUE_MAX_MESSAGES:-200}
+      RELAY_QUEUE_MAX_BYTES: ${RELAY_QUEUE_MAX_BYTES:-1048576}
+    volumes:
+      - broker-conf:/out
+    depends_on:
+      secrets-init:
+        condition: service_completed_successfully
+
+  # The migration superuser (creates and alters tables) runs first, then creates or updates pp_app, the application identity the account service uses at runtime (CRUD on the application tables only, src/db-app-role.ts)
+  migrate:
+    image: ${COUCHSHIP_ACCOUNT_IMAGE:-${PP_ACCOUNT_IMAGE:-couchship/account:local}}
+    logging: *pp-logging
+    command: ["sh", "-c", "node scripts/migrate.ts && node scripts/db-app-role.ts"]
+    restart: "no"
+    environment:
+      PP_DB_HOST: postgres
+      PP_DB_USER: pp
+      PP_DB_PASSWORD_FILE: postgres_password
+    volumes:
+      - secrets-migrate:/run/pp-secrets:ro
+    networks: [backend]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ---------- Long-running services: restart automatically when they die, all with health checks ----------
+  postgres:
+    image: ${COUCHSHIP_POSTGRES_IMAGE:-${PP_POSTGRES_IMAGE:-couchship/postgres:16.15-pgbackrest2.60.0}}
+    logging: *pp-logging
+    build: ./postgres
+    init: true
+    restart: unless-stopped
+    shm_size: 128m
+    environment:
+      POSTGRES_USER: pp
+      POSTGRES_DB: pp
+      POSTGRES_PASSWORD_FILE: /run/pp-secrets/postgres_password
+      # Connections over the network (including 127.0.0.1) always require a password (scram); only the local socket inside the container needs none (used by the scheduled backup and restore scripts).
+      # Takes effect only when the database is first created
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=trust
+      PP_BACKUP_REPO_TYPE: ${COUCHSHIP_BACKUP_REPO_TYPE:-${PP_BACKUP_REPO_TYPE:-posix}}
+      PP_BACKUP_S3_BUCKET: ${COUCHSHIP_BACKUP_S3_BUCKET:-${PP_BACKUP_S3_BUCKET:-}}
+      PP_BACKUP_S3_REGION: ${COUCHSHIP_BACKUP_S3_REGION:-${PP_BACKUP_S3_REGION:-}}
+      PP_BACKUP_S3_ENDPOINT: ${COUCHSHIP_BACKUP_S3_ENDPOINT:-${PP_BACKUP_S3_ENDPOINT:-}}
+      PP_BACKUP_S3_KEY_TYPE: ${COUCHSHIP_BACKUP_S3_KEY_TYPE:-${PP_BACKUP_S3_KEY_TYPE:-shared}}
+      PP_BACKUP_S3_URI_STYLE: ${COUCHSHIP_BACKUP_S3_URI_STYLE:-${PP_BACKUP_S3_URI_STYLE:-host}}
+      # Keep 13 days, a full backup every 19 hours, one round per hour (each round expires first): restorable to at least 13 days ago; deleted data, in the worst case,
+      # disappears from backups after 13×24 + 19 + 2×1 + 2 = 335 hours (under 14 days; the formula and derivation are in deploy/postgres/pp-retention-check.sh)
+      PP_BACKUP_RETENTION_DAYS: ${COUCHSHIP_BACKUP_RETENTION_DAYS:-${PP_BACKUP_RETENTION_DAYS:-13}}
+      PP_BACKUP_FULL_EVERY_HOURS: ${COUCHSHIP_BACKUP_FULL_EVERY_HOURS:-${PP_BACKUP_FULL_EVERY_HOURS:-19}}
+      PP_ARCHIVE_TIMEOUT: ${COUCHSHIP_ARCHIVE_TIMEOUT:-${PP_ARCHIVE_TIMEOUT:-300}}
+      PP_BACKUP_CHECK_SEC: ${COUCHSHIP_BACKUP_CHECK_SEC:-${PP_BACKUP_CHECK_SEC:-3600}}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - pgbackrest-repo:/var/lib/pgbackrest
+      - secrets-postgres:/run/pp-secrets:ro
+      # Official hosting: temporary S3 credentials written periodically by the host; unused when self-hosting, empty
+      - s3-creds:/run/pp-s3:ro
+      # The scheduled backup writes the last successful full backup and expire times; the account service reads them to produce metrics (alerts BackupFullStale, BackupExpireStale)
+      - backup-status:/run/pp-backup-status
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -h 127.0.0.1 -U pp -d pp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      secrets-init:
+        condition: service_completed_successfully
+
+  # Mosquitto 2.1.2 plus the pp_internal_only plugin (deploy/broker): the admin identity and the account service identity may not log in through 8083 (WSS)
+  mosquitto:
+    image: ${COUCHSHIP_BROKER_IMAGE:-${PP_BROKER_IMAGE:-couchship/broker:2.1.2}}
+    logging: *pp-logging
+    build: ./broker
+    restart: unless-stopped
+    # Each device needs one connection and one file descriptor: the container's default soft limit is 1024, which a thousand online devices exhaust, after which new connections and the dynamic security plugin's config writes fail (found in load testing)
+    ulimits:
+      nofile: { soft: 65536, hard: 65536 }
+    environment:
+      BROKER_ADMIN_USER: ${BROKER_ADMIN_USER:-pp-admin}
+    volumes:
+      - broker-conf:/pp/conf:ro
+      - mosquitto-data:/mosquitto/data
+      - secrets-broker:/run/pp-secrets:ro
+    networks: [backend, edge]
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 1883 && nc -z 127.0.0.1 8083"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    depends_on:
+      broker-conf:
+        condition: service_completed_successfully
+
+  account:
+    image: ${COUCHSHIP_ACCOUNT_IMAGE:-${PP_ACCOUNT_IMAGE:-couchship/account:local}}
+    logging: *pp-logging
+    restart: unless-stopped
+    ulimits:
+      nofile: { soft: 65536, hard: 65536 }
+    # The remaining settings (SMTP, login methods, download URLs, limits, ...) are read from deploy/.env; it also starts without a .env (checked as production, reporting whatever is missing)
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8080"
+      METRICS_HOST: 0.0.0.0
+      METRICS_PORT: "9464"
+      PP_DB_HOST: postgres
+      # Runs with the application identity at runtime, not the superuser (the superuser password is not in the account service's volume)
+      PP_DB_USER: pp_app
+      PP_DB_PASSWORD_FILE: postgres_app_password
+      BROKER_URL: mqtt://mosquitto:1883
+      BROKER_ADMIN_USER: ${BROKER_ADMIN_USER:-pp-admin}
+      # Include the public HTTPS port (makes no difference at 443): devices connect correctly even when the reverse proxy is not on 443
+      RELAY_PUBLIC_URL: wss://${COUCHSHIP_DOMAIN:-${PP_DOMAIN:-localhost}}:${COUCHSHIP_HTTPS_PORT:-${PP_HTTPS_PORT:-443}}/mqtt
+      TRUSTED_PROXIES: ${COUCHSHIP_PROXY_IP:-${PP_PROXY_IP:-172.29.240.10}}
+      # Admin pages (see docs/self-hosting.md): enabled by default at https://<domain>/admin; to disable, set COUCHSHIP_ADMIN_ENABLED=0 in .env
+      ADMIN_ENABLED: ${COUCHSHIP_ADMIN_ENABLED:-1}
+      # Push goes through the product team's push relay (self-hosted installs also use the official relay) and is registered automatically on the first push; the key is generated by secrets-init (relay_key).
+      # To run without the relay, set COUCHSHIP_PUSH_RELAY_URL= (empty) in .env and remove the value of the PUSH_RELAY_KEY_FILE line below
+      PUSH_RELAY_URL: ${COUCHSHIP_PUSH_RELAY_URL-https://push.couchship.com}
+      PUSH_RELAY_KEY_FILE: ${COUCHSHIP_PUSH_RELAY_KEY_FILE-/run/pp-secrets/relay_key}
+      BLOB_DIR: /app/var/blobs
+      # Files handed in by web visitors and files the clone sends to visitors (encrypted); stored separately from the files phones send above
+      VISITOR_FILES_DIR: /app/var/visitor-files
+      # Logs are written to files by day and whole files are deleted when they expire (privacy policy: server logs are deleted within 30 days; services/account/src/logs/daily-files.ts).
+      # To view logs: docker compose exec account sh -c 'tail -f /app/var/log/account-*.log'
+      LOG_DIR: /app/var/log
+      LOG_RETENTION_DAYS: ${LOG_RETENTION_DAYS:-30}
+      BACKUP_STATUS_FILE: /run/pp-backup-status/status.json
+    volumes:
+      - secrets-account:/run/pp-secrets:ro
+      - backup-status:/run/pp-backup-status:ro
+      - blobs:/app/var/blobs
+      - visitor-files:/app/var/visitor-files
+      # Official hosting: temporary credentials, written periodically by the host, for the bucket that holds pages made by the clone (aws/made-pages-creds.sh, MADE_PAGES_CREDS_DIR); unused when self-hosting, empty
+      - made-pages-creds:/run/pp-made-pages:ro
+      - account-logs:/app/var/log
+    networks: [backend, edge]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mosquitto:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:9464/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  caddy:
+    image: caddy:2.11.9-alpine@sha256:0bbb055bda6793c999bde78b1b5ce3e89f829fb031af2cf50056ea1246559fee
+    logging: *pp-logging
+    restart: unless-stopped
+    ulimits:
+      nofile: { soft: 65536, hard: 65536 }
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    ports:
+      - "${COUCHSHIP_HTTP_PORT:-${PP_HTTP_PORT:-80}}:80"
+      - "${COUCHSHIP_HTTPS_PORT:-${PP_HTTPS_PORT:-443}}:443"
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      edge:
+        ipv4_address: ${COUCHSHIP_PROXY_IP:-${PP_PROXY_IP:-172.29.240.10}}
+        aliases:
+          - ${COUCHSHIP_DOMAIN:-${PP_DOMAIN:-localhost}}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:2019/config/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    depends_on:
+      account:
+        condition: service_healthy
+
+  # ---------- Monitoring (optional): docker compose --profile monitoring up -d ----------
+  prometheus:
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    logging: *pp-logging
+    profiles: [monitoring]
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=31d
+      - --web.listen-address=:9090
+    configs:
+      - source: prometheus
+        target: /etc/prometheus/prometheus.yml
+      - source: alerts
+        target: /etc/prometheus/alerts.yml
+    volumes:
+      - prometheus-data:/prometheus
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/healthy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.0@sha256:e638797febd034838eca8b98cdbd46f951e9bf7f178777aa8669167406a9946c
+    logging: *pp-logging
+    profiles: [monitoring]
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+    volumes:
+      # First cp monitoring/alertmanager.example.yml monitoring/alertmanager.yml and fill in the recipients
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./monitoring/secrets:/etc/alertmanager/secrets:ro
+      - alertmanager-data:/alertmanager
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9093/-/healthy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+# Reverse proxy configuration: terminates TLS; the account service is served over HTTPS and the relay over WSS. It is written inline here (compose puts the content into the container, so no file needs to be mounted from the host).
+#   COUCHSHIP_DOMAIN  public domain name (use localhost or *.test for local trials and tests)
+#   COUCHSHIP_TLS     internal: use Caddy's own root certificate (local trials, tests); in production enter an email address and Caddy requests a Let's Encrypt certificate automatically
+# No access log (it would contain IPs); only Caddy's own errors are logged.
+configs:
+  caddyfile:
+    content: |
+      {
+      	admin localhost:2019
+      	servers {
+      		protocols h1 h2
+      	}
+      }
+
+      ${COUCHSHIP_DOMAIN:-${PP_DOMAIN:-localhost}} {
+      	tls ${COUCHSHIP_TLS:-${PP_TLS:-internal}}
+
+      	# HSTS: browsers remember to use only HTTPS for this domain (the admin pages rely on cookies). Sent only on HTTPS responses; the HTTP side only redirects
+      	header Strict-Transport-Security "max-age=31536000"
+
+      	# The two paths of the internal port (/metrics, /healthz) are not exposed: the account service does not serve them on 8080 anyway, this adds a second barrier.
+      	# They must be written as a handle block: in Caddy, respond is ordered after handle, so a bare respond would first be forwarded to the account service by the catch-all handle below
+      	@internal path /metrics /metrics/* /healthz /healthz/*
+      	handle @internal {
+      		respond 404
+      	}
+
+      	# Relay: devices connect to wss://<domain>/mqtt, forwarded to Mosquitto's WebSocket port. Plain MQTT (1883) is not exposed
+      	handle /mqtt {
+      		reverse_proxy mosquitto:8083
+      	}
+
+      	# The account service. X-Forwarded-For and X-Forwarded-Proto are overwritten with this proxy's own values; whatever the client wrote is not passed through;
+      	# the account service trusts only this proxy's fixed address in TRUSTED_PROXIES
+      	handle {
+      		reverse_proxy account:8080 {
+      			header_up X-Forwarded-For {remote_host}
+      			header_up X-Forwarded-Proto {scheme}
+      		}
+      	}
+      }
+
+      # Extra sites for official hosting (the push relay). Self-hosted installs have no such folder, so import does nothing (verified with Caddy 2.11.9)
+      import /etc/caddy/extra/*.caddy
+  prometheus:
+    file: ./monitoring/prometheus.yml
+  alerts:
+    file: ./monitoring/alerts.yml
+
+networks:
+  # Internal network: account service, PostgreSQL, Mosquitto, Prometheus. No public ports
+  backend: {}
+  # The reverse proxy and the two services it forwards to. The reverse proxy has a fixed address, and TRUSTED_PROXIES lists only it
+  # Automatically assigned addresses come only from ip_range (the second half); the proxy's fixed address is in the first half, which no other container can obtain (TRUSTED_PROXIES trusts only it)
+  edge:
+    ipam:
+      config:
+        - subnet: ${COUCHSHIP_EDGE_SUBNET:-${PP_EDGE_SUBNET:-172.29.240.0/24}}
+          ip_range: ${COUCHSHIP_EDGE_IP_RANGE:-${PP_EDGE_IP_RANGE:-172.29.240.128/25}}
+
+volumes:
+  pgdata: {}
+  pgbackrest-repo: {}
+  mosquitto-data: {}
+  broker-conf: {}
+  blobs: {}
+  visitor-files: {}
+  made-pages-creds: {}
+  account-logs: {}
+  caddy-data: {}
+  caddy-config: {}
+  prometheus-data: {}
+  alertmanager-data: {}
+  secrets-account: {}
+  secrets-postgres: {}
+  secrets-broker: {}
+  secrets-migrate: {}
+  s3-creds: {}
+  backup-status: {}

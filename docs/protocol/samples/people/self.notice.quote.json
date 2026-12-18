@@ -1,0 +1,15 @@
+{
+  "type": "self.notice",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "notice_id": "nt_9b1446e2756b0e9667b436ad",
+  "kind": "quote",
+  "web_thread_id": "thr_9cca8dc0d7db542a3a60786d",
+  "pending_id": "pd_361f9bdc35b413ccde88b69f",
+  "title": "Wang Yi wants a 20% discount",
+  "line": "Wang Yi wants: 20% off. Per the price list it is 13,000 yuan",
+  "buttons": [
+    "Later",
+    "Take a look"
+  ]
+}

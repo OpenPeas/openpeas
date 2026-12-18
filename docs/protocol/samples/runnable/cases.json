@@ -1,0 +1,228 @@
+{
+  "about": "Which code in Claude's reply gets a \"Run\" button, and what it runs. Shared by the phone (apps/mobile/src/ui/runnable.test.ts) and the Mac (CouchShipTests/RunnableTests.swift): both must give these answers. `run` null: no button. `messages`: a whole reply, and the commands that get a button in it, in order, each once (paragraphs, headings, list items, quotes, tables and code blocks alike; review point 5), as the plugin also counts what Claude said.",
+  "blocks": [
+    {
+      "lang": "bash",
+      "text": "npm test",
+      "run": "npm test"
+    },
+    {
+      "lang": "sh",
+      "text": "git status --short",
+      "run": "git status --short"
+    },
+    {
+      "lang": "shell",
+      "text": "ls -la",
+      "run": "ls -la"
+    },
+    {
+      "lang": "zsh",
+      "text": "brew install jq",
+      "run": "brew install jq"
+    },
+    {
+      "lang": "console",
+      "text": "$ npm run build",
+      "run": "npm run build"
+    },
+    {
+      "lang": "shellsession",
+      "text": "$ make",
+      "run": "make"
+    },
+    {
+      "lang": "Bash",
+      "text": "echo hi",
+      "run": "echo hi"
+    },
+    {
+      "lang": "bash",
+      "text": "  cargo test -j 2  ",
+      "run": "cargo test -j 2"
+    },
+    {
+      "lang": "bash",
+      "text": "\n\npnpm install\n\n",
+      "run": "pnpm install"
+    },
+    {
+      "lang": "bash",
+      "text": "cd app\nnpm test",
+      "run": null
+    },
+    {
+      "lang": "bash",
+      "text": "",
+      "run": null
+    },
+    {
+      "lang": "",
+      "text": "npm test",
+      "run": null
+    },
+    {
+      "lang": "ts",
+      "text": "const a = 1",
+      "run": null
+    },
+    {
+      "lang": "json",
+      "text": "{ \"a\": 1 }",
+      "run": null
+    },
+    {
+      "lang": "",
+      "text": "! npm test",
+      "run": "npm test"
+    },
+    {
+      "lang": "text",
+      "text": "! git pull",
+      "run": "git pull"
+    },
+    {
+      "lang": "bash",
+      "text": "! ls",
+      "run": "ls"
+    },
+    {
+      "lang": "",
+      "text": "!",
+      "run": null
+    },
+    {
+      "lang": "",
+      "text": "! \n",
+      "run": null
+    },
+    {
+      "lang": "",
+      "text": "!important",
+      "run": null
+    },
+    {
+      "lang": "bash",
+      "text": "$",
+      "run": null
+    },
+    {
+      "lang": "",
+      "text": "!npm test",
+      "run": "npm test"
+    },
+    {
+      "lang": "bash",
+      "text": "!git pull --rebase",
+      "run": "git pull --rebase"
+    }
+  ],
+  "inline": [
+    {
+      "text": "! npm test",
+      "run": "npm test"
+    },
+    {
+      "text": "!  gh auth login ",
+      "run": "gh auth login"
+    },
+    {
+      "text": "npm test",
+      "run": null
+    },
+    {
+      "text": "!important",
+      "run": null
+    },
+    {
+      "text": "!= null",
+      "run": null
+    },
+    {
+      "text": "! ",
+      "run": null
+    },
+    {
+      "text": "!npm test",
+      "run": "npm test"
+    },
+    {
+      "text": "!git status --short",
+      "run": "git status --short"
+    },
+    {
+      "text": "!./build.sh --fast",
+      "run": "./build.sh --fast"
+    },
+    {
+      "text": "!ls",
+      "run": null
+    },
+    {
+      "text": "!foo",
+      "run": null
+    },
+    {
+      "text": "!(a && b)",
+      "run": null
+    },
+    {
+      "text": "!isValid && x",
+      "run": null
+    },
+    {
+      "text": "!done ? a : b",
+      "run": null
+    },
+    {
+      "text": "!x == y",
+      "run": null
+    },
+    {
+      "text": "!ok || retry()",
+      "run": null
+    },
+    {
+      "text": "!items.length > 0 ? a : b",
+      "run": null
+    },
+    {
+      "text": "!Foo bar",
+      "run": null
+    }
+  ],
+  "messages": [
+    {
+      "text": "Run `! npm test` first.\n\n```bash\nnpm test\n```\n\nThen `! git status` and `! npm test` again.",
+      "run": [
+        "npm test",
+        "git status"
+      ]
+    },
+    {
+      "text": "## Try `! make`\n\n- then `! make test`\n\n> or `!make lint`\n\n| step | how |\n|---|---|\n| build | `! make` |\n| check | `!make check now` |",
+      "run": [
+        "make",
+        "make test",
+        "make lint",
+        "make check now"
+      ]
+    },
+    {
+      "text": "```sh\ncd app\nnpm i\n```\n\nUse `!important` in CSS, and `npm test` is not a button.",
+      "run": []
+    },
+    {
+      "text": "```console\n$ cargo build\n```\n\n```bash\ncargo build\n```",
+      "run": [
+        "cargo build"
+      ]
+    },
+    {
+      "text": "Check `!isValid && x` and `!done ? a : b`, then run `!npm test`.",
+      "run": [
+        "npm test"
+      ]
+    }
+  ]
+}

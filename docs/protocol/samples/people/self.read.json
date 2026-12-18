@@ -1,0 +1,7 @@
+{
+  "type": "self.read",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "peer": "a_ff572c28f6c8bb8b94058dac",
+  "upto_msg_id": "m_b03e103ede9cf2132747e3a2"
+}

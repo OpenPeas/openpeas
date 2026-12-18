@@ -1,0 +1,18 @@
+{
+  "type": "ask.answer",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "by": "clone",
+  "role": "sender",
+  "seen_event_id": "m_3c84937cd0b1d28af511275a",
+  "question_id": "q_1",
+  "text": "Exported file names in the project are all written like 2026-12-10",
+  "sources": [
+    {
+      "name": "apps/mobile/src/export/name.ts",
+      "part": "File name format"
+    }
+  ],
+  "tentative": true
+}

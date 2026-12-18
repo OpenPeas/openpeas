@@ -1,0 +1,105 @@
+# A few wording changes the Mac made to follow the phone.
+ROWS = [
+    # last round’s checklist collapsed into one line
+    ('steps.doneLine %lld', 'Checklist · all %lld steps done', '清单 · %lld 步都做完了', 'チェックリスト · %lld 手順すべて完了', '체크리스트 · %lld단계 모두 완료', 'Liste · les %lld étapes sont faites', 'Lista · los %lld pasos hechos'),
+    # “Not now” on the Today page and Home
+    ('today.againTitle', 'Think of more', '帮你再想想', 'もう少し考える', '더 생각해 보기', 'Trouver d’autres idées', 'Pensar más ideas'),
+    ('today.againBody', 'A few new ideas from your recent work', '按你最近的记录，再出几条没提过的', '最近の記録から、まだ出していない案をいくつか', '최근 기록으로 아직 없던 제안을 몇 개 더', 'Quelques idées nouvelles d’après votre travail récent', 'Algunas ideas nuevas según tu trabajo reciente'),
+    ('today.again', 'Think', '再想想', '考える', '생각하기', 'Chercher', 'Pensar'),
+    ('today.againThinking', 'Thinking…', '正在想', '考えています…', '생각하는 중…', 'Recherche…', 'Pensando…'),
+]
+ROWS += [
+    # when Home has nothing to handle
+    ('home.fromProject', 'Start in a project', '从项目开始', 'プロジェクトから始める', '프로젝트에서 시작', 'Commencer dans un projet', 'Empezar en un proyecto'),
+    ('home.lastIn %@', 'Last: %@', '上次：%@', '前回：%@', '지난번: %@', 'Dernière fois : %@', 'Última vez: %@'),
+    ('home.recentDone', 'Recently done', '最近做完的', '最近終わったもの', '최근 끝난 작업', 'Terminées récemment', 'Terminadas hace poco'),
+    ('home.doneAt %@', 'Done %@', '%@ 做完', '%@ 完了', '%@ 완료', 'Terminée %@', 'Terminada %@'),
+]
+ROWS += [
+    # first Mac launch, four screens (welcome → install into Claude Code → one code to connect the phone → done)
+    ('setup2.welcomeTitle', 'Welcome to OpenPeas', '欢迎使用 OpenPeas', 'OpenPeas へようこそ', 'OpenPeas에 오신 것을 환영합니다', 'Bienvenue dans OpenPeas', 'Te damos la bienvenida a OpenPeas'),
+    # the product slogan
+    ('app.slogan', 'The best AI assistant you could ask for is the computer you already own.', '你理想的 AI 助理，就是你的电脑。', '理想の AI アシスタントは、あなたのパソコンです。', '바라던 AI 비서, 바로 내 컴퓨터예요.', 'L’assistant IA idéal, c’est l’ordinateur que vous avez déjà.', 'Tu asistente de IA ideal es la computadora que ya tienes.'),
+    # the first-launch screens (FirstRun.swift, redone to match the wake-up clone look)
+    ('first.found %@', 'Found Claude Code %@', '找到了 Claude Code %@', 'Claude Code %@ が見つかりました', 'Claude Code %@ 찾았어요', 'Claude Code %@ trouvé', 'Claude Code %@ encontrado'),
+    ('first.backupSub', 'Uninstalling puts everything back.', '卸载时原样改回去。', 'アンインストールすると元に戻ります。', '제거하면 원래대로 되돌려요.', 'La désinstallation remet tout en place.', 'Al desinstalar, todo vuelve a como estaba.'),
+    ('first.pluginSub', 'Only its own entries; your settings and rules stay as they are.', '只加自己的，你原来的设置和规则不动。', '追加するのは自分の分だけ。今の設定やルールはそのまま。', '자기 것만 추가해요. 기존 설정과 규칙은 그대로예요.', 'Seulement ses propres réglages ; les vôtres ne bougent pas.', 'Solo lo suyo; tu configuración y tus reglas no cambian.'),
+    ('first.checkSub', 'Usually takes a few seconds.', '一般几秒钟就好。', 'ふつうは数秒で終わります。', '보통 몇 초면 끝나요.', 'Quelques secondes en général.', 'Suele tardar unos segundos.'),
+    ('first.phone', 'Connect your phone', '连上手机', 'スマホをつなぐ', '휴대폰 연결', 'Connectez votre téléphone', 'Conecta tu teléfono'),
+    ('first.phoneSub', 'Make the calls, even away from your desk.', '人不在电脑前，也能拿主意。', '席を外していても、決められます。', '자리를 비워도 결정할 수 있어요.', 'Décidez, même loin du bureau.', 'Decide, aunque no estés frente a la computadora.'),
+    ('first.yesSub', 'Scan one code and you’re connected.', '出一个码，扫一下就连上。', 'コードを読み取るだけでつながります。', '코드 하나만 스캔하면 연결돼요.', 'Un code à scanner, et c’est fait.', 'Escanea un código y listo.'),
+    # 2026-12-17: the card's code is the code to connect: the camera without the app gets it, the app's scanner connects.
+    ('first.noSub', 'Scan this with your phone’s camera to get OpenPeas. After you sign in, scan it again in the app to connect.', '用手机相机扫这个码，先下载 OpenPeas。装好、登录后，在 App 里再扫一次就连上。', 'スマホのカメラで読み取って OpenPeas をダウンロード。ログインしたら、アプリでもう一度読み取るとつながります。', '휴대폰 카메라로 스캔해서 OpenPeas를 받으세요. 로그인한 뒤 앱에서 한 번 더 스캔하면 연결돼요.', 'Scannez ce code avec l’appareil photo du téléphone pour obtenir OpenPeas. Une fois identifié, scannez-le à nouveau dans l’app pour relier le téléphone.', 'Escanea este código con la cámara del teléfono para descargar OpenPeas. Cuando inicies sesión, vuelve a escanearlo desde la app para conectar.'),
+    ('first.joined %@', 'Connected, signed in as\n%@', '连上了，账号是\n%@', 'つながりました。アカウントは\n%@', '연결됐어요. 계정은\n%@', 'Connecté au compte\n%@', 'Conectado a la cuenta\n%@'),
+    ('first.next', 'Next', '下一步', '次へ', '다음', 'Suivant', 'Siguiente'),
+    ('first.waiting', 'Getting your clone ready…', '正在准备你的分身…', '分身を準備しています…', '분신을 준비하고 있어요…', 'Préparation de votre clone…', 'Preparando tu clon…'),
+    ('first.notes', 'Reminds you on this Mac when something needs your decision. macOS asks once when you click “Next”.', '有事要你定时在这台 Mac 上提醒你。点「下一步」时系统会问一次。', '決めてほしいことがあるとき、この Mac で知らせます。「次へ」を押すと macOS が一度だけ聞きます。', '결정할 일이 있으면 이 Mac에서 알려 드려요. ‘다음’을 누르면 macOS가 한 번 물어봐요.', 'Vous prévient sur ce Mac quand une décision vous attend. macOS demande une fois au clic sur « Suivant ».', 'Te avisa en esta Mac cuando algo necesita tu decisión. macOS pregunta una vez al hacer clic en “Siguiente”.'),
+    ('first.local', 'Ready to use on this computer.', '先在这台电脑上用。', 'まずはこのパソコンで使えます。', '먼저 이 컴퓨터에서 쓰세요.', 'Prêt sur cet ordinateur.', 'Lista para usar en esta computadora.'),
+    ('first.why', 'It does the work on your computer', '它在电脑上干活', 'パソコンで作業するのは Claude Code', '컴퓨터에서 일하는 건 Claude Code예요', 'C’est lui qui travaille sur l’ordinateur', 'Es quien trabaja en tu computadora'),
+    ('first.whySub', 'OpenPeas lets you run it from your phone.', 'OpenPeas 让你在手机上指挥它。', 'OpenPeas があれば、スマホから指示できます。', 'OpenPeas로 휴대폰에서 지시할 수 있어요.', 'OpenPeas vous permet de le piloter depuis le téléphone.', 'OpenPeas te deja dirigirlo desde el teléfono.'),
+    ('first.guide', 'Follow the official guide', '照官方说明装一遍', '公式ガイドのとおりに', '공식 안내대로 설치하세요', 'Suivez le guide officiel', 'Sigue la guía oficial'),
+    ('first.guideSub', 'Then sign in with your Claude account.', '装好以后，用你的 Claude 账号登录。', '入れたら、Claude のアカウントでログイン。', '설치한 뒤 Claude 계정으로 로그인하세요.', 'Puis connectez-vous avec votre compte Claude.', 'Luego inicia sesión con tu cuenta de Claude.'),
+    ('first.back', 'Come back and click “Check again”', '再回来点「重新检查」', '戻って「もう一度確認」を', '돌아와서 ‘다시 확인’을 누르세요', 'Revenez cliquer sur « Vérifier à nouveau »', 'Vuelve y haz clic en “Comprobar de nuevo”'),
+    ('first.backSub', 'Once it’s found, we go on.', '找到了就接着往下走。', '見つかれば次へ進みます。', '찾으면 다음으로 넘어가요.', 'Une fois trouvé, on continue.', 'En cuanto aparezca, seguimos.'),
+    ('first.removedWhy', 'It was removed on your phone', '在手机上被移除了', 'スマホ側で外されました', '휴대폰에서 제거됐어요', 'Il a été retiré sur le téléphone', 'Se quitó desde el teléfono'),
+    ('first.removedWhySub', 'Or the account was deleted.', '也可能是账号注销了。', 'アカウントが削除された可能性もあります。', '계정이 삭제됐을 수도 있어요.', 'Ou le compte a été supprimé.', 'O se eliminó la cuenta.'),
+    ('first.removedStill', 'Claude Code still works', 'Claude Code 照常用', 'Claude Code はそのまま使えます', 'Claude Code는 그대로 쓸 수 있어요', 'Claude Code fonctionne toujours', 'Claude Code sigue funcionando'),
+    ('first.removedStillSub', 'What’s running on this computer goes on.', '电脑上正在做的不受影响。', 'パソコンで進行中の作業に影響はありません。', '컴퓨터에서 하던 일은 계속돼요.', 'Ce qui tourne sur l’ordinateur continue.', 'Lo que está en marcha en la computadora continúa.'),
+    ('first.removedAgain', 'To go on, connect again', '想接着用，重新连一次', '続けるには、つなぎ直す', '계속 쓰려면 다시 연결하세요', 'Pour continuer, reconnectez-le', 'Para seguir, conéctalo de nuevo'),
+    ('first.removedAgainSub', 'You get a new code; scan it with your phone.', '会出一个新码，用手机扫了就连回来。', '新しいコードをスマホで読み取ると戻ります。', '새 코드가 나오면 휴대폰으로 스캔하세요.', 'Un nouveau code s’affiche ; scannez-le avec le téléphone.', 'Sale un código nuevo; escanéalo con el teléfono.'),
+    ('setup2.start', 'Get started', '开始', 'はじめる', '시작하기', 'Commencer', 'Empezar'),
+    ('setup2.looking', 'Looking for Claude Code…', '正在找 Claude Code…', 'Claude Code を探しています…', 'Claude Code를 찾는 중…', 'Recherche de Claude Code…', 'Buscando Claude Code…'),
+    ('setup2.step %lld', 'Step %lld of 3', '第 %lld 步，共 3 步', 'ステップ %lld / 3', '3단계 중 %lld단계', 'Étape %lld sur 3', 'Paso %lld de 3'),
+    ('setup2.stepBackup', 'Back up the current settings', '先备份现在的设置', 'まず Claude Code の今の設定をバックアップ', '먼저 Claude Code의 현재 설정을 백업', 'Sauvegarder d’abord les réglages de Claude Code', 'Copiar antes la configuración de Claude Code'),
+    ('setup2.stepPlugin', 'Add OpenPeas to Claude Code', '在 Claude Code 里加上 OpenPeas', 'Claude Code に OpenPeas を追加', 'Claude Code에 OpenPeas 추가', 'Ajouter OpenPeas à Claude Code', 'Agregar OpenPeas a Claude Code'),
+    ('setup2.stepCheck', 'Check that it worked', '检查装好了没有', 'うまく入ったか確認', '제대로 됐는지 확인', 'Vérifier que c’est bon', 'Comprobar que funciona'),
+    ('setup2.safe', 'Only OpenPeas’s own entries are added; your settings and rules stay as they are, and uninstalling puts everything back.', '只加 OpenPeas 自己的东西，你原来的设置和规则不动；卸载时原样改回去。', 'OpenPeas のものだけを足し、元の設定やルールは変えません。アンインストールすると元に戻ります。', 'OpenPeas 항목만 추가하고 기존 설정과 규칙은 그대로 둡니다. 제거하면 원래대로 돌아갑니다.', 'Seuls les éléments d’OpenPeas sont ajoutés ; vos réglages et règles restent tels quels, et la désinstallation remet tout en place.', 'Solo se agrega lo de OpenPeas; tu configuración y tus reglas no cambian, y al desinstalar todo vuelve a como estaba.'),
+    ('setup2.reopen', 'Claude Code windows already open need closing and reopening once before you can message them from your phone.', '已经开着的 Claude Code 窗口，要关掉重开一次，才能从手机给它发话。', 'すでに開いている Claude Code のウィンドウは、一度閉じて開き直すとスマホから話しかけられます。', '이미 열려 있는 Claude Code 창은 한 번 닫았다가 다시 열어야 휴대폰에서 말을 걸 수 있습니다.', 'Les fenêtres Claude Code déjà ouvertes doivent être fermées et rouvertes une fois pour recevoir vos messages du téléphone.', 'Las ventanas de Claude Code ya abiertas hay que cerrarlas y abrirlas una vez para poder escribirles desde el teléfono.'),
+    ('setup2.details', 'Details', '细节', '詳細', '자세히', 'Détails', 'Detalles'),
+    ('setup2.hideDetails', 'Hide details', '收起细节', '詳細を閉じる', '자세히 닫기', 'Masquer les détails', 'Ocultar detalles'),
+    ('setup2.tryAgain', 'Try again', '再试一次', 'もう一度', '다시 시도', 'Réessayer', 'Reintentar'),
+    ('setup2.failed_backup', 'Backing up the settings didn’t work; nothing was changed. Check that the disk isn’t full, then try again.', '备份设置时没成功，设置文件没动。看看磁盘是不是满了，再试一次。', '設定のバックアップに失敗しました。何も変えていません。ディスクがいっぱいでないか確かめて、もう一度試してください。', '설정 백업에 실패했고 아무것도 바뀌지 않았습니다. 디스크가 가득 찼는지 확인한 뒤 다시 시도하세요.', 'La sauvegarde des réglages a échoué ; rien n’a changé. Vérifiez que le disque n’est pas plein, puis réessayez.', 'No se pudo copiar la configuración; no se cambió nada. Comprueba que el disco no esté lleno e inténtalo de nuevo.'),
+    ('setup2.failed_plugin', 'Adding OpenPeas to Claude Code didn’t work; nothing was changed. Make sure Claude Code opens normally, then try again.', '往 Claude Code 里加 OpenPeas 时没成功，设置文件没动。确认 Claude Code 能正常打开，再试一次。', 'Claude Code への追加に失敗しました。何も変えていません。Claude Code が普通に開けるか確かめて、もう一度試してください。', 'Claude Code에 OpenPeas를 추가하지 못했고 아무것도 바뀌지 않았습니다. Claude Code가 정상적으로 열리는지 확인한 뒤 다시 시도하세요.', 'L’ajout d’OpenPeas à Claude Code a échoué ; rien n’a changé. Vérifiez que Claude Code s’ouvre normalement, puis réessayez.', 'No se pudo agregar OpenPeas a Claude Code; no se cambió nada. Comprueba que Claude Code se abre bien e inténtalo de nuevo.'),
+    ('setup2.failed_check', 'It was added, but the check didn’t find it. Quit OpenPeas, open it again, then retry.', '装上了，但检查时没认出来。退出 OpenPeas 再打开一次，然后再试。', '追加はできましたが、確認で見つかりませんでした。OpenPeas を終了して開き直し、もう一度試してください。', '추가는 됐지만 확인에서 찾지 못했습니다. OpenPeas를 종료했다가 다시 연 뒤 다시 시도하세요.', 'C’est ajouté, mais la vérification ne le trouve pas. Quittez OpenPeas, rouvrez-le, puis réessayez.', 'Se agregó, pero la comprobación no lo encuentra. Cierra OpenPeas, ábrelo de nuevo y reinténtalo.'),
+    ('setup2.phoneTitle', 'Scan this code with your phone', '用手机扫这个码', 'スマホでこのコードを読み取る', '휴대폰으로 이 코드를 스캔하세요', 'Scannez ce code avec votre téléphone', 'Escanea este código con el teléfono'),
+    ('setup2.scanHow', 'Point your phone’s camera at this code. If OpenPeas is installed and you’re signed in, that’s all it takes.', '打开手机相机对准这个码。手机上已经装了 OpenPeas 并登录的，扫完就连上。', 'スマホのカメラをこのコードに向けます。OpenPeas を入れてログイン済みなら、それでつながります。', '휴대폰 카메라를 이 코드에 맞추세요. OpenPeas가 설치되어 있고 로그인했다면 바로 연결됩니다.', 'Pointez l’appareil photo du téléphone vers ce code. Si OpenPeas est installé et que vous êtes connecté, c’est tout.', 'Apunta la cámara del teléfono a este código. Si tienes OpenPeas instalado y la sesión iniciada, eso es todo.'),
+    ('setup2.noApp', 'Not installed yet? The code takes you to the App Store or Google Play first. Once it’s installed and you’re signed in, come back and scan again.', '还没装？扫码会先带你去 App Store 或 Google Play。装好、登录后，回到这里再扫一次。', 'まだ入れていなければ、コードからまず App Store か Google Play に移ります。入れてログインしたら、ここに戻ってもう一度読み取ってください。', '아직 설치하지 않았다면 코드가 먼저 App Store나 Google Play로 안내합니다. 설치하고 로그인한 뒤 여기로 돌아와 다시 스캔하세요.', 'Pas encore installé ? Le code mène d’abord à l’App Store ou Google Play. Une fois installé et connecté, revenez scanner à nouveau.', '¿Aún no está instalado? El código te lleva primero a App Store o Google Play. Cuando lo tengas e inicies sesión, vuelve y escanea otra vez.'),
+    ('setup2.noPhone', 'Skip the phone for now', '先不连手机', 'スマホは後で', '휴대폰은 나중에', 'Plus tard pour le téléphone', 'El teléfono, más tarde'),
+    ('setup2.doneTitle', 'All set', '好了', '準備できました', '준비됐습니다', 'C’est prêt', 'Todo listo'),
+    ('setup2.doneLocal', 'You’ll use it on this computer for now. To connect a phone later, click Phone on the left.', '先在这台电脑上用。以后要连手机，点左边的「手机」。', 'まずはこのコンピュータで使います。あとでスマホをつなぐときは、左の「スマホ」をクリックします。', '우선 이 컴퓨터에서 씁니다. 나중에 휴대폰을 연결하려면 왼쪽의 「휴대폰」을 클릭하세요.', 'Vous l’utilisez sur cet ordinateur pour l’instant. Pour connecter un téléphone plus tard, cliquez sur Téléphone à gauche.', 'Por ahora lo usarás en esta computadora. Para conectar un teléfono más tarde, haz clic en Teléfono a la izquierda.'),
+    ('setup2.login', 'Open at login', '登录时打开', 'ログイン時に開く', '로그인 시 열기', 'Ouvrir à la connexion', 'Abrir al iniciar sesión'),
+    ('setup2.loginSmall', 'It waits in the menu bar after you log in, so your phone can always reach it.', '开机后自己在菜单栏待命，手机随时连得上。', 'ログイン後メニューバーで待機し、スマホからいつでもつながります。', '로그인 후 메뉴 막대에서 대기해 휴대폰이 언제든 연결할 수 있습니다.', 'Il attend dans la barre des menus après la connexion, joignable à tout moment.', 'Espera en la barra de menús al iniciar sesión, así el teléfono siempre lo encuentra.'),
+    ('setup2.updates', 'Update automatically', '自动更新', '自動でアップデート', '자동 업데이트', 'Mettre à jour automatiquement', 'Actualizar automáticamente'),
+    ('setup2.updatesSmall', 'New versions download by themselves and are put in place the next time it opens.', '有新版时自己下载，下次打开时换上。', '新しい版は自動でダウンロードし、次に開いたときに入れ替えます。', '새 버전은 자동으로 내려받아 다음에 열 때 바꿉니다.', 'Les nouvelles versions se téléchargent seules et s’installent à la prochaine ouverture.', 'Las versiones nuevas se descargan solas y se instalan la próxima vez que lo abras.'),
+    ('setup2.notes', 'Notifications', '通知', '通知', '알림', 'Notifications', 'Notificaciones'),
+    ('setup2.notesSmall', 'Reminds you on this Mac when something needs your decision. macOS asks once when you click “Start using”.', '有事要你定时在这台 Mac 上提醒你。点「开始用」时系统会问一次。', '決めてほしいことがあるとき、この Mac で知らせます。「使い始める」を押すと macOS が一度だけ聞きます。', '결정할 일이 있으면 이 Mac에서 알려 줍니다. “사용 시작”을 누르면 macOS가 한 번 묻습니다.', 'Vous prévient sur ce Mac quand une décision vous attend. macOS demande une fois quand vous cliquez sur « Commencer ».', 'Te avisa en esta Mac cuando algo necesita tu decisión. macOS pregunta una vez al hacer clic en “Empezar a usar”.'),
+    ('setup2.daily', 'Daily suggestions', '每日建议', '毎日の提案', '매일 제안', 'Suggestions quotidiennes', 'Sugerencias diarias'),
+    ('setup2.dailySmall', 'Each day it reads your conversations with Claude and suggests what to do that morning.', '每天读你和 Claude 的对话记录，早上建议今天做什么。', '毎日 Claude との会話記録を読み、朝に今日やることを提案します。', '매일 Claude와의 대화 기록을 읽고 아침에 오늘 할 일을 제안합니다.', 'Chaque jour, il lit vos conversations avec Claude et propose quoi faire le matin.', 'Cada día lee tus conversaciones con Claude y sugiere por la mañana qué hacer.'),
+    ('setup2.menuBar', 'From now on, click the OpenPeas icon in the menu bar to open it.', '以后点菜单栏里的 OpenPeas 图标就能打开。', 'これからはメニューバーの OpenPeas アイコンを押すと開きます。', '앞으로는 메뉴 막대의 OpenPeas 아이콘을 누르면 열립니다.', 'Désormais, cliquez sur l’icône OpenPeas dans la barre des menus pour l’ouvrir.', 'A partir de ahora, haz clic en el ícono de OpenPeas en la barra de menús para abrirlo.'),
+    ('setup2.notMe', 'Not yours? Disconnect', '不是你的手机？断开', '自分のスマホでなければ切断', '내 휴대폰이 아닌가요? 연결 해제', 'Pas votre téléphone ? Déconnecter', '¿No es tu teléfono? Desconectar'),
+    ('setup2.firstTask', 'Start a first task', '开第一个任务', '最初のタスクを始める', '첫 작업 시작', 'Lancer une première tâche', 'Empezar una primera tarea'),
+    ('setup2.go', 'Start using', '开始用', '使い始める', '사용 시작', 'Commencer', 'Empezar a usar'),
+]
+ROWS += [
+    # Home “Steps to get started” (on the Mac the first step is connecting the phone: this computer is already there)
+    ('home.firstTitle', 'Getting started', '开始用的几步', 'はじめの数ステップ', '시작하기', 'Pour commencer', 'Primeros pasos'),
+    ('home.first_phone', 'Connect your phone', '连上手机', 'スマホをつなぐ', '휴대폰 연결', 'Connecter le téléphone', 'Conectar el teléfono'),
+    ('home.first_phoneHint', 'Scan this computer’s code with OpenPeas on your phone, so you can keep up when you’re away', '用手机上的 OpenPeas 扫这台电脑出的码，人不在电脑前也能管', 'スマホの OpenPeas でこのパソコンのコードを読み取ると、離れていても見られます', '휴대폰의 OpenPeas로 이 컴퓨터의 코드를 스캔하면 자리를 비워도 챙길 수 있습니다', 'Scannez le code de cet ordinateur avec OpenPeas sur le téléphone pour suivre même loin du bureau', 'Escanea el código de esta computadora con OpenPeas en el teléfono para seguir aunque no estés frente a la computadora'),
+    ('home.first_task', 'Start your first task', '开第一个任务', '最初のタスクを始める', '첫 작업 시작', 'Lancer une première tâche', 'Empezar la primera tarea'),
+    ('home.first_taskHint', 'Pick a project and say what to do. Claude gets started.', '选一个项目，写一句要它做的事，Claude 就开始做', 'プロジェクトを選んでやることを書くと、Claude が始めます', '프로젝트를 고르고 할 일을 쓰면 Claude가 시작합니다', 'Choisissez un projet et dites quoi faire : Claude s’y met', 'Elige un proyecto y di qué hacer: Claude empieza'),
+    ('home.first_answer', 'Allow something from your phone', '在手机上答一次「允许」', 'スマホで一度「許可」する', '휴대폰에서 한 번 ‘허용’하기', 'Autoriser une fois depuis le téléphone', 'Permitir algo desde el teléfono'),
+    ('home.first_answerHint', 'When Claude wants to run or change something, it asks. One tap on your phone answers.', 'Claude 要跑命令、改文件时会来问，在手机上点一下就行', 'Claude がコマンドやファイル変更の前に聞いてきます。スマホでタップするだけです', 'Claude가 명령을 실행하거나 파일을 바꿀 때 묻습니다. 휴대폰에서 한 번 누르면 됩니다', 'Quand Claude veut lancer ou modifier quelque chose, il demande. Un toucher sur le téléphone suffit.', 'Cuando Claude quiere ejecutar o cambiar algo, pregunta. Basta un toque en el teléfono.'),
+    ('home.first_daily', 'Turn on daily suggestions', '打开每日建议', '毎日の提案をオンにする', '매일 제안 켜기', 'Activer les suggestions quotidiennes', 'Activar las sugerencias diarias'),
+    ('home.first_dailyHint', 'Each morning it looks at your recent work and suggests what to do today', '每天早上，它看你最近做了什么，建议今天做什么', '毎朝、最近の作業を見て今日やることを提案します', '매일 아침 최근 작업을 보고 오늘 할 일을 제안합니다', 'Chaque matin, il regarde votre travail récent et propose quoi faire', 'Cada mañana mira tu trabajo reciente y sugiere qué hacer hoy'),
+    ('home.firstDone', 'Done', '做好了', '完了', '완료', 'Fait', 'Hecho'),
+    # the “Not now” row on Home when daily suggestions are off (button uses today.turnOn)
+    ('today.againOffTitle', 'Ideas for your day, every day', '每天帮你想今天做什么', '毎日、今日やることを考えます', '매일 오늘 할 일을 제안합니다', 'Des idées pour chaque journée', 'Ideas para tu día, cada día'),
+    ('today.againOffBody', 'Turn on daily suggestions to ask for ideas here', '打开每日建议，就能在这里点一下让它想', '毎日の提案をオンにすると、ここで頼めます', '매일 제안을 켜면 여기서 요청할 수 있습니다', 'Activez les suggestions quotidiennes pour en demander ici', 'Activa las sugerencias diarias para pedirlas aquí'),
+    # after “Merge” is clicked (wording of the phone’s pane.mergingTo / mergedTo / mergeStopped / mergeAgainShort, with “tap” changed to the Mac’s “click”)
+    ('merge.mergingTo %@', 'Merging into %@', '正在合并到 %@', '%@ にマージしています', '%@에 병합하는 중', 'Fusion dans %@', 'Fusionando en %@'),
+    ('merge.mergedTo %@', 'Merged into %@', '已合并到 %@', '%@ にマージしました', '%@에 병합했습니다', 'Fusionné dans %@', 'Fusionado en %@'),
+    ('merge.stopped', 'The window stopped before merging. Click to see what it said.', '窗口停下了，还没合并，点进去看它说了什么', 'マージする前にウィンドウが止まりました。開いて何と言ったか確かめてください', '병합하기 전에 창이 멈췄습니다. 클릭해서 무엇을 말했는지 확인하세요', 'La fenêtre s’est arrêtée avant de fusionner. Cliquez pour voir ce qu’elle a dit.', 'La ventana se detuvo antes de fusionar. Haz clic para ver qué dijo.'),
+    ('merge.again', 'Retry', '再合一次', 'もう一度', '다시', 'Réessayer', 'Reintentar'),
+    # the line pre-filled in the compose box when onboarding ends with “start the first task”
+    ('setup2.firstAsk', 'Look through this project and tell me what I could do next', '看看这个项目，告诉我下一步可以做什么', 'このプロジェクトを見て、次に何ができるか教えて', '이 프로젝트를 살펴보고 다음에 무엇을 할 수 있을지 알려 줘', 'Regarde ce projet et dis-moi ce que je pourrais faire ensuite', 'Revisa este proyecto y dime qué podría hacer a continuación'),
+]

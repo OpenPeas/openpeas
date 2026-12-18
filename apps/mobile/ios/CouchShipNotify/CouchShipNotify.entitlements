@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Group shared with the main app: reads the small encrypted catalog the main app writes, people-notify/catalog.bin;
+	     the App Group also counts as a shared keychain group, to read the catalog key the main app stored (service pp.people.notify-key).
+	     com.contrarian.couchship.notify must have the same group enabled in the developer account, or the provisioning profile cannot be signed -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.contrarian.couchship</string>
+	</array>
+</dict>
+</plist>

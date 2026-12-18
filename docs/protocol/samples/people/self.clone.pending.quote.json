@@ -1,0 +1,26 @@
+{
+  "type": "self.clone.pending",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "pending_id": "pd_361f9bdc35b413ccde88b69f",
+  "web_thread_id": "thr_9cca8dc0d7db542a3a60786d",
+  "text": "Calculated from the price list. Have a look.",
+  "reason": "quote",
+  "card": {
+    "kind": "quote",
+    "title": "Quote",
+    "lines": [
+      {
+        "label": "Booking pages × 2",
+        "amount": "10,000 yuan"
+      },
+      {
+        "label": "Back office",
+        "amount": "3,000 yuan"
+      }
+    ],
+    "total": "13,000 yuan",
+    "note": "Calculated by the clone from the price list; subject to Ning’s own confirmation",
+    "valid_until": "2026-12-17T14:14:07.120Z"
+  }
+}

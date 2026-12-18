@@ -1,0 +1,15 @@
+{
+  "path": "/v1/hello",
+  "reply": {
+    "people": true,
+    "people_here": {
+      "rev": "5c1f0e9a2b7d",
+      "list": [
+        {
+          "contact_ref": "cr_1",
+          "name": "李琴"
+        }
+      ]
+    }
+  }
+}

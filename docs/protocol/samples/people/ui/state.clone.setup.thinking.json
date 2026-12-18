@@ -1,0 +1,32 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": false,
+    "screen": "question",
+    "color": 0.45,
+    "thinking": true,
+    "trouble": null,
+    "left_out": [],
+    "can_back": true,
+    "can_next": false,
+    "question": {
+      "id": null,
+      "above": {
+        "kind": "chose",
+        "text": "cooking, walking the dog",
+        "words": [
+          {
+            "text": "cooking",
+            "key": ""
+          },
+          {
+            "text": "walking the dog",
+            "key": ""
+          }
+        ]
+      }
+    },
+    "here": "question",
+    "without": []
+  }
+}

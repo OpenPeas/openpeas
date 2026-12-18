@@ -1,0 +1,9 @@
+{
+  "type": "self.clone.pending",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "pending_id": "pd_261f9bdc35b413ccde88b69f",
+  "peer": "a_ff572c28f6c8bb8b94058dac",
+  "text": "Any progress on that thing from last week?",
+  "reason": "follow_up"
+}

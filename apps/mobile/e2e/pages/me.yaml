@@ -1,0 +1,76 @@
+# Me (cases ME-*), plus About (AB-*), the two Dynamic Island switches in settings (LA-S8 LA-S9 LA-S14, C-9 C-10), the account page, and the delete-account confirmation (C-2).
+# Covers: notification row, language ME-A2 ME-A3 ME-A4 ME-A5 ME-A7 ME-A9 ME-V7 AB-A2 AB-A3 AB-A4 AB-A5 AB-A6 AB-A7 AB-V1 AB-V3 LA-S8 LA-S9 LA-S14 C-2 C-9 C-10, "Me > Account"
+# Not covered yet: ME-A1 ME-A6 ME-A8 ME-S1~ME-S5 ME-V1~ME-V6, AB-S1~AB-S4 AB-V2 (the self-hosted server half)
+appId: ${APP_ID}
+---
+- runFlow: ../common/start.yaml
+# [ME-A2] The "Me" tab
+- tapOn: "Me"
+- assertVisible: "Devices"
+# [ME-A4] [ME-V7] Devices: the summary and the sub-page counts agree
+- assertVisible: "Computers: 1, online: 1, phones: .*"
+- tapOn: "Devices"
+- assertVisible: "This phone"
+- assertVisible: "Account: 1/5 computers.*"
+- back
+# [ME-A5] Activity log
+- tapOn: "Activity log"
+- assertVisible: "Kept for 30 days.|Today.*|No activity yet"
+- back
+# [ME-A7] Auto-approve
+- tapOn: "Auto-approve"
+- assertVisible: "Fixed limits, can’t be undone|.*fixed limits.*" # TODO: stale text, check
+- back
+# [ME-A9] [LA-S8] [LA-S9] [LA-S14] Settings: appearance follows the system; the two Dynamic Island switches are in the same group, together with notifications (C-9, C-10)
+- tapOn: "Settings"
+- assertVisible: "System"
+# The "Notifications" row says on / off on the right, and tapping goes to system settings
+- assertVisible: "Notifications"
+- assertVisible: "On|Off"
+- assertVisible: "Show on Dynamic Island and Lock Screen|Keep in notification shade"
+- assertVisible: "Show task names and commands"
+# Language: defaults to "Same as phone"; choosing Español switches everything to Spanish immediately with no reopening; switch back to English, then to "Same as phone"
+- assertVisible: "Language"
+- tapOn: "Language"
+- assertVisible: "Same as phone"
+- assertVisible: "Currently English"
+- tapOn: "Español"
+- assertVisible: "Igual que el teléfono"
+- assertVisible: "Idioma"
+- tapOn: "English"
+- assertVisible: "Same as phone"
+- tapOn: "Same as phone"
+- back
+- assertVisible: "Same as phone"
+- back
+# [ME-A3] Account: email, sign-in method, change password, delete account
+- tapOn: "Account"
+- assertVisible: "Sign-in method"
+- assertVisible: "Change password"
+# [C-2] Deleting the account first confirms it is you: with no password entered, "Confirm it's me" cannot be tapped
+- tapOn: "Delete account"
+- assertVisible: "Confirm it’s you"
+- tapOn: "Confirm it’s me"
+- assertVisible: "Confirm it’s you" # no password entered, tapping does nothing
+- tapOn: "Don’t delete"
+- back
+# [AB-A2] [AB-V1] About: version 1.0.0 (1)
+- scrollUntilVisible:
+    element: "About"
+- tapOn: "About"
+- assertVisible: "Version 1.0.0 \\(1\\)"
+- assertVisible: "The best AI assistant you could ask for is the computer you already own."
+# [AB-A6] [AB-A7] [AB-V3] Open-source licenses: the list, tap a row to see the full text
+- tapOn: "Open source licenses"
+- assertVisible: "OpenPeas is built with the open source software below. Thanks to its authors. Tap a row to read the full license."
+- tapOn: "react-native.*"
+- back
+- back
+# [AB-A3] [AB-A4] [AB-A5] Help, contact us, privacy policy, and terms of use all open (in-app Safari page / compose email)
+- tapOn: "Help"
+- back
+- tapOn: "Privacy Policy"
+- back
+- tapOn: "Terms of Service"
+- back
+- tapOn: "Contact us"

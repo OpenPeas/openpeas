@@ -1,0 +1,849 @@
+/* The base stylesheet for a picture Claude drew. The Claude desktop app's drawing tool hands over a piece of SVG or HTML
+   written against a set of conventions the tool's own guide spells out: colours and corners as CSS
+   variables, bare form controls already styled, a few SVG classes, nine colour ramps, light and dark
+   by `data-mode` on the root. This file is CouchShip's own writing of those conventions, from that
+   guide; it is not a copy of the desktop app's stylesheet. One file for the phone and the Mac:
+   `build.py` writes it into both. Keep it small: it travels in the app, not over the network. */
+
+:root {
+  color-scheme: light;
+  --page-bg: #ffffff;
+
+  /* Surfaces: 0 a step darker than the page, 1 the page's own colour, 2 and 3 raised. */
+  --surface-0: #f4f4f1;
+  --surface-1: var(--page-bg);
+  --surface-2: #ffffff;
+  --surface-3: #ffffff;
+  --surface-popover: #ffffff;
+  --surface-panel: var(--surface-2);
+
+  --text-primary: rgba(0, 0, 0, 0.9);
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --text-muted: rgba(0, 0, 0, 0.465);
+  --text-disabled: rgba(0, 0, 0, 0.3);
+
+  --border: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.2);
+  --border-stronger: rgba(0, 0, 0, 0.4);
+
+  --bg-neutral: rgba(0, 0, 0, 0.05);
+  --fill-primary: #191919;
+  --fill-primary-hover: #3c3c3c;
+  --on-primary: #ffffff;
+  --fill-secondary: rgba(0, 0, 0, 0.05);
+  --fill-secondary-hover: rgba(0, 0, 0, 0.074);
+  --fill-secondary-ring: rgba(0, 0, 0, 0.1);
+  --fill-field: rgba(255, 255, 255, 0.5);
+  --fill-field-ring: var(--border);
+  --fill-ghost-hover: rgba(0, 0, 0, 0.05);
+  --fill-ghost-selected: rgba(0, 0, 0, 0.1);
+  --fill-control: rgba(0, 0, 0, 0.1);
+  --fill-control-hover: rgba(0, 0, 0, 0.2);
+  --fill-disabled: rgba(0, 0, 0, 0.025);
+
+  /* Roles: accent blue, danger red, success green, warning amber, pro purple; brand is fill only. */
+  --fill-accent: #378add;
+  --fill-accent-hover: #185fa5;
+  --on-accent: #ffffff;
+  --bg-accent: rgba(55, 138, 221, 0.12);
+  --bg-accent-muted: rgba(55, 138, 221, 0.1);
+  --border-accent: rgba(55, 138, 221, 0.3);
+  --text-accent: #185fa5;
+
+  --fill-danger: #e24b4a;
+  --fill-danger-hover: #a32d2d;
+  --on-danger: #ffffff;
+  --bg-danger: rgba(226, 75, 74, 0.12);
+  --border-danger: rgba(226, 75, 74, 0.3);
+  --text-danger: #a32d2d;
+
+  --fill-success: #639922;
+  --fill-success-hover: #3b6d11;
+  --on-success: #ffffff;
+  --bg-success: rgba(99, 153, 34, 0.14);
+  --border-success: rgba(99, 153, 34, 0.3);
+  --text-success: #3b6d11;
+
+  --fill-warning: #fac775;
+  --fill-warning-hover: #ef9f27;
+  --on-warning: #633806;
+  --bg-warning: rgba(239, 159, 39, 0.16);
+  --border-warning: rgba(186, 117, 23, 0.3);
+  --text-warning: #854f0b;
+  --bg-highlight: rgba(250, 199, 117, 0.4);
+
+  --fill-pro: #7f77dd;
+  --fill-pro-hover: #534ab7;
+  --on-pro: #ffffff;
+  --bg-pro: rgba(127, 119, 221, 0.12);
+  --border-pro: rgba(127, 119, 221, 0.3);
+  --text-pro: #534ab7;
+
+  --fill-brand: #d85a30;
+  --fill-brand-hover: #993c1d;
+  --on-brand: #ffffff;
+
+  /* Palette tints, by hue. */
+  --bg-tint-red: rgba(226, 75, 74, 0.12);
+  --bg-tint-orange: rgba(216, 90, 48, 0.12);
+  --bg-tint-yellow: rgba(239, 159, 39, 0.16);
+  --bg-tint-green: rgba(99, 153, 34, 0.14);
+  --bg-tint-aqua: rgba(29, 158, 117, 0.12);
+  --bg-tint-blue: rgba(55, 138, 221, 0.12);
+  --bg-tint-violet: rgba(127, 119, 221, 0.12);
+  --bg-tint-magenta: rgba(212, 83, 126, 0.12);
+  --text-tint-red: #a32d2d;
+  --text-tint-orange: #993c1d;
+  --text-tint-yellow: #854f0b;
+  --text-tint-green: #3b6d11;
+  --text-tint-aqua: #0f6e56;
+  --text-tint-blue: #185fa5;
+  --text-tint-violet: #534ab7;
+  --text-tint-magenta: #993556;
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, system-ui, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo",
+    Roboto, "Noto Sans CJK SC", "Noto Sans", sans-serif;
+  --font-voice:
+    ui-serif, "New York", "Songti SC", "Hiragino Mincho ProN", Georgia, "Noto Serif CJK SC", "Noto Serif", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, "Roboto Mono", monospace;
+  --font-size-caption: 11px;
+  --font-size-footnote: 12px;
+  --font-size-body: 14px;
+  --font-size-prose: 16px;
+  --font-size-code: 13px;
+  --font-size-heading: 16px;
+  --font-size-title: 18px;
+  --font-size-page-title: 22px;
+  --font-size-display: 28px;
+
+  --radius: 8px;
+  --h-control: 36px;
+  --pad-sm: 8px;
+  --pad-md: 12px;
+  --pad-lg: 16px;
+  --pad-xl: 24px;
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 12px;
+  --gap-lg: 16px;
+  --gap-xl: 24px;
+
+  --shadow-color: rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 1px 2px var(--shadow-color);
+  --shadow-md: 0 1px 2px var(--shadow-color), 0 4px 12px var(--shadow-color);
+  --shadow-lg: 0 2px 4px var(--shadow-color), 0 12px 32px var(--shadow-color);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
+  --focus-shadow: 0 0 0 1px var(--page-bg), 0 0 0 2px var(--fill-accent), 0 0 0 6px var(--bg-accent);
+
+  --dur-fast: 100ms;
+  --dur-snap: 150ms;
+  --dur-base: 200ms;
+  --dur-sheet: 300ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-snap: cubic-bezier(0.3, 0, 0, 1);
+  --ease-overshoot: cubic-bezier(0.3, 1.4, 0.6, 1);
+
+  /* The short names the SVG guide uses. */
+  --p: var(--text-primary);
+  --s: var(--text-secondary);
+  --t: var(--text-muted);
+  --bg2: var(--surface-0);
+  --b: var(--border);
+
+  /* Ramp stops the colour classes below read: fill, stroke, title, subtitle. */
+  --r-gray-f: #f1efe8;
+  --r-gray-s: #5f5e5a;
+  --r-gray-t: #444441;
+  --r-gray-u: #5f5e5a;
+  --r-blue-f: #e6f1fb;
+  --r-blue-s: #185fa5;
+  --r-blue-t: #0c447c;
+  --r-blue-u: #185fa5;
+  --r-red-f: #fcebeb;
+  --r-red-s: #a32d2d;
+  --r-red-t: #791f1f;
+  --r-red-u: #a32d2d;
+  --r-amber-f: #faeeda;
+  --r-amber-s: #854f0b;
+  --r-amber-t: #633806;
+  --r-amber-u: #854f0b;
+  --r-green-f: #eaf3de;
+  --r-green-s: #3b6d11;
+  --r-green-t: #27500a;
+  --r-green-u: #3b6d11;
+  --r-teal-f: #e1f5ee;
+  --r-teal-s: #0f6e56;
+  --r-teal-t: #085041;
+  --r-teal-u: #0f6e56;
+  --r-purple-f: #eeedfe;
+  --r-purple-s: #534ab7;
+  --r-purple-t: #3c3489;
+  --r-purple-u: #534ab7;
+  --r-coral-f: #faece7;
+  --r-coral-s: #993c1d;
+  --r-coral-t: #712b13;
+  --r-coral-u: #993c1d;
+  --r-pink-f: #fbeaf0;
+  --r-pink-s: #993556;
+  --r-pink-t: #72243e;
+  --r-pink-u: #993556;
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --page-bg: #000000;
+  --surface-0: #0b0b0b;
+  --surface-2: #1f1f1f;
+  --surface-3: #1f1f1f;
+  --surface-popover: #303030;
+
+  --text-primary: rgba(255, 255, 255, 0.93);
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.42);
+  --text-disabled: rgba(255, 255, 255, 0.3);
+
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-stronger: rgba(255, 255, 255, 0.4);
+
+  --bg-neutral: rgba(255, 255, 255, 0.08);
+  --fill-primary: #efefef;
+  --fill-primary-hover: #d7d7d7;
+  --on-primary: #191919;
+  --fill-secondary: rgba(255, 255, 255, 0.15);
+  --fill-secondary-hover: rgba(255, 255, 255, 0.214);
+  --fill-secondary-ring: transparent;
+  --fill-field: rgba(255, 255, 255, 0.05);
+  --fill-ghost-hover: rgba(255, 255, 255, 0.075);
+  --fill-ghost-selected: rgba(255, 255, 255, 0.15);
+  --fill-control: rgba(255, 255, 255, 0.1);
+  --fill-control-hover: rgba(255, 255, 255, 0.2);
+  --fill-disabled: rgba(255, 255, 255, 0.05);
+
+  --bg-accent: rgba(55, 138, 221, 0.2);
+  --bg-accent-muted: rgba(55, 138, 221, 0.14);
+  --border-accent: rgba(133, 183, 235, 0.4);
+  --text-accent: #85b7eb;
+  --bg-danger: rgba(226, 75, 74, 0.2);
+  --border-danger: rgba(240, 149, 149, 0.4);
+  --text-danger: #f09595;
+  --bg-success: rgba(99, 153, 34, 0.2);
+  --border-success: rgba(151, 196, 89, 0.4);
+  --text-success: #97c459;
+  --bg-warning: rgba(239, 159, 39, 0.18);
+  --border-warning: rgba(239, 159, 39, 0.4);
+  --text-warning: #ef9f27;
+  --bg-highlight: rgba(239, 159, 39, 0.3);
+  --bg-pro: rgba(127, 119, 221, 0.2);
+  --border-pro: rgba(175, 169, 236, 0.4);
+  --text-pro: #afa9ec;
+
+  --bg-tint-red: rgba(226, 75, 74, 0.2);
+  --bg-tint-orange: rgba(216, 90, 48, 0.2);
+  --bg-tint-yellow: rgba(239, 159, 39, 0.18);
+  --bg-tint-green: rgba(99, 153, 34, 0.2);
+  --bg-tint-aqua: rgba(29, 158, 117, 0.2);
+  --bg-tint-blue: rgba(55, 138, 221, 0.2);
+  --bg-tint-violet: rgba(127, 119, 221, 0.2);
+  --bg-tint-magenta: rgba(212, 83, 126, 0.2);
+  --text-tint-red: #f09595;
+  --text-tint-orange: #f0997b;
+  --text-tint-yellow: #ef9f27;
+  --text-tint-green: #97c459;
+  --text-tint-aqua: #5dcaa5;
+  --text-tint-blue: #85b7eb;
+  --text-tint-violet: #afa9ec;
+  --text-tint-magenta: #ed93b1;
+
+  --shadow-color: rgba(0, 0, 0, 0.24);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
+
+  --r-gray-f: #444441;
+  --r-gray-s: #b4b2a9;
+  --r-gray-t: #d3d1c7;
+  --r-gray-u: #b4b2a9;
+  --r-blue-f: #0c447c;
+  --r-blue-s: #85b7eb;
+  --r-blue-t: #b5d4f4;
+  --r-blue-u: #85b7eb;
+  --r-red-f: #791f1f;
+  --r-red-s: #f09595;
+  --r-red-t: #f7c1c1;
+  --r-red-u: #f09595;
+  --r-amber-f: #633806;
+  --r-amber-s: #ef9f27;
+  --r-amber-t: #fac775;
+  --r-amber-u: #ef9f27;
+  --r-green-f: #27500a;
+  --r-green-s: #97c459;
+  --r-green-t: #c0dd97;
+  --r-green-u: #97c459;
+  --r-teal-f: #085041;
+  --r-teal-s: #5dcaa5;
+  --r-teal-t: #9fe1cb;
+  --r-teal-u: #5dcaa5;
+  --r-purple-f: #3c3489;
+  --r-purple-s: #afa9ec;
+  --r-purple-t: #cecbf6;
+  --r-purple-u: #afa9ec;
+  --r-coral-f: #712b13;
+  --r-coral-s: #f0997b;
+  --r-coral-t: #f5c4b3;
+  --r-coral-u: #f0997b;
+  --r-pink-f: #72243e;
+  --r-pink-s: #ed93b1;
+  --r-pink-t: #f4c0d1;
+  --r-pink-u: #ed93b1;
+}
+
+/* ---- the page: as wide as the conversation, as high as what is in it, nothing scrolls inside ---- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: transparent;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: auto;
+  min-height: 0;
+}
+body {
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+/* What Claude wrote sits in this block; the page is measured by it. */
+#cs-drawing {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+#cs-drawing > svg:only-child {
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text-primary);
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 0.5em;
+}
+h1 {
+  font-size: 22px;
+}
+h2 {
+  font-size: 18px;
+}
+h3,
+h4 {
+  font-size: 16px;
+}
+p {
+  margin: 0 0 0.75em;
+}
+b,
+strong {
+  font-weight: 500;
+}
+small {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+a {
+  color: var(--text-accent);
+  text-decoration: none;
+}
+hr {
+  border: 0;
+  border-top: 0.5px solid var(--border);
+  margin: 1rem 0;
+}
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+code {
+  background: var(--bg-neutral);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+pre {
+  background: var(--bg-neutral);
+  border-radius: var(--radius);
+  padding: 12px;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+pre code {
+  background: none;
+  padding: 0;
+}
+mark {
+  background: var(--bg-highlight);
+  color: inherit;
+}
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+table {
+  border-collapse: collapse;
+  max-width: 100%;
+}
+th {
+  font-weight: 500;
+  text-align: left;
+}
+ul,
+ol {
+  margin: 0 0 0.75em;
+  padding-left: 1.4em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- form controls, written bare ---- */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: var(--h-control);
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-primary);
+  background: transparent;
+  border: 0.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast),
+    transform var(--dur-fast);
+}
+button:hover {
+  background: var(--fill-ghost-hover);
+}
+button:active {
+  transform: scale(0.98);
+  background: var(--fill-ghost-selected);
+}
+button:disabled {
+  color: var(--text-disabled);
+  background: var(--fill-disabled);
+  cursor: default;
+  transform: none;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-shadow);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="email"],
+input[type="url"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input:not([type]),
+select,
+textarea {
+  appearance: none;
+  -webkit-appearance: none;
+  height: var(--h-control);
+  padding: 0 12px;
+  max-width: 100%;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--fill-field);
+  border: 0.5px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+textarea {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 12px;
+  line-height: 1.5;
+  resize: none;
+}
+select {
+  padding-right: 30px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%),
+    linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 50%,
+    calc(100% - 11px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+::placeholder {
+  color: var(--text-muted);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--fill-accent);
+  width: 16px;
+  height: 16px;
+}
+
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 18px;
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 0.5px solid var(--border-stronger);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---- SVG: text classes, boxes, arrows, the nine colour ramps ---- */
+
+svg {
+  overflow: visible;
+}
+svg text {
+  font-family: var(--font-sans);
+}
+svg .t {
+  font-size: 14px;
+  font-weight: 400;
+  fill: var(--text-primary);
+}
+svg .ts {
+  font-size: 12px;
+  font-weight: 400;
+  fill: var(--text-secondary);
+}
+svg .th {
+  font-size: 14px;
+  font-weight: 500;
+  fill: var(--text-primary);
+}
+svg .box {
+  fill: var(--surface-1);
+  stroke: var(--border-strong);
+  stroke-width: 0.5;
+}
+svg .node {
+  cursor: pointer;
+}
+svg .node:hover {
+  opacity: 0.85;
+}
+svg .arr {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+svg .leader {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 0.5;
+  stroke-dasharray: 3 3;
+}
+
+.c-gray {
+  --c-f: var(--r-gray-f);
+  --c-s: var(--r-gray-s);
+  --c-t: var(--r-gray-t);
+  --c-u: var(--r-gray-u);
+}
+.c-blue {
+  --c-f: var(--r-blue-f);
+  --c-s: var(--r-blue-s);
+  --c-t: var(--r-blue-t);
+  --c-u: var(--r-blue-u);
+}
+.c-red {
+  --c-f: var(--r-red-f);
+  --c-s: var(--r-red-s);
+  --c-t: var(--r-red-t);
+  --c-u: var(--r-red-u);
+}
+.c-amber {
+  --c-f: var(--r-amber-f);
+  --c-s: var(--r-amber-s);
+  --c-t: var(--r-amber-t);
+  --c-u: var(--r-amber-u);
+}
+.c-green {
+  --c-f: var(--r-green-f);
+  --c-s: var(--r-green-s);
+  --c-t: var(--r-green-t);
+  --c-u: var(--r-green-u);
+}
+.c-teal {
+  --c-f: var(--r-teal-f);
+  --c-s: var(--r-teal-s);
+  --c-t: var(--r-teal-t);
+  --c-u: var(--r-teal-u);
+}
+.c-purple {
+  --c-f: var(--r-purple-f);
+  --c-s: var(--r-purple-s);
+  --c-t: var(--r-purple-t);
+  --c-u: var(--r-purple-u);
+}
+.c-coral {
+  --c-f: var(--r-coral-f);
+  --c-s: var(--r-coral-s);
+  --c-t: var(--r-coral-t);
+  --c-u: var(--r-coral-u);
+}
+.c-pink {
+  --c-f: var(--r-pink-f);
+  --c-s: var(--r-pink-s);
+  --c-t: var(--r-pink-t);
+  --c-u: var(--r-pink-u);
+}
+
+/* On the shape itself, or on the group that holds it (a direct child, as the guide says). */
+svg
+  :is(rect, circle, ellipse, polygon):is(
+    .c-gray,
+    .c-blue,
+    .c-red,
+    .c-amber,
+    .c-green,
+    .c-teal,
+    .c-purple,
+    .c-coral,
+    .c-pink
+  ),
+svg
+  g:is(.c-gray, .c-blue, .c-red, .c-amber, .c-green, .c-teal, .c-purple, .c-coral, .c-pink)
+  > :is(rect, circle, ellipse, polygon) {
+  fill: var(--c-f);
+  stroke: var(--c-s);
+}
+svg g:is(.c-gray, .c-blue, .c-red, .c-amber, .c-green, .c-teal, .c-purple, .c-coral, .c-pink) :is(.t, .th) {
+  fill: var(--c-t);
+}
+svg g:is(.c-gray, .c-blue, .c-red, .c-amber, .c-green, .c-teal, .c-purple, .c-coral, .c-pink) .ts {
+  fill: var(--c-u);
+}
+/* The same ramps on HTML: a badge or a pill in its ramp's fill and text. */
+:not(svg):not(svg *):is(.c-gray, .c-blue, .c-red, .c-amber, .c-green, .c-teal, .c-purple, .c-coral, .c-pink) {
+  background: var(--c-f);
+  color: var(--c-t);
+  border-color: var(--c-s);
+}
+
+/* ---- the form the drawing tool calls an elicitation: shown, laid out, never sent from here ---- */
+
+.elicit {
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.elicit-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 0.5px solid var(--border);
+}
+.elicit-header svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--text-secondary);
+}
+.elicit-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.elicit-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.elicit-question {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.elicit-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.elicit-pill {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  border: 0.5px solid var(--border-strong);
+  background: var(--surface-2);
+}
+.elicit-pill[aria-pressed="true"] {
+  background: var(--bg-accent);
+  border-color: var(--border-accent);
+  color: var(--text-accent);
+}
+.elicit-pill[data-accent="warning"] {
+  color: var(--text-warning);
+  border-color: var(--border-warning);
+}
+.elicit-pill[data-accent="danger"] {
+  color: var(--text-danger);
+  border-color: var(--border-danger);
+}
+.elicit-pill[data-accent="success"] {
+  color: var(--text-success);
+  border-color: var(--border-success);
+}
+.elicit-other,
+.elicit-date,
+.elicit-textarea {
+  width: 100%;
+}
+.elicit-dropzone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border: 0.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
+.elicit-dropzone svg {
+  width: 18px;
+  height: 18px;
+}
+.elicit-dropzone input {
+  display: none;
+}
+.elicit-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 0.5px solid var(--border);
+}
+.elicit-submit {
+  background: var(--fill-primary);
+  color: var(--on-primary);
+  border-color: transparent;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* ---- diagrams a library draws (mermaid): its own colours give way to the tokens ---- */
+
+.mermaid svg,
+svg.erDiagram,
+svg.classDiagram {
+  max-width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+svg.erDiagram .entityBox,
+svg.erDiagram .node rect,
+svg.erDiagram .node path {
+  fill: var(--surface-2);
+  stroke: var(--border-strong);
+}
+svg.erDiagram .row-rect-odd :is(path, rect) {
+  fill: var(--surface-0);
+}
+svg.erDiagram .row-rect-even :is(path, rect) {
+  fill: var(--surface-2);
+}
+svg.erDiagram .relationshipLine,
+svg.erDiagram .divider path {
+  stroke: var(--text-muted);
+}
+svg.erDiagram .label,
+svg.erDiagram .nodeLabel,
+svg.erDiagram .edgeLabel {
+  color: var(--text-primary);
+  fill: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

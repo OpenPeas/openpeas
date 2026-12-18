@@ -1,0 +1,90 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": false,
+    "screen": "question",
+    "color": 0.9,
+    "thinking": false,
+    "trouble": null,
+    "left_out": [],
+    "can_back": true,
+    "can_next": false,
+    "question": {
+      "id": "q_18",
+      "kind": "does",
+      "above": {
+        "kind": "chose",
+        "text": "people who use it, people who want to work together",
+        "words": [
+          {
+            "text": "people who use it",
+            "key": ""
+          },
+          {
+            "text": "people who want to work together",
+            "key": ""
+          }
+        ]
+      },
+      "title": "When they come, which of these should I do for you?",
+      "sub": "Pick as many as you like. Anything I can't decide, I'll ask you to answer yourself.",
+      "tag": "",
+      "pick": "many",
+      "options": [
+        {
+          "title": "answering how to use it",
+          "title_key": "",
+          "sub": "Answer from the material you gave",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "collecting questions and feedback",
+          "title_key": "",
+          "sub": "Ask what's wrong and sort it out for you",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Find out what the collaboration is about",
+          "title_key": "",
+          "sub": "Who they are and how they want to work together, handed to you",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Send intro material",
+          "title_key": "does.send_materials",
+          "sub": "Only what you marked \"can send\"",
+          "sub_key": "does.send_materials.sub",
+          "args": []
+        },
+        {
+          "title": "Quote from the price list",
+          "title_key": "does.quote",
+          "sub": "Stated clearly as subject to your confirmation",
+          "sub_key": "does.quote.sub",
+          "args": []
+        }
+      ],
+      "picked": [
+        0,
+        1,
+        2
+      ],
+      "chosen": null,
+      "wrote": "",
+      "skipped": false,
+      "can_skip": true,
+      "can_write": true,
+      "can_reroll": false,
+      "fallback": false,
+      "key": "",
+      "title_key": "does",
+      "sub_key": "does.sub",
+      "args": []
+    },
+    "here": "q_18",
+    "without": []
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "type": "clone.quiz.toggle",
+  "quiz_id": "qz_1",
+  "on": false
+}

@@ -1,0 +1,732 @@
+{
+  "note": "Who is in a window and which window a sentence belongs to (protocol-people 6.1). at_ms: what it looked like at that moment; the order inside `in` does not matter; `out` lists only those whose last change was a removal, and never-added ones are left out. The last two are two taps in a row that the server received in the same millisecond: order them by created_at, not by msg_id.",
+  "me": "a_a1d89c8988c8ea1479d2fd34",
+  "tasks": [
+    {
+      "task_id": "t_a",
+      "project": "CouchShip"
+    },
+    {
+      "task_id": "t_b",
+      "project": "CouchShip"
+    },
+    {
+      "task_id": "t_new",
+      "project": "CouchShip"
+    },
+    {
+      "task_id": "t_other",
+      "project": "Another project"
+    },
+    {
+      "task_id": "t_x",
+      "project": "Another project"
+    }
+  ],
+  "changes": [
+    {
+      "msg_id": "m_000000000000000000000001",
+      "server_ms": 1796900001100,
+      "body": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:21.000Z",
+        "scope": "project",
+        "project": "CouchShip",
+        "peers": [
+          "a_ff572c28f6c8bb8b94058dac"
+        ],
+        "project_id": "p_3fa2c81b90de",
+        "device_id": "d_db4ac7ee437e573cbbeb458c"
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000002",
+      "server_ms": 1796900002100,
+      "body": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:22.000Z",
+        "scope": "task",
+        "task_id": "t_b",
+        "peers": [],
+        "removed": [
+          "a_ff572c28f6c8bb8b94058dac"
+        ]
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000003",
+      "server_ms": 1796900003100,
+      "body": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:23.000Z",
+        "scope": "task",
+        "task_id": "t_a",
+        "peers": [
+          "a_1ac3c2999c4f2c7cc9a5aa63"
+        ]
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000004",
+      "server_ms": 1796900005100,
+      "body": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:25.000Z",
+        "scope": "task",
+        "task_id": "t_a",
+        "peers": [
+          "a_1ac3c2999c4f2c7cc9a5aa63"
+        ]
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000005",
+      "server_ms": 1796900009000,
+      "body": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:24.000Z",
+        "scope": "task",
+        "task_id": "t_a",
+        "peers": [],
+        "removed": [
+          "a_1ac3c2999c4f2c7cc9a5aa63"
+        ]
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000006",
+      "server_ms": 1796900020000,
+      "body": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-11T10:53:20.000Z",
+        "scope": "task",
+        "task_id": "t_a",
+        "peers": [],
+        "removed": [
+          "a_ff572c28f6c8bb8b94058dac"
+        ]
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000007",
+      "server_ms": 1796900030100,
+      "body": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:50.000Z",
+        "scope": "task",
+        "task_id": "t_a",
+        "peers": [
+          "a_ff572c28f6c8bb8b94058dac"
+        ]
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000008",
+      "server_ms": 1796900040100,
+      "body": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-10T10:54:00.000Z",
+        "scope": "project",
+        "project": "CouchShip",
+        "peers": [],
+        "removed": [
+          "a_ff572c28f6c8bb8b94058dac"
+        ]
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000009",
+      "server_ms": null,
+      "body": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-10T10:54:10.000Z",
+        "scope": "task",
+        "task_id": "t_x",
+        "peers": [
+          "a_ff572c28f6c8bb8b94058dac"
+        ]
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000021",
+      "server_ms": 1796900065000,
+      "body": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-10T10:54:25.005Z",
+        "scope": "task",
+        "task_id": "t_x",
+        "peers": [
+          "a_1ac3c2999c4f2c7cc9a5aa63"
+        ]
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000020",
+      "server_ms": 1796900065000,
+      "body": {
+        "type": "self.task.people",
+        "schema": 1,
+        "created_at": "2026-12-10T10:54:25.006Z",
+        "scope": "task",
+        "task_id": "t_x",
+        "peers": [],
+        "removed": [
+          "a_1ac3c2999c4f2c7cc9a5aa63"
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+      "role": "sender",
+      "origin_task_id": "t_a"
+    },
+    {
+      "ask_id": "ask_0c9d8e7f6a5b4c3d2e1f0a9b",
+      "role": "sender"
+    }
+  ],
+  "messages": [
+    {
+      "msg_id": "m_000000000000000000000065",
+      "server_ms": 1796900006000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:26.000Z",
+        "by": "human",
+        "text": "Where are you in the queue?",
+        "window": {
+          "task_id": "t_a"
+        },
+        "context": {
+          "project_name": "CouchShip"
+        }
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000066",
+      "server_ms": 1796900007000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:27.000Z",
+        "by": "human",
+        "text": "On the third block",
+        "reply_to": "m_000000000000000000000065"
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000067",
+      "server_ms": 1796900008000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:28.000Z",
+        "by": "human",
+        "text": "By the way, dinner this weekend?"
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000068",
+      "server_ms": 1796900010000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:30.000Z",
+        "by": "human",
+        "text": "How many days for item 3?",
+        "context": {
+          "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+        }
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000069",
+      "server_ms": 1796900025000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:45.000Z",
+        "by": "human",
+        "text": "Said after being removed",
+        "context": {
+          "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+        }
+      }
+    },
+    {
+      "msg_id": "m_00000000000000000000006a",
+      "server_ms": 1796900035000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:55.000Z",
+        "by": "human",
+        "text": "Said after being added back",
+        "context": {
+          "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+        }
+      }
+    },
+    {
+      "msg_id": "m_00000000000000000000006b",
+      "server_ms": 1796900045000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:54:05.000Z",
+        "by": "human",
+        "text": "Said after being removed from the whole project",
+        "context": {
+          "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+        }
+      }
+    },
+    {
+      "msg_id": "m_00000000000000000000006c",
+      "server_ms": 1796900046000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:54:06.000Z",
+        "by": "human",
+        "text": "A reply to my line in the window, but he is no longer there",
+        "reply_to": "m_000000000000000000000065"
+      }
+    },
+    {
+      "msg_id": "m_00000000000000000000006d",
+      "server_ms": 1796900011000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:31.000Z",
+        "by": "human",
+        "text": "I have no window for this matter",
+        "context": {
+          "ask_id": "ask_0c9d8e7f6a5b4c3d2e1f0a9b"
+        }
+      }
+    },
+    {
+      "msg_id": "m_00000000000000000000006e",
+      "server_ms": 1796900012000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:32.000Z",
+        "by": "human",
+        "text": "Said on the page opened from this matter",
+        "context": {
+          "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+        }
+      }
+    },
+    {
+      "msg_id": "m_00000000000000000000006f",
+      "server_ms": 1796900013000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:53:33.000Z",
+        "by": "human",
+        "text": "A window the other side wrote in is not accepted",
+        "window": {
+          "task_id": "t_a"
+        }
+      }
+    },
+    {
+      "msg_id": "m_000000000000000000000070",
+      "server_ms": 1796900047000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "peer": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "chat.say",
+        "schema": 1,
+        "created_at": "2026-12-10T10:54:07.000Z",
+        "by": "human",
+        "text": "A line I can still say in the window after removal; once said, it stays here",
+        "window": {
+          "task_id": "t_a"
+        }
+      }
+    }
+  ],
+  "expect": {
+    "people": [
+      {
+        "task_id": "t_a",
+        "at_ms": 1796900006000,
+        "in": [
+          {
+            "peer": "a_ff572c28f6c8bb8b94058dac",
+            "scope": "project"
+          },
+          {
+            "peer": "a_1ac3c2999c4f2c7cc9a5aa63",
+            "scope": "window"
+          }
+        ],
+        "out": []
+      },
+      {
+        "task_id": "t_b",
+        "at_ms": 1796900006000,
+        "in": [],
+        "out": [
+          "a_ff572c28f6c8bb8b94058dac"
+        ]
+      },
+      {
+        "task_id": "t_a",
+        "at_ms": 1796900025000,
+        "in": [
+          {
+            "peer": "a_1ac3c2999c4f2c7cc9a5aa63",
+            "scope": "window"
+          }
+        ],
+        "out": [
+          "a_ff572c28f6c8bb8b94058dac"
+        ]
+      },
+      {
+        "task_id": "t_a",
+        "at_ms": 1796900035000,
+        "in": [
+          {
+            "peer": "a_ff572c28f6c8bb8b94058dac",
+            "scope": "project"
+          },
+          {
+            "peer": "a_1ac3c2999c4f2c7cc9a5aa63",
+            "scope": "window"
+          }
+        ],
+        "out": []
+      },
+      {
+        "task_id": "t_a",
+        "at_ms": 1796900060000,
+        "in": [
+          {
+            "peer": "a_1ac3c2999c4f2c7cc9a5aa63",
+            "scope": "window"
+          }
+        ],
+        "out": [
+          "a_ff572c28f6c8bb8b94058dac"
+        ]
+      },
+      {
+        "task_id": "t_new",
+        "at_ms": 1796900035000,
+        "in": [
+          {
+            "peer": "a_ff572c28f6c8bb8b94058dac",
+            "scope": "project"
+          }
+        ],
+        "out": []
+      },
+      {
+        "task_id": "t_new",
+        "at_ms": 1796900060000,
+        "in": [],
+        "out": [
+          "a_ff572c28f6c8bb8b94058dac"
+        ]
+      },
+      {
+        "task_id": "t_other",
+        "at_ms": 1796900060000,
+        "in": [],
+        "out": []
+      },
+      {
+        "task_id": "t_x",
+        "at_ms": 1796900060000,
+        "in": [
+          {
+            "peer": "a_ff572c28f6c8bb8b94058dac",
+            "scope": "window"
+          }
+        ],
+        "out": []
+      },
+      {
+        "task_id": "t_x",
+        "at_ms": 1796900070000,
+        "in": [
+          {
+            "peer": "a_ff572c28f6c8bb8b94058dac",
+            "scope": "window"
+          }
+        ],
+        "out": [
+          "a_1ac3c2999c4f2c7cc9a5aa63"
+        ]
+      }
+    ],
+    "window_of": {
+      "m_000000000000000000000065": "t_a",
+      "m_000000000000000000000066": "t_a",
+      "m_000000000000000000000067": null,
+      "m_000000000000000000000068": "t_a",
+      "m_000000000000000000000069": null,
+      "m_00000000000000000000006a": "t_a",
+      "m_00000000000000000000006b": null,
+      "m_00000000000000000000006c": null,
+      "m_00000000000000000000006d": null,
+      "m_00000000000000000000006e": "t_a",
+      "m_00000000000000000000006f": null,
+      "m_000000000000000000000070": "t_a"
+    }
+  },
+  "phone": {
+    "note": "Only the phone follows this part (6.1 item 4, \"a line he replies with directly\"): messages are counted together after the ones above; the earlier line's answer in window_of overrides expect.window_of; the desktop core does not read it.",
+    "messages": [
+      {
+        "msg_id": "m_000000000000000000000101",
+        "server_ms": 1796900100000,
+        "from_account": "a_ff572c28f6c8bb8b94058dac",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-10T10:55:00.000Z",
+          "by": "human",
+          "text": "Said by him before I had spoken to him in any window"
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000102",
+        "server_ms": 1796900101000,
+        "from_account": "a_a1d89c8988c8ea1479d2fd34",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-10T10:55:01.000Z",
+          "by": "human",
+          "text": "Asking him in the window",
+          "window": {
+            "task_id": "t_x"
+          },
+          "context": {
+            "project_name": "Another project"
+          }
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000103",
+        "server_ms": 1796900102000,
+        "from_account": "a_ff572c28f6c8bb8b94058dac",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-10T10:55:02.000Z",
+          "by": "human",
+          "text": "A line replied directly"
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000104",
+        "server_ms": 1796900103000,
+        "from_account": "a_ff572c28f6c8bb8b94058dac",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-10T10:55:03.000Z",
+          "by": "human",
+          "text": "Then another line"
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000105",
+        "server_ms": 1796900103500,
+        "from_account": "a_1ac3c2999c4f2c7cc9a5aa63",
+        "peer": "a_1ac3c2999c4f2c7cc9a5aa63",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-10T10:55:03.500Z",
+          "by": "human",
+          "text": "Said by someone else, unrelated"
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000106",
+        "server_ms": 1796900104000,
+        "from_account": "a_a1d89c8988c8ea1479d2fd34",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-10T10:55:04.000Z",
+          "by": "human",
+          "text": "I switched to talking in Contacts"
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000107",
+        "server_ms": 1796900105000,
+        "from_account": "a_ff572c28f6c8bb8b94058dac",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-10T10:55:05.000Z",
+          "by": "human",
+          "text": "My last line was said in Contacts, so this one stays in Contacts only"
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000108",
+        "server_ms": 1796900106000,
+        "from_account": "a_a1d89c8988c8ea1479d2fd34",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-10T10:55:06.000Z",
+          "by": "human",
+          "text": "Said in the window again",
+          "window": {
+            "task_id": "t_x"
+          },
+          "context": {
+            "project_name": "Another project"
+          }
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000109",
+        "server_ms": 1796986506000,
+        "from_account": "a_ff572c28f6c8bb8b94058dac",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-11T10:55:06.000Z",
+          "by": "human",
+          "text": "Exactly 24 hours"
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000110",
+        "server_ms": 1796986506001,
+        "from_account": "a_ff572c28f6c8bb8b94058dac",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-11T10:55:06.001Z",
+          "by": "human",
+          "text": "Past 24 hours"
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000111",
+        "server_ms": 1796986507000,
+        "from_account": "a_a1d89c8988c8ea1479d2fd34",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-11T10:55:07.000Z",
+          "by": "human",
+          "text": "Said in a window he is not in",
+          "window": {
+            "task_id": "t_other"
+          },
+          "context": {
+            "project_name": "Another project"
+          }
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000112",
+        "server_ms": 1796986508000,
+        "from_account": "a_ff572c28f6c8bb8b94058dac",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-11T10:55:08.000Z",
+          "by": "human",
+          "text": "He is not in that window"
+        }
+      },
+      {
+        "msg_id": "m_000000000000000000000113",
+        "server_ms": 1796986509000,
+        "from_account": "a_ff572c28f6c8bb8b94058dac",
+        "peer": "a_ff572c28f6c8bb8b94058dac",
+        "body": {
+          "type": "chat.say",
+          "schema": 1,
+          "created_at": "2026-12-11T10:55:09.000Z",
+          "by": "human",
+          "text": "One with a matter attached counts by that matter",
+          "context": {
+            "ask_id": "ask_0c9d8e7f6a5b4c3d2e1f0a9b"
+          }
+        }
+      }
+    ],
+    "window_of": {
+      "m_000000000000000000000067": "t_a",
+      "m_000000000000000000000101": null,
+      "m_000000000000000000000102": "t_x",
+      "m_000000000000000000000103": "t_x",
+      "m_000000000000000000000104": "t_x",
+      "m_000000000000000000000105": null,
+      "m_000000000000000000000106": null,
+      "m_000000000000000000000107": null,
+      "m_000000000000000000000108": "t_x",
+      "m_000000000000000000000109": "t_x",
+      "m_000000000000000000000110": null,
+      "m_000000000000000000000111": "t_other",
+      "m_000000000000000000000112": null,
+      "m_000000000000000000000113": null
+    }
+  }
+}

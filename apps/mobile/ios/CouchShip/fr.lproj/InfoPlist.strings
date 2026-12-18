@@ -1,0 +1,7 @@
+/* 系统权限弹窗的说明文字（fr）。和 Info.plist 里的英文一一对应，界面语言见 src/i18n。 */
+"NSCameraUsageDescription" = "Sert à scanner le code de votre ordinateur ou d’un contact, à prendre votre photo de profil et à prendre des photos à envoyer à une fenêtre de votre ordinateur.";
+"NSMicrophoneUsageDescription" = "Enregistre quand vous touchez le micro, pour transformer ce que vous dites en texte à relire avant de l’envoyer à une fenêtre de votre ordinateur. Enregistre aussi le son quand vous filmez une vidéo à envoyer.";
+/* 选图走系统选图器，不弹这个框；图片和文件组件里带读相册的代码，没这句包会被 App Store Connect 判失败（90683） */
+"NSPhotoLibraryUsageDescription" = "Sert uniquement quand vous choisissez votre photo de profil, ou des photos ou vidéos à envoyer à une fenêtre de votre ordinateur.";
+/* 「我的二维码」存成图片：走系统分享面板的「存储图像」，没有这句会闪退 */
+"NSPhotoLibraryAddUsageDescription" = "Sert uniquement quand vous enregistrez votre code QR en image.";

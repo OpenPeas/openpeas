@@ -1,0 +1,61 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": false,
+    "screen": "question",
+    "color": 0.3,
+    "thinking": false,
+    "trouble": null,
+    "left_out": [],
+    "can_back": true,
+    "can_next": false,
+    "question": {
+      "id": "q_4",
+      "kind": "either",
+      "above": {
+        "kind": "noted",
+        "text": "going-out type",
+        "words": [
+          {
+            "text": "going-out type",
+            "key": ""
+          }
+        ]
+      },
+      "title": "When you eat out, you usually?",
+      "sub": "Go with your first feeling. Tapping moves straight on to the next question.",
+      "tag": "",
+      "pick": "one",
+      "options": [
+        {
+          "title": "Try a new place every time",
+          "title_key": "",
+          "sub": "A bad pick still counts as an experience",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Go back to a place I know",
+          "title_key": "",
+          "sub": "I know it's good and there are no surprises",
+          "sub_key": "",
+          "args": []
+        }
+      ],
+      "picked": [],
+      "chosen": null,
+      "wrote": "",
+      "skipped": false,
+      "can_skip": true,
+      "can_write": true,
+      "can_reroll": false,
+      "fallback": false,
+      "key": "",
+      "title_key": "",
+      "sub_key": "sub.first",
+      "args": []
+    },
+    "here": "q_4",
+    "without": []
+  }
+}

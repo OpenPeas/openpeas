@@ -1,0 +1,38 @@
+# Voice walkthrough, step one: sign in in the simulator and paste the simulated computer's code to connect. The UI is in Chinese.
+# Variables: EMAIL, PASSWORD, CODE (passed in by whoever runs the walkthrough)
+appId: com.contrarian.couchship
+---
+- launchApp:
+    clearState: true
+    arguments:
+      AppleLanguages: "(en)"
+- extendedWaitUntil:
+    visible: "Sign in with email|Connect your computer"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Sign in with email"
+    commands:
+      - tapOn:
+          below: "Email"
+      - eraseText: 80
+      - inputText: ${EMAIL}
+      - tapOn: "Sign in with email"
+      - tapOn:
+          below: "Password"
+          leftOf: "Show"
+      - inputText: ${PASSWORD}
+      - tapOn: "Sign in with email"
+      - tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Connect with this code"
+    timeout: 30000
+- tapOn:
+    below: "Dev only.*"
+- inputText: ${CODE}
+- tapOn: "Connect your computer"
+- tapOn: "Connect with this code"
+- extendedWaitUntil:
+    visible: "Connected"
+    timeout: 30000
+- tapOn: "Not now" # do not turn on notifications yet (the simulator has no push)

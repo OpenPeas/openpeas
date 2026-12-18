@@ -1,0 +1,10 @@
+{
+  "type": "clone.set",
+  "schema": 1,
+  "device_id": "d_0e03df48a594f5f1ffc08180",
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "approve": {
+    "pending_id": "pd_261f9bdc35b413ccde88b69f",
+    "text": "Any progress on that thing from last week? No rush."
+  }
+}

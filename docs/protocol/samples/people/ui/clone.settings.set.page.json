@@ -1,0 +1,18 @@
+{
+  "type": "clone.settings.set",
+  "materials": [
+    {
+      "path": "~/Documents/price-quote.pdf",
+      "can_send": true
+    },
+    {
+      "path": "https://example.com/price",
+      "can_send": false
+    },
+    {
+      "path": "https://example.com/about",
+      "can_send": true,
+      "again": true
+    }
+  ]
+}

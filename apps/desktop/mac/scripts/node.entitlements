@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The model helper's Node (Contents/Resources/helper/node, 2026-12-07). Under the hardened runtime a
+     notarized app needs, V8 compiles JavaScript into memory it then runs: these two let it (the same
+     ones the official Node binary is signed with). Nothing else. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+	<key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+	<true/>
+</dict>
+</plist>

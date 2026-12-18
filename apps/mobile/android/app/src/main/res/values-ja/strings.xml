@@ -1,0 +1,11 @@
+<resources>
+    <string name="push_channel_name">通知</string>
+    <!-- Channels for contact push notifications (PushService.kt), one per kind -->
+    <string name="people_channel_msg">連絡先からのメッセージ</string>
+    <string name="people_channel_request">連絡先の追加リクエスト</string>
+    <string name="people_channel_decide">あなたの判断待ち</string>
+    <string name="people_channel_event">任せた仕事の進み具合</string>
+    <string name="people_default_msg">新しいメッセージがあります</string>
+    <string name="people_default_decide">確認が必要なことがあります</string>
+    <string name="people_default_event">進展がありました</string>
+</resources>

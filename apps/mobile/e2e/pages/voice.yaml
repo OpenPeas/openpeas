@@ -1,0 +1,34 @@
+# Voice messages (cases VC-*). An existing walkthrough flow is in ../voice/ (login, connect, open-detail, appId hard-coded).
+# Needs the dev-stack fake recognition (VOICE_PROVIDER=fake) and the dev build's "pre-recorded 10 seconds" switch.
+# Covers: VC-A1 (the intro screen always appears, names the provider, no permission prompt before consent) VC-A2 VC-A3 VC-A4 VC-A5
+# Not covered yet: VC-A6 VC-A7 VC-A8 VC-V1~VC-V8
+appId: ${APP_ID}
+---
+# First use: clear local data so "consented" is empty (the intro screen must appear)
+- launchApp:
+    clearState: true
+- runFlow: ../common/start.yaml
+- tapOn: "Tasks"
+- tapOn: "Install flow"
+# [VC-A1] [VO12] Tap the microphone: the intro screen appears first, stating which company does the transcription; the system microphone permission dialog does not appear before consent
+- tapOn: "Voice input"
+- assertVisible: "Talk by voice" # TODO: stale text, check
+- assertVisible: "What you say goes to .* to be turned into text"
+- assertNotVisible: ".*Would Like to Access the Microphone.*|.*microphone access.*"
+- tapOn: "OK, start"
+# Only after consent does the first press-and-hold ask the system (iOS dialog, Android permission dialog); tap Allow
+- longPressOn: "Hold to talk" # TODO: stale text, check
+- extendedWaitUntil:
+    visible: ".*Would Like to Access the Microphone.*|.*Microphone.*|.*recording.*"
+    timeout: 10000
+- tapOn: "OK|Allow|Allow While Using App|While using the app"
+- assertVisible: "Hold to talk" # TODO: stale text, check
+# [VC-A3] [VC-A4] Press and hold to speak, release below -> transcribing -> sent, the conversation marks it "text transcribed from voice"
+- longPressOn: "Hold to talk" # TODO: stale text, check
+- extendedWaitUntil:
+    visible: "Sent from phone · transcribed from voice · .*" # TODO: stale text, check
+    timeout: 20000
+# [VC-A5] Slide to cancel (hold using the swipe start point)
+# [VC-A2] Tap the keyboard icon to return to typing
+- tapOn: "Type" # TODO: stale text, check
+- assertVisible: "Your message"

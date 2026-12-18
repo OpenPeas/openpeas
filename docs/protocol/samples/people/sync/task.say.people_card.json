@@ -1,0 +1,11 @@
+{
+  "type": "task.say",
+  "schema": 1,
+  "device_id": "d_0e03df48a594f5f1ffc08180",
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "task_id": "t_41b0",
+  "text": "Change it the way Li Qin said",
+  "people_card": {
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+  }
+}

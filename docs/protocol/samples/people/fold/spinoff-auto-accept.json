@@ -1,0 +1,163 @@
+{
+  "note": "Accept what was done: at the parent’s review it_1 and it_2 are accepted and it_3 moves into the spun-off matter (verdict: moved, section 4.2.2). The spun-off matter starts out as working and needs no further tap on accept (CC-316). parent_events is the parent’s history",
+  "sender": "a_a1d89c8988c8ea1479d2fd34",
+  "taker": "a_ff572c28f6c8bb8b94058dac",
+  "parent_events": [
+    {
+      "msg_id": "m_9ee9feb37285c52a219fef00",
+      "server_ms": 1000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.brief",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "human",
+        "role": "sender",
+        "seen_event_id": null,
+        "title": "t",
+        "one_line": "o",
+        "want": "w",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 30 days",
+            "level": "nice"
+          }
+        ],
+        "origin_said": "…",
+        "decider": "sender"
+      }
+    },
+    {
+      "msg_id": "m_c5b74de1b1faa51081dd7d53",
+      "server_ms": 2000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.accept",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "human",
+        "role": "taker",
+        "seen_event_id": "m_9ee9feb37285c52a219fef00"
+      }
+    },
+    {
+      "msg_id": "m_86bc2217ea96eb463f7e8fdc",
+      "server_ms": 3000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.deliver",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "clone",
+        "role": "taker",
+        "seen_event_id": "m_c5b74de1b1faa51081dd7d53",
+        "summary": "…",
+        "items": [
+          {
+            "item_id": "it_1",
+            "result": "done",
+            "where": "ExportBar.tsx",
+            "how_verified": "iPad two-column screenshot",
+            "evidence": []
+          },
+          {
+            "item_id": "it_2",
+            "result": "done",
+            "where": "export.ts",
+            "how_verified": "Export one and check the file name",
+            "evidence": []
+          },
+          {
+            "item_id": "it_3",
+            "result": "unknown",
+            "where": "",
+            "how_verified": "Not verified",
+            "evidence": []
+          }
+        ]
+      }
+    },
+    {
+      "msg_id": "m_5934b5e0df1fea890cf1825f",
+      "server_ms": 4000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.review",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "human",
+        "role": "sender",
+        "seen_event_id": "m_86bc2217ea96eb463f7e8fdc",
+        "outcome": "accept_partial",
+        "items": [
+          {
+            "item_id": "it_1",
+            "verdict": "ok"
+          },
+          {
+            "item_id": "it_2",
+            "verdict": "ok"
+          },
+          {
+            "item_id": "it_3",
+            "verdict": "moved",
+            "note": "Not verified; open another matter"
+          }
+        ],
+        "spinoff_ask_id": "ask_ed964d7bdd01e6b4a968d9cc"
+      }
+    }
+  ],
+  "events": [
+    {
+      "msg_id": "m_e365483851f79b0979da81c7",
+      "server_ms": 4100,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.brief",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_ed964d7bdd01e6b4a968d9cc",
+        "by": "clone",
+        "role": "sender",
+        "seen_event_id": null,
+        "parent_ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "auto_accepted": true,
+        "title": "t",
+        "one_line": "o",
+        "want": "w",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "Keep old data for 30 days",
+            "level": "nice"
+          }
+        ],
+        "origin_said": "…",
+        "decider": "sender"
+      }
+    }
+  ],
+  "expect": {
+    "state": "working",
+    "version": 1,
+    "parent_state": "accepted_partial",
+    "conflicts": [],
+    "skipped": []
+  }
+}

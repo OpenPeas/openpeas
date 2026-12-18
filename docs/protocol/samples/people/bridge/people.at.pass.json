@@ -1,0 +1,12 @@
+{
+  "path": "/v1/people/at",
+  "body": {
+    "window": "w1",
+    "instance": "i1",
+    "call_id": "at_6b3e1a2d9c4f5a7b",
+    "text": "@src/app.ts take a look at this file"
+  },
+  "reply": {
+    "drop": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "by": "clone",
+  "actions": {
+    "kind": "recap",
+    "title": "What I talked about with Ning's clone",
+    "items": [
+      "Talked about hiking",
+      "Asked how a mini program is made",
+      "Agreed to talk again next time"
+    ],
+    "url": "https://openpeas.com/u/ning.dev"
+  },
+  "client_id": "say-7f3a91c4"
+}

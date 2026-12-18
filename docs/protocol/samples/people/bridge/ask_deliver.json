@@ -1,0 +1,20 @@
+{
+  "tool": "ask_deliver",
+  "input": {
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+    "summary": "All three are changed",
+    "items": [
+      {
+        "item_id": "it_1",
+        "result": "done",
+        "where": "Toolbar.tsx",
+        "how_verified": "iPad simulator screenshot"
+      }
+    ]
+  },
+  "output": {
+    "ok": true,
+    "sent_by": "waiting_human",
+    "held_reason": "evidence_outside_workspace"
+  }
+}

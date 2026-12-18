@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "msg_id": "m_852f9979f7dfa9d03045d169",
+  "kind": "chat",
+  "from_account": "a_1ac3c2999c4f2c7cc9a5aa63",
+  "from_device": "svc:web",
+  "to_account": "a_a1d89c8988c8ea1479d2fd34",
+  "to_device": "d_0e03df48a594f5f1ffc08180",
+  "sent_at": "2026-12-10T14:14:07.120Z",
+  "dev_seq": 0,
+  "key_id": "Zm9vYmFyYmF6",
+  "nonce": "base64(12 bytes)",
+  "body": "base64(ciphertext sealed by the server with WEB_BOX_KEY)",
+  "sig": "base64(signature by WEB_SIGN_KEY)"
+}

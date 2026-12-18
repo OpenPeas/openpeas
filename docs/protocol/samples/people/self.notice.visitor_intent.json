@@ -1,0 +1,20 @@
+{
+  "type": "self.notice",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "notice_id": "nt_5a1446e2756b0e9667b436ff",
+  "kind": "visitor_intent",
+  "web_thread_id": "thr_9cca8dc0d7db542a3a60786d",
+  "peer": "a_1ac3c2999c4f2c7cc9a5aa63",
+  "title": "Looking for you to build a mini program",
+  "line": "Who: Wang Yi (from the web) · What for: build a booking mini program · Wants you to: send a quote",
+  "buttons": [
+    "Reply",
+    "Leave it for now"
+  ],
+  "intro": {
+    "who": "Wang Yi (from the web)",
+    "about": "Build a booking mini program",
+    "want": "Send a quote"
+  }
+}

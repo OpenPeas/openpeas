@@ -1,0 +1,8 @@
+{
+  "state": "waiting_owner",
+  "error": {
+    "code": "waiting_owner",
+    "message": "Wait for the owner to agree before chatting",
+    "request_id": "req-1a"
+  }
+}

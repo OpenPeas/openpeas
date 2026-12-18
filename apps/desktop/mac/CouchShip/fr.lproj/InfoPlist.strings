@@ -1,0 +1,6 @@
+/* The system asks with this before OpenPeas may switch tabs in Terminal or iTerm2 (TheirTerminal.swift). */
+"NSAppleEventsUsageDescription" = "Pour vous amener à l’onglet où une tâche est ouverte. OpenPeas change seulement d’onglet, sans en lire le contenu.";
+/* What Finder, the Dock and System Settings show. On disk it stays CouchShip.app: updates, the plugin’s path and the
+   keychain go by that name. */
+"CFBundleDisplayName" = "OpenPeas";
+"CFBundleName" = "OpenPeas";

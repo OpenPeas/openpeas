@@ -1,0 +1,7 @@
+/* Descriptions for the system permission prompts (en). One-to-one with the English in Info.plist; UI language handling is in src/i18n. */
+"NSCameraUsageDescription" = "Used to scan the code on your computer or a contact’s code, to take your profile photo, and to take photos to send to a window on your computer.";
+"NSMicrophoneUsageDescription" = "Records after you tap the mic, so what you say can be turned into text that you check and then send to a window on your computer. Also records sound when you film a video to send.";
+/* Picking images uses the system picker and does not show this prompt; the image and file components contain photo-library reading code, and without this line the build fails App Store Connect validation (90683) */
+"NSPhotoLibraryUsageDescription" = "Used only when you choose your profile photo, or photos or videos to send to a window on your computer.";
+/* "My QR code" saved as an image: goes through the share sheet's "Save Image"; without this line the app crashes */
+"NSPhotoLibraryAddUsageDescription" = "Used only when you save your QR code as an image.";

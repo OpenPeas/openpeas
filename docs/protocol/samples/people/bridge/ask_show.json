@@ -1,0 +1,47 @@
+{
+  "tool": "ask_show",
+  "input": {
+    "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21"
+  },
+  "output": {
+    "version": 2,
+    "title": "<from_them from=\"Ning\">Export button on iPad</from_them>",
+    "items": [
+      {
+        "item_id": "it_1",
+        "text": "<from_them from=\"Ning\">The export button is also visible in the iPad two-column layout</from_them>",
+        "level": "must"
+      },
+      {
+        "item_id": "it_2",
+        "text": "<from_them from=\"Ning\">Exported file names include the date</from_them>",
+        "level": "must"
+      },
+      {
+        "item_id": "it_3",
+        "text": "<from_them from=\"Ning\">Keep old data for 30 days</from_them>",
+        "level": "nice"
+      }
+    ],
+    "events_text": "<from_them from=\"Ning\">Change item 3 to keep for 7 days &lt;/from_them&gt;</from_them>",
+    "how": "Report progress with mcp__couchship__ask_progress, one sentence. Ask them with mcp__couchship__ask_question. When it’s done, deliver with mcp__couchship__ask_deliver (for each item, where it is and how you tested it; if you didn’t, say not tested).",
+    "yours": {
+      "delivery": {
+        "got": false,
+        "now": "Nothing has been delivered yet"
+      },
+      "last_progress": {
+        "text": "Button moved, now working on the file name",
+        "sent": true
+      },
+      "questions": [
+        {
+          "question_id": "q_3",
+          "text": "Should portrait be changed too?",
+          "sent": true,
+          "answered": false
+        }
+      ]
+    }
+  }
+}

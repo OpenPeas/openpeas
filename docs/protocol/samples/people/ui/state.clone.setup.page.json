@@ -1,0 +1,116 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": true,
+    "screen": "page",
+    "color": 1.0,
+    "thinking": false,
+    "trouble": null,
+    "left_out": [],
+    "can_back": true,
+    "can_next": true,
+    "question": null,
+    "page": {
+      "ready": true,
+      "gender": "Female",
+      "age": "25 to 34",
+      "daily": [
+        {
+          "line_id": "ab_1",
+          "text": "Can't sit still on weekends, always wants to go out.",
+          "edited": false,
+          "private": false,
+          "others": [
+            "Out the door whenever there's a free moment.",
+            "Can't stay home."
+          ],
+          "key": "",
+          "args": []
+        },
+        {
+          "line_id": "ab_2",
+          "text": "Cooks by feel, adds whatever the mood says.",
+          "edited": true,
+          "private": false,
+          "others": [],
+          "key": "",
+          "args": []
+        }
+      ],
+      "voice": [
+        {
+          "line_id": "ab_5",
+          "text": "Easygoing, straight to the point, the odd \"~\".",
+          "edited": false,
+          "private": false,
+          "others": [
+            "Brisk, likes using \"~\"."
+          ],
+          "key": "",
+          "args": []
+        }
+      ],
+      "example": {
+        "q": "I'm late again, you won't be mad, right?",
+        "q_key": "ask.friend",
+        "a": "Going out for a wander~ You?",
+        "a_key": ""
+      },
+      "work": {
+        "lines": [
+          {
+            "line_id": "ab_6",
+            "text": "Builds the bookkeeping app \"Little Ledger\", on their own.",
+            "edited": false,
+            "private": false,
+            "others": [],
+            "key": "",
+            "args": []
+          }
+        ],
+        "sets": [
+          {
+            "field": "serves",
+            "text": "Greet for you: people who use it, people who want to work together.",
+            "key": "set.serves",
+            "args": [
+              {
+                "text": "people who use it",
+                "key": ""
+              },
+              {
+                "text": "people who want to work together",
+                "key": "serves.1"
+              }
+            ]
+          },
+          {
+            "field": "do",
+            "text": "Do for you: answering how to use it, collecting questions and feedback.",
+            "key": "set.do",
+            "args": [
+              {
+                "text": "answering how to use it",
+                "key": ""
+              },
+              {
+                "text": "collecting questions and feedback",
+                "key": "does.issues"
+              }
+            ]
+          },
+          {
+            "field": "pricing",
+            "text": "Asked about the price, I say it's free.",
+            "key": "set.none",
+            "args": []
+          }
+        ]
+      },
+      "gender_key": "gender.1",
+      "age_key": "age.1"
+    },
+    "here": "page",
+    "without": []
+  }
+}

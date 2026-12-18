@@ -1,0 +1,71 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": false,
+    "screen": "question",
+    "color": 0.3,
+    "thinking": false,
+    "trouble": {
+      "why": "quota",
+      "resets_at": "2026-12-12T12:00:00.000Z"
+    },
+    "left_out": [],
+    "can_back": true,
+    "can_next": false,
+    "question": {
+      "id": "q_5",
+      "kind": "scene",
+      "above": {
+        "kind": "noted",
+        "text": "loves trying new things",
+        "words": [
+          {
+            "text": "loves trying new things",
+            "key": ""
+          }
+        ]
+      },
+      "title": "A friend stands you up at the last minute. You?",
+      "sub": "Pick the one most like you.",
+      "tag": "",
+      "pick": "one",
+      "options": [
+        {
+          "title": "\"Perfect, I'll find something fun to do.\"",
+          "title_key": "stood_up.0",
+          "sub": "",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "A bit annoyed, but still say \"no worries\"",
+          "title_key": "stood_up.1",
+          "sub": "",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "\"You're buying dinner next time.\"",
+          "title_key": "stood_up.2",
+          "sub": "",
+          "sub_key": "",
+          "args": []
+        }
+      ],
+      "picked": [],
+      "chosen": null,
+      "wrote": "",
+      "skipped": false,
+      "can_skip": true,
+      "can_write": true,
+      "can_reroll": false,
+      "fallback": true,
+      "key": "stood_up",
+      "title_key": "stood_up",
+      "sub_key": "sub.like",
+      "args": []
+    },
+    "here": "q_5",
+    "without": []
+  }
+}

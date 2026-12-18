@@ -1,0 +1,12 @@
+{
+  "type": "ask.run.result",
+  "schema": 1,
+  "device_id": "d_db4ac7ee437e573cbbeb458c",
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "req_msg_id": "m_2b3c4d5e6f708192a3b4c5d6",
+  "what": "look",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "question_id": "q_3",
+  "outcome": "not_found",
+  "card_text": "Your clone didn’t find it in the project. It’s your call."
+}

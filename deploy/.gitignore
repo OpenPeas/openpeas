@@ -1,0 +1,13 @@
+# Local configuration and secrets, never committed
+.env
+monitoring/alertmanager.yml
+monitoring/secrets/
+aws/**/.terraform/
+aws/**/*.tfstate
+aws/**/*.tfstate.*
+aws/**/terraform.tfvars
+aws/**/backend.hcl
+aws/state/terraform.tfstate*
+
+# Configuration for the review demo machine
+demo/demo.env

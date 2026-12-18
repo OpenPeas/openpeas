@@ -1,0 +1,38 @@
+# Me > Usage (cases US-*). Simulated computer: dev-fake-pc.ts --usage study (the screenshot set, src/sync/fakeUsage.ts).
+# Covers: US-A1 US-S1 US-A3 US-A4 US-A5 US-A6 US-A7 US-A9
+# Not covered yet: US-A2 (two computers) US-A8 US-S2~US-S7 (switch to --usage empty / unpriced, --usage-schema1, offline) US-V1 (usageModel.test and usage.test cover the numbers) US-V2~US-V6
+appId: ${APP_ID}
+---
+- runFlow: ../common/start.yaml
+- tapOn: "Me"
+# [US-A1] [US-S1] Enter usage: quota card, today, last 7 days
+- tapOn: "Usage"
+- assertVisible: "Limits · this computer" # TODO: stale text, check
+- assertVisible: "Today"
+- assertVisible: "Last 7 days"
+# [US-A3] The last-30-days row: the simulated computer was installed 11 days ago (12 days counting both ends), so it says "last 12 days" using the actual number of days
+- tapOn: "Last 12 days"
+- assertVisible: "Top spending · last 12 days"
+- back
+# [US-A4] [US-A7] Tap a row among the most expensive items -> usage for that item -> open that item
+- tapOn:
+    below: "Top spending · last 7 days"
+- assertVisible: "This task in total"
+- tapOn: "Open this task" # TODO: stale text, check
+- assertVisible: "Conversation" # TODO: stale text, check
+- back
+- back
+# [US-A5] All N items
+- tapOn: "All .*"
+- assertVisible: "By API-equivalent cost, highest first.*" # TODO: stale text, check
+- back
+# [US-A6] How the equivalent API cost is calculated (renamed)
+- scrollUntilVisible:
+    element: "How the API cost is worked out"
+- tapOn: "How the API cost is worked out"
+- back
+# [US-A9] Swipe right from the left edge to go back
+- swipe:
+    start: 2%,50%
+    end: 80%,50%
+- assertVisible: "Usage"

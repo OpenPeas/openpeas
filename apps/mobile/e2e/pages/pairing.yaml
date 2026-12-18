@@ -1,0 +1,96 @@
+# Account, pairing, and devices (cases PR-*). The simulator cannot scan codes: use the dev build's paste-code entry.
+# Variables: CODE (a valid code), CODE_EXPIRED, CODE_OTHER_SERVER (made by scripts/dev-pc-offer.ts; for an expired code make e smaller, for another server change s)
+# Covers: PR-A1 PR-A3 (openLink replaces the camera) PR-A2 PR-S1 PR-S3 PR-S14 PR-A16 PR-A17 PR-V7 PR-A13 PR-S6 (Android/iOS camera permission denied)
+# Not covered yet: PR-A4~PR-A12 PR-A14 PR-A15 (the computer side) PR-A18~PR-A22 PR-S2 PR-S4 PR-S5 PR-S7~PR-S13 PR-V1~PR-V6 PR-V8~PR-V14
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+    arguments:
+      AppleLanguages: "(en)"
+# [PR-A1] Sign in on the phone
+- tapOn: "Sign in with email"
+- tapOn:
+    below: "Email"
+- inputText: ${EMAIL}
+- tapOn:
+    below: "Password"
+- inputText: ${PASSWORD}
+- tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Connect your computer"
+    timeout: 30000
+# [PR-S6] Camera permission not granted (first run simctl privacy revoke camera)
+- tapOn: "Scan"
+- runFlow:
+    when:
+      visible: "No camera access"
+    commands:
+      - assertVisible: "Scanning needs the camera. Turn it on in Settings › OpenPeas."
+      - assertVisible: "Open Settings"
+- back
+# [PR-S1] The code has expired
+- tapOn:
+    below: "Dev only.*"
+- inputText: ${CODE_EXPIRED}
+- tapOn: "Connect with this code"
+- assertVisible: "This code has expired"
+- tapOn: "Scan again"
+# [PR-S3] Different server
+- tapOn:
+    below: "Dev only.*"
+- eraseText: 400
+- inputText: ${CODE_OTHER_SERVER}
+- tapOn: "Connect with this code"
+- assertVisible: ".*Different server.*"
+- back
+# [PR-A3] A link scanned by the system camera opens the app directly (the simulator uses openLink instead of a real camera; real camera scanning is blocked externally); [PR-A2] a valid code -> connected; [PR-S14] asks once when notifications are not on
+- openLink: https://couchship.com/pair#${CODE}
+- runFlow:
+    when:
+      notVisible: "Connected"
+    commands:
+      - tapOn:
+          below: "Dev only.*"
+      - eraseText: 400
+      - inputText: ${CODE}
+      - tapOn: "Connect with this code"
+- extendedWaitUntil:
+    visible: "Connected"
+    timeout: 30000
+- assertVisible: "Get notified when your computer needs you"
+- tapOn: "Not now"
+# [PR-A16] Rename
+- tapOn: "Me"
+- tapOn: "Devices"
+- tapOn: "This phone"
+- tapOn: "Name"
+- eraseText: 40
+- inputText: "Test phone"
+- tapOn: "OK"
+- assertVisible: "Test phone"
+- back
+# [PR-A17] [PR-V7] Sign out and sign in again to the same account, no need to scan again
+- back
+- tapOn: "Account"
+- tapOn: "Sign out"
+- assertVisible: "Sign out?"
+- tapOn: "Sign out"
+- tapOn: "Sign in with email"
+- tapOn:
+    below: "Email"
+- inputText: ${EMAIL}
+- tapOn:
+    below: "Password"
+- inputText: ${PASSWORD}
+- tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Computer online"
+    timeout: 30000
+# [PR-A13] Remove a computer
+- tapOn: "Me"
+- tapOn: "Devices"
+- tapOn: "Computer.*|.*Mac.*" # TODO: stale text, check
+- tapOn: "Remove this computer from account"
+- assertVisible: "Remove .*?"
+- tapOn: "Keep"

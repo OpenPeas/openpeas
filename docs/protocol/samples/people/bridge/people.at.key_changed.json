@@ -1,0 +1,20 @@
+{
+  "path": "/v1/people/at",
+  "body": {
+    "window": "w1",
+    "instance": "i1",
+    "call_id": "at_8d5a3c4f1e6b7c9d",
+    "text": "@李琴，在吗",
+    "contact_ref": "cr_1"
+  },
+  "reply": {
+    "drop": true,
+    "to_people": {
+      "contact_ref": "cr_1",
+      "text": "在吗"
+    },
+    "state": "waiting",
+    "why": "key_changed",
+    "notice": "给李琴的这句存下了，要先在手机上确认李琴的新设备"
+  }
+}

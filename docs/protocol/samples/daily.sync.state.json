@@ -1,0 +1,13 @@
+{
+  "type": "daily.sync.state",
+  "schema": 1,
+  "device_id": "d_7f3a9c1e",
+  "created_at": "2026-11-06T08:20:00+08:00",
+  "sync_id": "y_01J9ZP0A1B",
+  "part": 1,
+  "parts": 1,
+  "as_of_revision": 912,
+  "never": [{ "stable_key": "wait-three-days-for-deadlock", "since": "2026-10-30" }],
+  "ignored_today": [{ "stable_key": "notify-six-refunded-users", "day": "2026-11-06" }],
+  "revisit": [{ "stable_key": "check-short-drama-funnel-week-one", "due_day": "2026-11-06", "state": "pending" }]
+}

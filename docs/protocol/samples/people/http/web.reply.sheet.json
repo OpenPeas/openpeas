@@ -1,0 +1,24 @@
+{
+  "text": "I wrote it up the way you said. Have a look.",
+  "by": "clone",
+  "actions": {
+    "kind": "sheet",
+    "title": "Sign-up",
+    "rows": [
+      {
+        "label": "Name",
+        "text": "Lin Xiao"
+      },
+      {
+        "label": "People",
+        "text": "3 people"
+      },
+      {
+        "label": "Which day",
+        "text": "Saturday"
+      }
+    ],
+    "note": "Subject to Ning’s own confirmation"
+  },
+  "client_id": "say-7f3a91c5"
+}

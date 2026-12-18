@@ -1,0 +1,10 @@
+{
+  "type": "clone.setup.answer",
+  "answer": {
+    "question_id": "q_19",
+    "chose": [
+      1
+    ],
+    "file": "~/Documents/price-list.txt"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules
+.run*
+results
+test
+*.md
+Dockerfile
+.dockerignore

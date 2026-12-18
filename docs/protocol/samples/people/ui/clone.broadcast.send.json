@@ -1,0 +1,8 @@
+{
+  "type": "clone.broadcast.send",
+  "text": "Ning is away next week, so replies will be a bit slow. Leave a message if it's urgent.",
+  "to": "all",
+  "reply": {
+    "recipients": 12
+  }
+}

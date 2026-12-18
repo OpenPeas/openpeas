@@ -1,0 +1,63 @@
+<!doctype html>
+<html data-mode="{{MODE}}" class="{{CLASS}}" lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="{{VIEWPORT}}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://esm.sh; style-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://esm.sh https://fonts.googleapis.com; font-src data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://esm.sh https://fonts.gstatic.com; img-src data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://esm.sh; connect-src https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://esm.sh; media-src data: blob:; worker-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style>{{BASE_CSS}}</style>
+<style>:root{--page-bg:{{PAGE_BG}}}html.cs-zoom body{overflow:auto;padding:16px}html.cs-zoom #cs-drawing{overflow:visible}</style>
+<script>
+(function () {
+  function post(m) {
+    try {
+      var s = JSON.stringify(m);
+      if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) window.ReactNativeWebView.postMessage(s);
+      else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.couchship) window.webkit.messageHandlers.couchship.postMessage(s);
+    } catch (e) {}
+  }
+  window.__csPost = post;
+  window.sendPrompt = function () { post({ type: 'prompt' }); };
+  window.openLink = function (u) { post({ type: 'link', url: String(u) }); };
+  window.open = function (u) { if (u) post({ type: 'link', url: String(u) }); return null; };
+  window.addEventListener('error', function (e) {
+    var el = e && e.target;
+    if (el && el !== window && el.tagName === 'SCRIPT' && el.src) post({ type: 'failed', what: 'script' });
+  }, true);
+})();
+</script>
+</head>
+<body>
+<div id="cs-drawing">{{BODY}}</div>
+<script>
+(function () {
+  var post = window.__csPost, root = document.getElementById('cs-drawing'), last = -1;
+  function measure() {
+    if (!root) return;
+    var h = Math.ceil(root.getBoundingClientRect().height);
+    if (h !== last) { last = h; post({ type: 'height', height: h }); }
+  }
+  if (root && root.querySelector('.ti')) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons-outline.min.css';
+    l.onload = measure;
+    document.head.appendChild(l);
+  }
+  if (window.ResizeObserver && root) new ResizeObserver(measure).observe(root);
+  window.addEventListener('load', function () { measure(); post({ type: 'ready' }); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  setTimeout(measure, 0);
+  setTimeout(measure, 300);
+  setTimeout(measure, 1500);
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) !== '#') post({ type: 'link', url: a.href });
+  }, true);
+  document.addEventListener('submit', function (e) { e.preventDefault(); }, true);
+})();
+</script>
+</body>
+</html>

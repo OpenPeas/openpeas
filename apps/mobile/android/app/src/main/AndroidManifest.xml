@@ -1,0 +1,101 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Ask the system whether the phone has a network (backs the "not connected yet" row); no prompt, a dependency already includes it -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 13+ asks before posting notifications ("turn on notifications") -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Buttons on the ongoing notification tapped after the process was killed: keep the phone awake while a background JS task sends the answer (HeadlessJsTaskService) -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Dictation: tap the microphone to record. The purpose is explained in the app first; the system dialog only asks whether to allow -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Scan the code on the computer (react-native-vision-camera does not declare this itself, the app must), take photos and videos to send to the computer. Tablets without a camera can still install -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Remove the storage permissions that dependencies bring: images use the system picker and files use the system file picker, neither needs a permission (fill in the Play data safety and permission declarations accordingly) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+
+    <application
+      android:name=".MainApplication"
+      android:label="@string/app_name"
+      android:localeConfig="@xml/locales_config"
+      android:icon="@mipmap/ic_launcher"
+      android:roundIcon="@mipmap/ic_launcher_round"
+      android:allowBackup="false"
+      android:theme="@style/AppTheme"
+      android:usesCleartextTraffic="${usesCleartextTraffic}"
+      android:supportsRtl="true">
+      <activity
+        android:name=".MainActivity"
+        android:label="@string/app_name"
+      android:localeConfig="@xml/locales_config"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+        android:launchMode="singleTask"
+        android:windowSoftInputMode="adjustResize"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+        <!-- Tap the ongoing notification: open Pane or the task detail for that item (couchship://la/..., src/liveactivity/liveActivity.ts) -->
+        <intent-filter>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <data android:scheme="couchship" android:host="la" />
+            <!-- "Add in the app" on the ID link page (couchship://u/{name}) -->
+            <data android:scheme="couchship" android:host="u" />
+        </intent-filter>
+        <!-- The system camera scans someone's "my code" (couchship://c/..., when the other side has no web page yet): open the app and first ask whether to add them (goAdd in src/nav/RootNavigator.tsx) -->
+        <intent-filter>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="couchship" android:host="c" />
+        </intent-filter>
+        <!-- The system camera scans the code on the computer (https://openpeas.com/pair#...; already-installed computers use couchship.com) and opens the app directly (app links).
+             autoVerify: when the app is installed the system fetches each site's /.well-known/assetlinks.json and checks the signing certificate -->
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <!-- Recognized the same way as pairCodeFromLink in the app: openpeas.com, couchship.com and their www, /pair and /<lang>/pair with a language prefix -->
+            <data android:scheme="https" android:host="openpeas.com" />
+            <data android:host="www.openpeas.com" />
+            <data android:host="couchship.com" />
+            <data android:host="www.couchship.com" />
+            <data android:path="/pair" />
+            <data android:pathPattern="/..*/pair" />
+            <!-- Unified ID: someone's ID link (/u/{name}) and a code scanned in person (/add#...); the app asks once before sending a request -->
+            <data android:pathPrefix="/u/" />
+            <data android:path="/add" />
+        </intent-filter>
+      </activity>
+      <!-- "Allow" or an option tapped on the ongoing notification -->
+      <receiver android:name=".liveactivity.LiveActivityReceiver" android:exported="false" />
+      <!-- Button tapped after the process was killed: run JS in the background to send the answer, without opening the UI -->
+      <service android:name=".liveactivity.LiveActivityHeadlessService" android:exported="false" />
+      <!-- Updates while the app is in the background (src/background/refresh.ts): stay connected a bit longer right after leaving; the system wakes the app now and then to fetch once -->
+      <service android:name=".background.LingerService" android:exported="false" />
+      <service android:name=".background.RefreshJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+      <!-- Local reminder for the morning suggestions (push/LocalReminder.kt), fired at the set time by AlarmManager -->
+      <receiver android:name=".push.LocalReminder" android:exported="false" />
+      <!-- Push (FCM): token changed, push received while the app is in the foreground (push/PushService.kt) -->
+      <service android:name=".push.PushService" android:exported="false">
+        <intent-filter>
+          <action android:name="com.google.firebase.MESSAGING_EVENT" />
+        </intent-filter>
+      </service>
+      <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="couchship_push" />
+      <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_couchship" />
+      <!-- Files received in a contact conversation are handed to other apps to open (people/PeopleModule.kt preview); only the people-files directory in the cache is exposed -->
+      <provider
+        android:name="androidx.core.content.FileProvider"
+        android:authorities="${applicationId}.peoplefiles"
+        android:exported="false"
+        android:grantUriPermissions="true">
+        <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/people_files" />
+      </provider>
+    </application>
+</manifest>

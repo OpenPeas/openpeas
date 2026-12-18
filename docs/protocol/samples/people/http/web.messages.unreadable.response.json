@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "seq": 3,
+      "from": "clone",
+      "unreadable": true,
+      "server_ms": 1796912051120
+    },
+    {
+      "seq": 4,
+      "from": "visitor",
+      "text": "Okay, let's leave it at that for now",
+      "server_ms": 1796912107120
+    }
+  ],
+  "more": false,
+  "state": "open",
+  "online": true,
+  "over_quota": false
+}

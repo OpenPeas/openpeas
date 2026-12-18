@@ -1,0 +1,23 @@
+{
+  "type": "ask.run",
+  "schema": 1,
+  "device_id": "d_0e03df48a594f5f1ffc08180",
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "what": "draft",
+  "step": "answer",
+  "draft_id": "dr_af72250d489ae165bf74a26d",
+  "answers": [
+    {
+      "question_id": "q_1",
+      "picks": [
+        "Leave the iPhone alone"
+      ]
+    },
+    {
+      "question_id": "q_2",
+      "picks": [],
+      "text": "Before next Monday"
+    }
+  ],
+  "turn": 2
+}

@@ -1,0 +1,13 @@
+{
+  "type": "self.notice",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "notice_id": "nt_bb1446e2756b0e9667b436af",
+  "kind": "file_received",
+  "peer": "a_ff572c28f6c8bb8b94058dac",
+  "title": "Xiao Bei sent \"store-photo.png\"",
+  "line": "Your clone received it but didn’t open it",
+  "buttons": [
+    "Take a look"
+  ]
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Push (APNs). Set to development here; when Xcode archives and exports an App Store build, it is switched to production according to the provisioning profile -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- Sign in with Apple. Enable the capability of the same name for this App ID in the developer account, otherwise the provisioning profile cannot sign -->
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
+	<!-- Associated domains (the website https://openpeas.com/.well-known/apple-app-site-association, the same file on the old site couchship.com):
+	     webcredentials: the new-password field for sign-up, reset, and change password lets the system suggest a strong password and save it to the keychain (passwords already saved in the keychain are under couchship.com, left alone for now);
+	     applinks: when the system camera scans the code on the computer https://openpeas.com/pair#... it opens the app directly; computers already installed that show couchship.com are still recognized -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>webcredentials:couchship.com</string>
+		<string>applinks:openpeas.com</string>
+		<string>applinks:www.openpeas.com</string>
+		<string>applinks:couchship.com</string>
+		<string>applinks:www.couchship.com</string>
+	</array>
+	<!-- App Group shared with the Dynamic Island extension (com.contrarian.couchship.liveactivity) -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.contrarian.couchship</string>
+	</array>
+</dict>
+</plist>

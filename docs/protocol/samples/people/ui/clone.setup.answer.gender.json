@@ -1,0 +1,10 @@
+{
+  "type": "clone.setup.answer",
+  "answer": {
+    "question_id": "q_1",
+    "chose": [
+      1
+    ],
+    "keep_quiet": true
+  }
+}

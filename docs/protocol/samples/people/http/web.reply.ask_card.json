@@ -1,0 +1,14 @@
+{
+  "text": "I tidied it up like this. Take a look, and if it's right I'll hand it to Ning.",
+  "by": "clone",
+  "actions": {
+    "kind": "ask_card",
+    "card_id": "card_995dc07728a5581f305414be",
+    "title": "Booking mini program",
+    "one_line": "Customers can book a time in WeChat",
+    "items": [
+      "Customers can pick a time to book",
+      "The shop can see the day's bookings"
+    ]
+  }
+}

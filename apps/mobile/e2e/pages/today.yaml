@@ -1,0 +1,47 @@
+# Today (cases TY-*). The simulated computer dev-fake-pc.ts has 5 suggestions and 1 "time to look back".
+# Covers: TY-S1 TY-V1 TY-A12 TY-A15 TY-A5 TY-V5 TY-A4 TY-A3 TY-A14 TY-V3 TY-A1 TY-V6 TY-A2 TY-A6 TY-A9 TY-A10
+# Not covered yet: TY-A7 TY-A8 TY-A11 TY-A13 TY-S2~TY-S13 (need the simulated computer to switch batch state: none / skipped / expired / just installed / terminal edition / offline / Monday) TY-V2 TY-V4 TY-V7
+appId: ${APP_ID}
+---
+- runFlow: ../common/start.yaml
+- tapOn: "Today"
+# [TY-S1] [TY-V1] The three blocks are distinct
+- assertVisible: "Suggestions"
+- assertVisible: "Time to revisit"
+- assertVisible: "Merge the QR pairing branch into main"
+# [TY-A12] [TY-A15] Shows 3 by default, expand to see all
+- assertNotVisible: "Meet the designer to go over the icons in person"
+- tapOn: "Show more"
+- assertVisible: "Meet the designer to go over the icons in person"
+- tapOn: "Show less"
+# [TY-A5] [TY-V5] Detail shows the full text and the verification
+- tapOn: "Check the reconnect retry stress-test results"
+- assertVisible: "Not verified: no commands ran this round" # TODO: stale text, check
+# [TY-A4] Don't suggest again (in the detail)
+- tapOn: "Don’t suggest again" # TODO: stale text, check
+- assertVisible: "Done, won’t be suggested again" # TODO: stale text, check
+# [TY-A3] [TY-A14] [TY-V3] Dismiss in place, can be undone
+- tapOn:
+    text: "Ignore"
+    below: "Tidy the duplicated parts in the research notes"
+- assertVisible: "Ignored, may be suggested again"
+- tapOn: "Undo"
+- assertVisible: "Tidy the duplicated parts in the research notes"
+# [TY-A1] [TY-V6] Start: goes to the confirmation page, nothing starts unless "Send" is tapped
+- tapOn:
+    text: "Start"
+    below: "Merge the QR pairing branch into main"
+- assertVisible: "Opens a new Claude Code window on your computer to do this; you can see it in Tasks"
+- assertVisible: "What it should do (editable)"
+- tapOn: "Cancel"
+# [TY-A2] Go take a look, ones that have a task: open that item (relay-retry)
+- tapOn: "Open it"
+- assertVisible: "Relay reconnect retry"
+- back
+# [TY-A6] Source row -> how this suggestion came about
+- tapOn: "Made at .* · read records from yesterday .*"
+- back
+# [TY-A9] [TY-A10] Time to look back: "No more reminders" in the detail
+- tapOn: "Check for messages that cannot be opened"
+- tapOn: "Dismiss"
+- assertVisible: "Reminders off"

@@ -1,0 +1,23 @@
+# The whole app: launch, the four tabs, still signed in after a cold start, cold-start time.
+# Covers: A-2 A-3 A-7 (Android runs the same file) B-6 F-1
+appId: ${APP_ID}
+---
+# [A-2] The home screen appears within 5 seconds of launch (the first run signs in and connects first)
+- runFlow: ../common/start.yaml
+# [A-3] All four tabs can be switched, with the same names as i18n
+- tapOn: "Today"
+- assertVisible: "Suggestions"
+- tapOn: "Tasks"
+- assertVisible: "By stage" # TODO: stale text, check
+- tapOn: "Me"
+- assertVisible: "Devices"
+- tapOn: "Pane"
+- assertVisible: "Waiting for you|Nothing needs you right now" # TODO: stale text, check
+# [B-6] [F-1] Kill the process and reopen: still signed in, goes straight to Pane
+- stopApp
+- launchApp:
+    arguments:
+      AppleLanguages: ${LANG_ARG}
+- extendedWaitUntil:
+    visible: "Computer online"
+    timeout: 5000

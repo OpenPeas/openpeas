@@ -1,0 +1,10 @@
+{
+  "type": "clone.setup.address.claim",
+  "from": "address",
+  "name": "ning.zhou",
+  "reply": {
+    "ok": true,
+    "result": "yours",
+    "address": "openpeas.com/u/ning.zhou"
+  }
+}

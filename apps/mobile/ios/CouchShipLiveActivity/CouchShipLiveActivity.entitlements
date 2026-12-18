@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Group shared with the main app (com.contrarian.couchship). If the Dynamic Island and the main app need to exchange data later, put it in this group;
+	     both App IDs must have the same group enabled in the developer account, or the provisioning profile cannot be signed -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.contrarian.couchship</string>
+	</array>
+</dict>
+</plist>

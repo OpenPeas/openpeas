@@ -1,0 +1,84 @@
+# Task detail (cases TD-*). Simulated computer: dev-fake-pc.ts --sleep-at 120 --sleep-for 60.
+# Covers: TD-S3 TD-A1 TD-V8 TD-S1 TD-A10 TD-A25 TD-A11 TD-V14 TD-A12 TD-V7 TD-A4 TD-A5 TD-V10 TD-A15 TD-A16 TD-A6 TD-S4 TD-A19 TD-S13 TD-V11 TD-S5 TD-S19 TD-S20 TD-V12 TD-S6 TD-S22 TD-S24 TD-S25 TD-V13 TD-A8 TD-S10
+# Not covered yet: TD-A2 TD-A3 TD-V9 (need a real window) TD-A7 TD-A9 TD-A13 TD-A14 TD-A17 (removed, see model-effort.yaml) TD-A18 TD-A20~TD-A24 TD-A26 TD-S2 TD-S7~TD-S9 TD-S11 TD-S12 TD-S14~TD-S18 TD-S21 TD-S23 TD-S26 TD-V1~TD-V6 TD-V15
+appId: ${APP_ID}
+---
+- runFlow: ../common/start.yaml
+# [TD-S3] [TD-A1] [TD-V8] Plan card waiting for your decision: enter the detail, the bottom decision bar, folds away after approval
+- tapOn: "QR pairing implementation plan"
+- assertVisible: "Waiting for you · .*" # TODO: stale text, check
+- tapOn: "Approve"
+- extendedWaitUntil:
+    notVisible: "Approve"
+    timeout: 5000
+- back
+# [TD-S1] Running: the status line shows the command being run and the seconds
+- tapOn: "Tasks"
+- tapOn: "Relay reconnect retry"
+- assertVisible: "Running a command"
+- assertVisible: "Already .* s" # TODO: stale text, check
+# [TD-A10] [TD-A25] See what changed: one card per file
+- tapOn: "See what changed"
+- assertVisible: ".* files · not saved yet · .*" # TODO: stale text, check
+- back
+# [TD-A11] [TD-V14] Send a message: the conversation marks it "Sent from phone"
+- tapOn: "Your message"
+- inputText: "Run the tests first"
+- tapOn: "Send"
+- assertVisible: "Sent from phone · .*" # TODO: stale text, check
+# [TD-A12] [TD-V7] Stop: appears only while running, and a message can still be sent after stopping
+- tapOn: "■ Stop" # TODO: stale text, check
+- extendedWaitUntil:
+    notVisible: "■ Stop" # TODO: stale text, check
+    timeout: 10000
+- assertVisible: "Your message"
+# [TD-A4] [TD-A5] [TD-V10] Permission capsule: ask every time -> regular auto
+- tapOn: "Ask me each time"
+- tapOn: "Routine auto"
+- assertVisible: "Routine auto.*"
+# [TD-A15] [TD-A16] ... menu: compact memory
+- tapOn: "More"
+- assertVisible: "Compact memory"
+- tapOn: "Compact memory"
+- back
+# [TD-A6] Tapping the capsule on a task started in official auto: cannot be changed (the t4 session list adds history tier=official)
+- scrollUntilVisible:
+    element: "Backfill session list history"
+- tapOn: "Backfill session list history"
+- tapOn: "Official auto"
+- assertVisible: ".*Can’t change.*"
+- back
+# [TD-S5] [TD-S19] [TD-S20] [TD-V12] Window not open: sending first asks "Continue in the background"; cancel and nothing is sent
+- assertVisible: "The window isn't open" # TODO: stale text, check
+- tapOn: "Your message"
+- inputText: "Carry on"
+- tapOn: "Send"
+- assertVisible: "Continue in the background" # TODO: stale text, check
+- tapOn: "Cancel"
+- back
+- back
+# [TD-S4] [TD-A19] [TD-S13] [TD-V11] [TD-S10] A window stopped on the computer (t9, the old stress-test script): sending is refused and says "not sent", offering "Continue in a new one"
+- scrollUntilVisible:
+    element: "Old stress-test script"
+- tapOn: "Old stress-test script"
+- assertVisible: "You stopped"
+- tapOn: "Your message"
+- inputText: "Continue"
+- tapOn: "Send"
+- assertVisible: "Not sent"
+- assertVisible: "Continue in a new copy"
+- back
+# [TD-A8] Merge card: ask the window to merge into main (t3)
+- tapOn: "QR pairing implementation plan"
+- assertVisible: "Ask the window to merge into main" # TODO: stale text, check
+- back
+# [TD-S6] [TD-S22] [TD-S24] [TD-S25] [TD-V13] The computer is offline (simulated computer sleeps for 60 seconds from second 120)
+- tapOn: "Relay reconnect retry"
+- extendedWaitUntil:
+    visible: "Last online .*, data below is from then"
+    timeout: 120000
+- assertNotVisible: "■ Stop" # TODO: stale text, check
+- tapOn: "Your message"
+- inputText: "Do it when the computer is back"
+- tapOn: "Send"
+- assertVisible: "Sent · will deliver when the computer is back"

@@ -1,0 +1,14 @@
+{
+  "type": "self.ask.cost",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+  "cost_usd": 0.0031,
+  "tokens": {
+    "input": 14210,
+    "output": 1830,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "runs": 6
+}

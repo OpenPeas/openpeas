@@ -1,0 +1,15 @@
+{
+  "path": "/v1/people/at",
+  "body": {
+    "window": "w1",
+    "instance": "i1",
+    "call_id": "at_7c4f2b3e0d5a6b8c",
+    "text": "@李琴 在吗",
+    "contact_ref": "cr_1"
+  },
+  "reply": {
+    "drop": true,
+    "error": "not_in_window",
+    "notice": "李琴已经不在这个窗口里了，这句没发出去"
+  }
+}

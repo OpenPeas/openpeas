@@ -1,0 +1,20 @@
+{
+  "type": "chat.say",
+  "schema": 1,
+  "created_at": "2026-12-10T14:14:07.120Z",
+  "text": "I’ve put it together like this. Take a look, and if it’s right, hand it to Ning.",
+  "by": "clone",
+  "web": {
+    "thread_id": "thr_9cca8dc0d7db542a3a60786d",
+    "card": {
+      "kind": "ask_card",
+      "card_id": "card_995dc07728a5581f305414be",
+      "title": "Booking mini program",
+      "one_line": "Customers can book a time in WeChat",
+      "items": [
+        "Customers can pick a time and book",
+        "The shop can see the day’s bookings"
+      ]
+    }
+  }
+}

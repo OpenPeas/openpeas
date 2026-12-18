@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- When a file received in a contact conversation is handed to another app to open, only this one directory is exposed (src/people/chat.ts stores it under people-files in the cache) -->
+<paths>
+    <cache-path name="people_files" path="people-files/" />
+</paths>

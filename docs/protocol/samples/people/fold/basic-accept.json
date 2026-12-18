@@ -1,0 +1,146 @@
+{
+  "note": "Hand off → restate → accept → deliver → I checked, no problems → accept result",
+  "sender": "a_a1d89c8988c8ea1479d2fd34",
+  "taker": "a_ff572c28f6c8bb8b94058dac",
+  "events": [
+    {
+      "msg_id": "m_9ee9feb37285c52a219fef00",
+      "server_ms": 1000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.brief",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "clone",
+        "role": "sender",
+        "seen_event_id": null,
+        "title": "t",
+        "one_line": "o",
+        "want": "w",
+        "items": [
+          {
+            "item_id": "it_1",
+            "text": "The export button is visible in iPad two-column view too",
+            "level": "must"
+          },
+          {
+            "item_id": "it_2",
+            "text": "Exported file names include the date",
+            "level": "must"
+          },
+          {
+            "item_id": "it_3",
+            "text": "Keep old data for 30 days",
+            "level": "nice"
+          }
+        ],
+        "origin_said": "…",
+        "decider": "sender"
+      }
+    },
+    {
+      "msg_id": "m_c5b74de1b1faa51081dd7d53",
+      "server_ms": 2000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.ack",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "clone",
+        "role": "taker",
+        "seen_event_id": "m_9ee9feb37285c52a219fef00",
+        "restated": "…"
+      }
+    },
+    {
+      "msg_id": "m_86bc2217ea96eb463f7e8fdc",
+      "server_ms": 3000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.accept",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "human",
+        "role": "taker",
+        "seen_event_id": "m_c5b74de1b1faa51081dd7d53"
+      }
+    },
+    {
+      "msg_id": "m_5934b5e0df1fea890cf1825f",
+      "server_ms": 4000,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.deliver",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "clone",
+        "role": "taker",
+        "seen_event_id": "m_86bc2217ea96eb463f7e8fdc",
+        "summary": "…",
+        "items": [
+          {
+            "item_id": "it_1",
+            "result": "done",
+            "where": "x",
+            "how_verified": "y",
+            "evidence": []
+          },
+          {
+            "item_id": "it_2",
+            "result": "done",
+            "where": "x",
+            "how_verified": "y",
+            "evidence": []
+          },
+          {
+            "item_id": "it_3",
+            "result": "done",
+            "where": "x",
+            "how_verified": "y",
+            "evidence": []
+          }
+        ]
+      }
+    },
+    {
+      "msg_id": "m_4502d064a2667b1a4bd1f2f4",
+      "server_ms": 4500,
+      "from_account": "a_ff572c28f6c8bb8b94058dac",
+      "body": {
+        "type": "ask.seen_ok",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "human",
+        "role": "taker",
+        "seen_event_id": "m_5934b5e0df1fea890cf1825f"
+      }
+    },
+    {
+      "msg_id": "m_094c40e2667ea8a9cb61131e",
+      "server_ms": 5000,
+      "from_account": "a_a1d89c8988c8ea1479d2fd34",
+      "body": {
+        "type": "ask.review",
+        "schema": 1,
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "ask_id": "ask_fddbb3e1dfefc9f3ccf5dd21",
+        "by": "human",
+        "role": "sender",
+        "seen_event_id": "m_5934b5e0df1fea890cf1825f",
+        "outcome": "accept"
+      }
+    }
+  ],
+  "expect": {
+    "state": "accepted",
+    "version": 1,
+    "taker_seen_ok": true,
+    "conflicts": [],
+    "skipped": []
+  }
+}

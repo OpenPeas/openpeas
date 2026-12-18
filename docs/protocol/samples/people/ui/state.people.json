@@ -1,0 +1,61 @@
+{
+  "status": "ready",
+  "terms_needed": false,
+  "online": true,
+  "me": {
+    "id": "a_aaaaaaaaaaaaaaaaaaaaaaaa",
+    "email": "me@example.com",
+    "code": "abcdefghijklmnopqrstuv",
+    "code_url": "couchship://c/abcdefghijklmnopqrstuv#8f3ac1d20b7e4f5d96a1c2e3b4d5f607",
+    "code_needs_app": true,
+    "named": true
+  },
+  "unread": 3,
+  "contacts": [
+    {
+      "id": "a_bbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Wang Xiaoming",
+      "remark": "Ming (design)",
+      "email": "ming@example.com",
+      "face": "{data-dir}/people/faces/a_bbbbbbbbbbbbbbbbbbbbbbbb.jpg",
+      "tier": "receive",
+      "notify": "all",
+      "reach": "ok",
+      "since": 1796900000000,
+      "unread": 3,
+      "rev": 12,
+      "can_ask": true,
+      "last": { "who": "them", "kind": "text", "at": 1796903600000, "text": "Did you swap out the picture on the home page?" },
+      "draft": true
+    },
+    {
+      "id": "a_cccccccccccccccccccccccc",
+      "name": null,
+      "remark": null,
+      "email": "li@example.com",
+      "face": null,
+      "tier": "me",
+      "notify": "decisions",
+      "reach": "needs_update",
+      "since": 1796900000000,
+      "unread": 0,
+      "rev": 0,
+      "no_hello": true
+    }
+  ],
+  "requests": [
+    {
+      "id": "r_1",
+      "account": "a_dddddddddddddddddddddddd",
+      "email": "zhao@example.com",
+      "name": "Zhao Liu",
+      "face": null,
+      "note": "Would like you to look at a quote",
+      "via": "email",
+      "at": 1796903000000,
+      "public_name": null
+    }
+  ],
+  "joins": [],
+  "blocked": 0
+}

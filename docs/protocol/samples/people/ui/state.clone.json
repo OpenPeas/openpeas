@@ -1,0 +1,186 @@
+{
+  "profile": {
+    "name": "Ning",
+    "has_avatar": true,
+    "rev": "3f1c0a9be27d",
+    "email": "ning@example.com",
+    "editable": true
+  },
+  "clone": {
+    "awakened": true,
+    "online": true,
+    "address": "openpeas.com/u/ning.dev",
+    "name": "Little Ning",
+    "today": {
+      "msgs": 37,
+      "builds": 2
+    },
+    "questions_waiting": 1,
+    "people": [
+      {
+        "visitor_ref": "vr_1",
+        "name": "Wang Yi",
+        "via": "web",
+        "last_seen_at": "2026-12-10T14:14:07.120Z",
+        "facts": 2,
+        "remembered": [
+          {
+            "fact_id": "f_1",
+            "text": "Asked last time whether Little Ledger can export"
+          },
+          {
+            "fact_id": "f_2",
+            "text": "Opening a barbershop"
+          }
+        ],
+        "muted": false
+      }
+    ],
+    "pages": [
+      {
+        "page_id": "pg_0eb236e50de35c59c03b6362",
+        "page_kind": "game",
+        "title": "Lin Xiao's fruit catching",
+        "url": "https://d111111abcdef8.cloudfront.net/p/4f2a9c0e7b1d4a6f8e3c5b7d9a1f2e4c",
+        "for": "Wang Yi",
+        "created_at": "2026-12-10T14:14:07.120Z",
+        "expires_at": "2027-01-09T14:14:07.120Z",
+        "view": "page",
+        "shot_why": null,
+        "has_shot": true
+      }
+    ],
+    "quiz": [
+      {
+        "quiz_id": "qz_1",
+        "text": "Which of these three is false?",
+        "on": true,
+        "options": [
+          "Cooks by feel",
+          "Takes freelance mini-program jobs",
+          "Plays the violin"
+        ],
+        "answer": 2,
+        "fact": "How much goes in depends on my mood",
+        "seen": true,
+        "text_key": "quiz.which"
+      }
+    ],
+    "home_here": true,
+    "setup": {
+      "stage": "awake",
+      "enough": true
+    },
+    "direct": true,
+    "about_me": [
+      {
+        "section": "daily",
+        "line_id": "ab_1",
+        "text": "Can't sit still on weekends, always wants to go out.",
+        "private": false
+      }
+    ],
+    "hide_gender": true,
+    "hide_age": true,
+    "topics": [
+      {
+        "topic_id": "work",
+        "label": "Work and collaboration",
+        "on": true,
+        "sensitive": false
+      },
+      {
+        "topic_id": "money",
+        "label": "Income and savings",
+        "on": false,
+        "sensitive": true
+      }
+    ],
+    "no_go": [
+      "Things about the former company"
+    ],
+    "chitchat": true,
+    "pro": {
+      "job": null,
+      "on": false
+    },
+    "do": {
+      "answer": true,
+      "send_materials": true,
+      "quote": true,
+      "follow_up": false,
+      "accept_files": true,
+      "custom": []
+    },
+    "pricing": "price_list",
+    "prices": [
+      {
+        "item": "mini programs",
+        "price": "from 8000"
+      }
+    ],
+    "materials": [
+      {
+        "path": "~/Documents/price-quote.pdf",
+        "name": "price-quote.pdf",
+        "folder": false,
+        "can_send": true,
+        "files": 1,
+        "readable": true,
+        "topics": [
+          "work"
+        ],
+        "ask_topics": false
+      },
+      {
+        "path": "https://example.com/price",
+        "name": "Shop prices",
+        "folder": false,
+        "can_send": false,
+        "files": 1,
+        "readable": true,
+        "url": "https://example.com/price",
+        "fetched_at": "2026-12-10T14:14:07.120Z",
+        "topics": [],
+        "ask_topics": true
+      }
+    ],
+    "skills": {
+      "game": true,
+      "page": true,
+      "intro": true,
+      "quiz": true
+    },
+    "build_per_visitor": 3,
+    "build_daily_limit": 20,
+    "approval_required": true,
+    "visitor_daily_limit": 50,
+    "total_daily_limit": 500,
+    "can_help": [
+      "Answer questions",
+      "Send the price quote"
+    ],
+    "opening": [
+      "Hi, I'm Ning's clone, called Little Ning, and I'm an AI. Ning can read what you say at any time.",
+      "I can help you with:\nAnswer questions\nSend the price quote\nWhat I can't answer or decide, I'll ask Ning to reply to you.",
+      "Want to play first?"
+    ],
+    "learned": [
+      {
+        "learned_id": "le_5a1446e2756b0e9667b43601",
+        "question": "Can you install at my place on weekends?",
+        "answer": "Yes on weekends, for an extra 200"
+      }
+    ],
+    "reach": {
+      "all": 12,
+      "app": 5,
+      "web": 7
+    },
+    "builds": "on",
+    "one_liner": "Makes mini programs",
+    "one_liner_ideas": [],
+    "not_sent": [],
+    "home_name": null
+  }
+}

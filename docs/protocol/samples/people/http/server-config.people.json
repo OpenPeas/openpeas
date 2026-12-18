@@ -1,0 +1,14 @@
+{
+  "api_version": 10,
+  "clone_policy": {
+    "auto_reply": true,
+    "build": "on"
+  },
+  "web_box_pub": "base64(32)",
+  "web_sign_pub": "base64(32)",
+  "people_min_app_version": {
+    "ios": "1.1.0",
+    "android": "1.1.0",
+    "mac": "1.1.0"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": false,
+    "screen": "question",
+    "color": 0.4,
+    "thinking": false,
+    "trouble": null,
+    "left_out": [],
+    "can_back": true,
+    "can_next": false,
+    "question": {
+      "id": "q_6",
+      "kind": "insight",
+      "above": null,
+      "title": "",
+      "sub": "",
+      "tag": "",
+      "pick": "one",
+      "options": [
+        {
+          "title": "You can't sit still, love trying new things, and have a good time on your own even when stood up.",
+          "title_key": "",
+          "sub": "",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "You seem easygoing, but you look after your own mood well.",
+          "title_key": "",
+          "sub": "",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "You love a lively crowd, and you can also sit still.",
+          "title_key": "",
+          "sub": "",
+          "sub_key": "",
+          "args": []
+        }
+      ],
+      "picked": [],
+      "chosen": null,
+      "wrote": "",
+      "skipped": false,
+      "can_skip": false,
+      "can_write": true,
+      "can_reroll": false,
+      "fallback": false,
+      "key": "",
+      "title_key": "",
+      "sub_key": "",
+      "args": []
+    },
+    "here": "q_6",
+    "without": []
+  }
+}

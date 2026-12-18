@@ -1,0 +1,53 @@
+{
+  "setup": {
+    "stage": "waking",
+    "enough": false,
+    "screen": "question",
+    "color": 0.15,
+    "thinking": false,
+    "trouble": null,
+    "left_out": [],
+    "can_back": true,
+    "can_next": false,
+    "question": {
+      "id": "q_1",
+      "kind": "gender",
+      "above": null,
+      "title": "You are?",
+      "sub": "I ask so I can learn your tone and wording.",
+      "tag": "",
+      "pick": "one",
+      "options": [
+        {
+          "title": "Male",
+          "title_key": "gender.0",
+          "sub": "",
+          "sub_key": "",
+          "args": []
+        },
+        {
+          "title": "Female",
+          "title_key": "gender.1",
+          "sub": "",
+          "sub_key": "",
+          "args": []
+        }
+      ],
+      "picked": [],
+      "chosen": null,
+      "wrote": "",
+      "skipped": false,
+      "can_skip": true,
+      "can_write": false,
+      "can_reroll": false,
+      "fallback": false,
+      "key": "gender",
+      "keep_quiet": true,
+      "title_key": "gender",
+      "sub_key": "sub.why",
+      "args": []
+    },
+    "here": "q_1",
+    "without": []
+  }
+}

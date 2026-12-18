@@ -1,0 +1,9 @@
+{
+  "box_pub": "ERERERERERERERERERERERERERERERERERERERERERE=",
+  "sign_pub": "IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI=",
+  "caps": [
+    "people/1",
+    "ask/1"
+  ],
+  "app_version": "1.1.0"
+}

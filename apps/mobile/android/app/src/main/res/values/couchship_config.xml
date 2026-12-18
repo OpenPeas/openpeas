@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Build config (not secrets). When empty, the app does not show the matching sign-in button (src/services/idp.ts). -->
+<resources>
+    <!-- Google sign-in: the OAuth client ID of type "Web application" in Google Cloud, for example 123-xxx.apps.googleusercontent.com.
+         The account service's GOOGLE_CLIENT_IDS must list it. -->
+    <string name="cs_google_server_client_id" translatable="false"></string>
+</resources>
