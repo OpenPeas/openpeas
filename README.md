@@ -20,7 +20,9 @@
   <a href="#self-host-the-server">Self-host</a>
 </p>
 
-<p align="center"><img src=".github/assets/hero-phone-to-mac.gif" width="830" alt="A Claude Code window on the Mac stops to ask whether to upload Mealtide 2.4 to TestFlight; the same card appears on the phone, and when you tap Allow the window runs to completion"></p>
+<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-en.svg" height="44" alt="Download on the App Store"></a></p>
+
+<p align="center"><img src=".github/assets/hero-clone-accept.gif" width="830" alt="Wendy scans your code and asks your clone for an ordering page for her bakery. Your clone quotes $1,620 from your price list and she says let’s do it. You tap View and Accept on your phone, Claude Code on your Mac starts building it, and the phone follows along from 0 of 4 to 2 of 4"></p>
 
 **OpenPeas is an open-source app that puts AI to work on your own computer. From your phone, you run every Claude Code session on that computer: send tasks, follow progress, make the decisions. Your digital clone looks after the people who reach out to you, and you and your contacts can hand work to each other.** OpenPeas is an independent product, not made by Anthropic.
 
@@ -279,7 +281,7 @@ If you want to run a bunch of Claude Code windows on your Mac from your phone, p
 
 Three steps, about 5 minutes. No config files to edit, no developer tools to install.
 
-1. **Install the phone app and sign in.** Search for "OpenPeas" on the [App Store](https://openpeas.com/download). Sign in with Apple, Google or email. This is an OpenPeas account, not your Claude account.
+1. **Install the phone app and sign in.** Get "OpenPeas" from the [App Store](https://apps.apple.com/app/openpeas/id6842396885). Sign in with Apple, Google or email. This is an OpenPeas account, not your Claude account.
 2. **Install OpenPeas on your Mac.** [Download it](https://openpeas.com/download) and open it. It lists what it will add to Claude Code; click **Add**. There's no sign-in on the Mac.
 3. **Scan the code on your Mac.** In the phone app, tap **Scan** and scan the QR code on your Mac. Done.
 
@@ -523,6 +525,6 @@ Bug reports and ideas are welcome. We don't accept code pull requests; [CONTRIBU
 
 **Acknowledgments.** OpenPeas is built on open-source work, including React Native, Tokio, Serde, the RustCrypto crates, rusqlite and SQLite, SQLCipher and op-sqlite, rumqttc, rustls, Fastify, PostgreSQL, Eclipse Mosquitto, noble-curves, and Sparkle. The full list, with each license, is in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
-**Disclaimer.** OpenPeas is an independent product. It is not made, endorsed or sponsored by Anthropic. Claude and Claude Code are trademarks of Anthropic.
+**Disclaimer.** OpenPeas is an independent product. It is not made, endorsed or sponsored by Anthropic. Claude and Claude Code are trademarks of Anthropic. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.
 
 <sub>This README was last updated on December 17, 2026.</sub>

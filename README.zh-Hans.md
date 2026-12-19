@@ -20,7 +20,9 @@
   <a href="#自建服务器">自建</a>
 </p>
 
-<p align="center"><img src=".github/assets/hero-phone-to-mac.gif" width="830" alt="Mac 上的 Claude Code 窗口停下来问要不要把 Mealtide 2.4 传到 TestFlight；手机上是同一张卡，点「允许」，窗口接着跑完"></p>
+<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-zh-Hans.svg" height="44" alt="在 App Store 下载"></a></p>
+
+<p align="center"><img src=".github/assets/hero-clone-accept.gif" width="830" alt="Wendy 扫你的码，请你的分身给她的面包店做个订购页。分身照你的价目表报价 1,620 美元，她说成交。你在手机上点「去看」和「接受」，Mac 上的 Claude Code 就开工，手机上的进度跟着从 0/4 走到 2/4"></p>
 
 **OpenPeas 是一个开源 App，让 AI 直接在你自己的电脑上工作：在手机上带着电脑上的所有 Claude Code 窗口干活，派活、看进度、做决定；你的数字分身替你接待来找你的人；你和联系人之间可以互相托付事情。** OpenPeas 是独立产品，不是 Anthropic 出品。
 
@@ -279,7 +281,7 @@ OpenPeas 自己不拒绝任何命令，也不另加限制：放不放行由 Clau
 
 上手三步，约 5 分钟，不用改配置文件，也不用装开发工具。
 
-1. **装手机 App，登录。** 在 [App Store](https://openpeas.com/zh/download) 搜「OpenPeas」。用 Apple、Google 或邮箱登录。这是 OpenPeas 的账号，不是你的 Claude 账号。
+1. **装手机 App，登录。** 在 [App Store](https://apps.apple.com/app/openpeas/id6842396885) 下载「OpenPeas」。用 Apple、Google 或邮箱登录。这是 OpenPeas 的账号，不是你的 Claude 账号。
 2. **在 Mac 上装 OpenPeas。** [下载](https://openpeas.com/zh/download)后打开。它会列出要往 Claude Code 里加什么，点 **装上**。Mac 上不用登录。
 3. **扫 Mac 上的码。** 在手机 App 里点 **扫码**，扫 Mac 上的二维码。完成。
 
@@ -523,6 +525,6 @@ Claude Code 的 Remote Control 让你在手机或浏览器上接着用一个 Cla
 
 **致谢。** OpenPeas 建立在开源项目之上，包括 React Native、Tokio、Serde、RustCrypto 系列 crate、rusqlite 和 SQLite、rumqttc、rustls、Fastify、PostgreSQL、Eclipse Mosquitto、noble-curves 和 Sparkle。完整名单和各自的许可证见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
 
-**声明。** OpenPeas 是独立产品，不是 Anthropic 出品，也没有得到 Anthropic 的认可或赞助。Claude 和 Claude Code 是 Anthropic 的商标。
+**声明。** OpenPeas 是独立产品，不是 Anthropic 出品，也没有得到 Anthropic 的认可或赞助。Claude 和 Claude Code 是 Anthropic 的商标。Apple 和 Apple 标志是 Apple Inc. 在美国和其他国家/地区注册的商标，App Store 是 Apple Inc. 的服务标记。
 
 <sub>本 README 最后更新于 2026 年 12 月 17 日。</sub>

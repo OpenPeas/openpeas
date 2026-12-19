@@ -20,7 +20,9 @@
   <a href="#サーバーをセルフホストする">セルフホスト</a>
 </p>
 
-<p align="center"><img src=".github/assets/hero-phone-to-mac.gif" width="830" alt="Mac の Claude Code のウィンドウが、Mealtide 2.4 を TestFlight にアップロードしてよいか確認して止まる。スマホにも同じカードが出て、「許可」をタップするとウィンドウが最後まで作業を続ける"></p>
+<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-ja.svg" height="44" alt="App Store からダウンロード"></a></p>
+
+<p align="center"><img src=".github/assets/hero-clone-accept.gif" width="830" alt="Wendy があなたのコードを読み取り、ベーカリーの注文ページを作れるか分身に尋ねます。分身は料金表から 1,620 ドルで見積もり、Wendy は「お願いします」と答えます。スマホで「見る」と「受ける」をタップすると Mac の Claude Code が作り始め、スマホの進み具合も 0/4 から 2/4 へ一緒に進みます"></p>
 
 **OpenPeas は、AI があなた自身のパソコンで直接働けるようにするオープンソースのアプリです。パソコンで動いているすべての Claude Code のウィンドウを、スマホから操作できます。作業を頼む、進み具合を見る、判断する。あなたに連絡してきた人への対応は、デジタル分身に任せられます。連絡先の人とは、仕事を任せ合えます。** OpenPeas は独立した製品で、Anthropic が作ったものではありません。
 
@@ -279,7 +281,7 @@ Mac でたくさんの Claude Code のウィンドウを動かしていて、ス
 
 3 ステップ、5 分ほどで始められます。設定ファイルの編集も、開発ツールのインストールもいりません。
 
-1. **スマホアプリを入れて、サインインする。** [App Store](https://openpeas.com/ja/download) で「OpenPeas」を検索します。Apple、Google、メールアドレスのどれかでサインインします。これは OpenPeas のアカウントで、Claude のアカウントではありません。
+1. **スマホアプリを入れて、サインインする。** [App Store](https://apps.apple.com/app/openpeas/id6842396885) から「OpenPeas」を入れます。Apple、Google、メールアドレスのどれかでサインインします。これは OpenPeas のアカウントで、Claude のアカウントではありません。
 2. **Mac に OpenPeas を入れる。** [ダウンロード](https://openpeas.com/ja/download)して開きます。Claude Code に何を追加するかが表示されるので、**追加** をクリックします。Mac でのサインインはいりません。
 3. **Mac に出たコードを読み取る。** スマホアプリで **読み取る** をタップし、Mac の QR コードを読み取ります。これで完了です。
 
@@ -523,6 +525,6 @@ Claude Code 公式と同じです。OpenPeas のモードは公式の Auto、Man
 
 **謝辞。** OpenPeas は多くのオープンソースプロジェクトの上に成り立っています。React Native、Tokio、Serde、RustCrypto の各クレート、rusqlite と SQLite、rumqttc、rustls、Fastify、PostgreSQL、Eclipse Mosquitto、noble-curves、Sparkle などです。完全な一覧と各ライセンスは [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) にあります。
 
-**免責事項。** OpenPeas は独立した製品です。Anthropic が作ったものではなく、Anthropic の承認や後援も受けていません。Claude と Claude Code は Anthropic の商標です。
+**免責事項。** OpenPeas は独立した製品です。Anthropic が作ったものではなく、Anthropic の承認や後援も受けていません。Claude と Claude Code は Anthropic の商標です。Apple と Apple のロゴは、米国およびその他の国で登録された Apple Inc. の商標です。App Store は Apple Inc. のサービスマークです。
 
 <sub>この README の最終更新日：2026 年 12 月 17 日。</sub>

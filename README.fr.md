@@ -20,7 +20,9 @@
   <a href="#héberger-le-serveur-vous-même">Auto-hébergement</a>
 </p>
 
-<p align="center"><img src=".github/assets/hero-phone-to-mac.gif" width="830" alt="Sur le Mac, une fenêtre Claude Code s’arrête pour demander si elle peut envoyer Mealtide 2.4 sur TestFlight. La même carte s’affiche sur le téléphone : vous touchez Autoriser, et la fenêtre va jusqu’au bout"></p>
+<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-fr.svg" height="44" alt="Télécharger dans l’App Store"></a></p>
+
+<p align="center"><img src=".github/assets/hero-clone-accept.gif" width="830" alt="Wendy scanne votre code et demande à votre clone une page de commande pour sa boulangerie. Le clone fait un devis de 1 620 $ d’après votre grille tarifaire et elle accepte. Vous touchez Voir puis Accepter sur votre téléphone, Claude Code commence à le construire sur votre Mac, et le téléphone suit l’avancement de 0/4 à 2/4"></p>
 
 **OpenPeas est une app open source qui fait travailler l’IA directement sur votre propre ordinateur. Depuis votre téléphone, vous faites avancer toutes les fenêtres Claude Code de votre ordinateur : vous lancez des tâches, suivez leur avancement et prenez les décisions. Votre clone numérique accueille à votre place les personnes qui vous contactent, et vous pouvez confier des tâches à vos contacts, et eux à vous.** OpenPeas est un produit indépendant, qui n’est pas conçu par Anthropic.
 
@@ -279,7 +281,7 @@ Pour faire avancer depuis votre téléphone de nombreuses fenêtres Claude Code 
 
 Trois étapes, environ 5 minutes, sans fichier de configuration à modifier ni outil de développement à installer.
 
-1. **Installez l’app mobile et connectez-vous.** Cherchez « OpenPeas » sur l’[App Store](https://openpeas.com/fr/download). Connectez-vous avec Apple, Google ou une adresse e-mail. C’est un compte OpenPeas, pas votre compte Claude.
+1. **Installez l’app mobile et connectez-vous.** Téléchargez « OpenPeas » sur l’[App Store](https://apps.apple.com/app/openpeas/id6842396885). Connectez-vous avec Apple, Google ou une adresse e-mail. C’est un compte OpenPeas, pas votre compte Claude.
 2. **Installez OpenPeas sur votre Mac.** [Téléchargez-le](https://openpeas.com/fr/download) et ouvrez-le. Il affiche ce qu’il va ajouter à Claude Code ; cliquez sur **Ajouter**. Aucune connexion n’est nécessaire sur le Mac.
 3. **Scannez le code affiché sur votre Mac.** Dans l’app mobile, touchez **Scanner** et scannez le code QR du Mac. C’est tout.
 
@@ -523,6 +525,6 @@ Les signalements de bugs et les idées sont les bienvenus. Nous n’acceptons pa
 
 **Remerciements.** OpenPeas repose sur des projets open source, dont React Native, Tokio, Serde, les crates RustCrypto, rusqlite et SQLite, rumqttc, rustls, Fastify, PostgreSQL, Eclipse Mosquitto, noble-curves et Sparkle. La liste complète, avec la licence de chacun, se trouve dans [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
-**Avertissement.** OpenPeas est un produit indépendant. Il n’est ni conçu, ni approuvé, ni sponsorisé par Anthropic. Claude et Claude Code sont des marques d’Anthropic.
+**Avertissement.** OpenPeas est un produit indépendant. Il n’est ni conçu, ni approuvé, ni sponsorisé par Anthropic. Claude et Claude Code sont des marques d’Anthropic. Apple et le logo Apple sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays. App Store est une marque de service d’Apple Inc.
 
 <sub>Dernière mise à jour de ce README : 17 décembre 2026.</sub>
