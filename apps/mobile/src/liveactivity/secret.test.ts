@@ -8,6 +8,7 @@ import path from 'node:path'
 import { looksSecret, looksSecretText } from './secret.ts'
 import { buildLaState } from './state.ts'
 import type { Card, Ledger, Task } from '../sync/ledger.ts'
+import { CI_FACTOR } from '../testing/ciTime.test-helper.ts'
 
 const here = path.dirname(new URL(import.meta.url).pathname)
 
@@ -46,7 +47,7 @@ test('LA-SEC3 long pathological input does not hang (server within 100 ms per re
     const t0 = performance.now()
     looksSecret(s)
     looksSecretText(s)
-    assert.ok(performance.now() - t0 < 100, `too slow: ${s.slice(0, 20)}…`)
+    assert.ok(performance.now() - t0 < 100 * CI_FACTOR, `too slow: ${s.slice(0, 20)}…`)
   }
 })
 

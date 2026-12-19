@@ -766,7 +766,7 @@ async fn let_go_of_with_all_it_started() {
 async fn gone(f: &Fake) {
     let pid = f.logs("child")[0].trim().to_string();
     assert!(!pid.is_empty());
-    for _ in 0..40 {
+    for _ in 0..pocketpane_core::ci_time::tries(40) {
         let alive = std::process::Command::new("/bin/kill")
             .args(["-0", &pid])
             .stderr(std::process::Stdio::null())

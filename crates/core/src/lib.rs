@@ -38,6 +38,7 @@ pub mod ask_log;
 pub mod ask_send;
 pub mod ask_take;
 pub mod auto;
+pub mod ci_time;
 pub mod claude_models;
 pub mod claude_sessions;
 pub mod clone;

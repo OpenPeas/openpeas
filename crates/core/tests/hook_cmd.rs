@@ -90,7 +90,10 @@ async fn h1_card_answered_decision_printed() {
             break id;
         }
         // Starting the hook process can take seconds on a busy machine.
-        assert!(t.elapsed() < Duration::from_secs(30), "no card");
+        assert!(
+            t.elapsed() < pocketpane_core::ci_time::scaled(Duration::from_secs(30)),
+            "no card"
+        );
         tokio::time::sleep(Duration::from_millis(50)).await;
     };
     let now = now_ms();
@@ -147,7 +150,7 @@ async fn h2_plugin_loaded_or_no_core_prints_nothing() {
     .unwrap();
     assert!(out.status.success() && out.stdout.is_empty());
     // "At once": far under the hook's own 300 s limit, with room for a busy machine.
-    assert!(t.elapsed() < Duration::from_secs(10));
+    assert!(t.elapsed() < pocketpane_core::ci_time::scaled(Duration::from_secs(10)));
 }
 
 fn rt() -> tokio::runtime::Runtime {
@@ -174,7 +177,10 @@ fn h3_core_restarts_with_the_card_waiting_same_card_answered_after() {
         {
             break id;
         }
-        assert!(t.elapsed() < Duration::from_secs(30), "no card");
+        assert!(
+            t.elapsed() < pocketpane_core::ci_time::scaled(Duration::from_secs(30)),
+            "no card"
+        );
         std::thread::sleep(Duration::from_millis(50));
     };
     // The whole first core is gone: its socket's connections close under the waiting hook.
@@ -192,7 +198,7 @@ fn h3_core_restarts_with_the_card_waiting_same_card_answered_after() {
             break;
         }
         assert!(
-            t.elapsed() < Duration::from_secs(15),
+            t.elapsed() < pocketpane_core::ci_time::scaled(Duration::from_secs(15)),
             "the hook did not come back to the new core"
         );
         std::thread::sleep(Duration::from_millis(100));

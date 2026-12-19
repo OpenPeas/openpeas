@@ -326,10 +326,13 @@ async fn s9_a_kept_connection_does_not_outlive_the_first_run_screens() {
         let mut buf = vec![];
         let mut b = [0u8; 4096];
         loop {
-            let n = tokio::time::timeout(std::time::Duration::from_secs(3), rd.read(&mut b))
-                .await
-                .ok()?
-                .ok()?;
+            let n = tokio::time::timeout(
+                pocketpane_core::ci_time::scaled(std::time::Duration::from_secs(3)),
+                rd.read(&mut b),
+            )
+            .await
+            .ok()?
+            .ok()?;
             if n == 0 {
                 return None;
             }

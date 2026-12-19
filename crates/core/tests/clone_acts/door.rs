@@ -36,7 +36,7 @@ async fn handle(w: &World, seen: &Mutex<(String, u64)>, r: Request<Incoming>) ->
     };
     if r.method() == Method::GET && r.uri().path() == "/v1/state" {
         let since = wait(r.uri().query().unwrap_or(""));
-        let until = Instant::now() + Duration::from_secs(5);
+        let until = Instant::now() + pocketpane_core::ci_time::scaled(Duration::from_secs(5));
         loop {
             let mut v = state(w).await;
             let n = {

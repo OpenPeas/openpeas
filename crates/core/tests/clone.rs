@@ -2704,7 +2704,7 @@ async fn the_loop() {
     tx.send(clone::Input::Phone("d_phone".into(), "m_7".into(), set))
         .unwrap();
     let mut got = Value::Null;
-    for _ in 0..50 {
+    for _ in 0..pocketpane_core::ci_time::tries(50) {
         tokio::time::sleep(std::time::Duration::from_millis(20)).await;
         let v = w.phones.lock().unwrap().clone();
         if let Some(r) = v.iter().find(|v| v["type"] == "clone.set.result") {
@@ -2721,10 +2721,13 @@ async fn the_loop() {
         )
     );
     drop(tx);
-    tokio::time::timeout(std::time::Duration::from_secs(5), l)
-        .await
-        .expect("ends")
-        .unwrap();
+    tokio::time::timeout(
+        pocketpane_core::ci_time::scaled(std::time::Duration::from_secs(5)),
+        l,
+    )
+    .await
+    .expect("ends")
+    .unwrap();
 }
 
 // ---------------------------------------------------------------- the files

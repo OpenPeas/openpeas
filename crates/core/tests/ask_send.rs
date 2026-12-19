@@ -2273,9 +2273,9 @@ async fn out_of_quota_every_waiting_one_is_told_once() {
     let _ = (ai, env);
 }
 
-/// Waits (real time, at most 5 s) until `ok` holds for the side.
+/// Waits (real time, at most 5 s, more on CI) until `ok` holds for the side.
 async fn wait_until(side: &Mutex<Fake>, ok: impl Fn(&Fake) -> bool) -> bool {
-    for _ in 0..250 {
+    for _ in 0..pocketpane_core::ci_time::tries(250) {
         if ok(&*side.lock().await) {
             return true;
         }

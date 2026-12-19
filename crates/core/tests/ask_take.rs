@@ -4319,7 +4319,7 @@ impl Phone {
     }
     /// The `n` answers there are to be, and no more.
     async fn got(&self, n: usize) -> Vec<Value> {
-        for _ in 0..300 {
+        for _ in 0..pocketpane_core::ci_time::tries(300) {
             if self.got.lock().unwrap().len() >= n {
                 break;
             }
@@ -4448,7 +4448,7 @@ async fn a_long_look_holds_nothing_up_and_is_not_lost() {
     let p = Phone::on(&w, StuckAi(asked.clone()));
     let look = json!({ "what": "look", "ask_id": ASK, "question_id": "q_1" });
     p.send("m_1", look.clone());
-    for _ in 0..300 {
+    for _ in 0..pocketpane_core::ci_time::tries(300) {
         if asked.load(Ordering::SeqCst) == 1 {
             break;
         }
@@ -4652,9 +4652,12 @@ async fn the_ai_and_the_loop_wait_for_the_ledger_together() {
             ms(10).await;
         }
     };
-    tokio::time::timeout(std::time::Duration::from_secs(3), read)
-        .await
-        .expect("neither stands in the other's way");
+    tokio::time::timeout(
+        pocketpane_core::ci_time::scaled(std::time::Duration::from_secs(3)),
+        read,
+    )
+    .await
+    .expect("neither stands in the other's way");
     t.abort();
 }
 
@@ -4703,10 +4706,10 @@ async fn each_matter_says_it_waits_for_the_quota() {
         |_| {},
     ));
     let mut got = vec![];
-    // Until both said it (a busy machine takes longer: up to 30 s on a shared CI runner), and a moment
-    // more: each says it once.
+    // Until both said it (up to 30 s: with every test running at once it can take seconds), and a
+    // moment more: each says it once.
     let mut more = 20;
-    for _ in 0..3000 {
+    for _ in 0..pocketpane_core::ci_time::tries(3000) {
         if got.len() >= 2 {
             more -= 1;
         }
@@ -4760,7 +4763,7 @@ async fn taps_do_not_wait_for_the_ai() {
         |_| {},
     ));
     let until = async |f: &dyn Fn() -> bool| {
-        for _ in 0..400 {
+        for _ in 0..pocketpane_core::ci_time::tries(400) {
             if f() {
                 return true;
             }

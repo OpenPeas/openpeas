@@ -22,6 +22,7 @@ import { call, Clock, dbQuery, deviceRequest, emailLogin, makeApp, PAGES_ORIGIN,
 import { CASES_DIR, pageCases } from './people-s6b-cases.ts'
 import { inbox, JPEG, mailsTo, makeOwner, makeVisitor, ok, openChat, type Owner, uploadOut, type Visitor, WEB_HEADERS } from './web-helpers.ts'
 import { HOSTING_ONLY } from './internal-files.ts'
+import { CI_FACTOR } from './helpers.ts'
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 type App = Awaited<ReturnType<typeof makeApp>>
@@ -876,7 +877,7 @@ test('storing is slow while editing the same page: the page is not locked and th
     await new Promise((r) => setTimeout(r, 150))
     const t = Date.now()
     await ok(a, o.phone, 'DELETE', `/v1/clone/pages/${p.page_id}`, undefined, 204)
-    assert.ok(Date.now() - t < 1000, `deleting a page waited ${Date.now() - t} ms`)
+    assert.ok(Date.now() - t < 1000 * CI_FACTOR, `deleting a page waited ${Date.now() - t} ms`)
     go()
     const r = await revising
     assert.equal(r.status, 409, r.raw)

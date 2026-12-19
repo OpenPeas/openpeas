@@ -747,6 +747,6 @@ mod tests {
         for s in ["<script>", "<", "<!--", "<svg ", "&", "<title"] {
             words(&s.repeat(MAX_PAGE / s.len()));
         }
-        assert!(at.elapsed() < Duration::from_secs(20));
+        assert!(at.elapsed() < crate::ci_time::scaled(Duration::from_secs(20)));
     }
 }

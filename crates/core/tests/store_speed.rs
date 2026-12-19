@@ -62,16 +62,6 @@ fn big() -> HashMap<String, TaskDetail> {
         .collect()
 }
 
-/// The time ceilings are for a developer's machine. A shared CI runner (GitHub sets `CI`) is slower and
-/// busy with other jobs, so there they get five times the room; sizes and memory are checked the same.
-fn slack() -> f64 {
-    if std::env::var_os("CI").is_some() {
-        5.0
-    } else {
-        1.0
-    }
-}
-
 fn ms(t: Instant) -> f64 {
     t.elapsed().as_secs_f64() * 1000.0
 }
@@ -211,15 +201,15 @@ fn a_step_with_a_big_state_is_quick() {
     // Generous: the Mac gives a state read 30 s and calls the core down after two misses; this
     // only catches a step going back to whole seconds.
     assert!(
-        nothing < 400.0 * slack(),
+        nothing < 400.0 * f64::from(pocketpane_core::ci_time::factor()),
         "a step that changes nothing took {nothing:.0} ms"
     );
     assert!(
-        worst_one < 400.0 * slack(),
+        worst_one < 400.0 * f64::from(pocketpane_core::ci_time::factor()),
         "a step that changes one task took {worst_one:.0} ms"
     );
     assert!(
-        worst_ledger < 400.0 * slack(),
+        worst_ledger < 400.0 * f64::from(pocketpane_core::ci_time::factor()),
         "a step that changes the ledger took {worst_ledger:.0} ms"
     );
 }
@@ -340,7 +330,10 @@ async fn a_state_read_with_a_big_state_is_quick() {
     let (took, size) = (ms(t), d.to_string().len());
     println!("nothing new since its version: {took:.1} ms, {size} bytes");
     assert_eq!(d["full"], false);
-    assert!(took < 50.0 * slack(), "nothing new took {took:.0} ms");
+    assert!(
+        took < 50.0 * f64::from(pocketpane_core::ci_time::factor()),
+        "nothing new took {took:.0} ms"
+    );
     assert!(size < 2_000, "nothing new was {size} bytes: {d}");
     // And the memory the core keeps with this state (this test process): a ceiling, so a change
     // that makes it fat fails here.
@@ -358,6 +351,9 @@ async fn a_state_read_with_a_big_state_is_quick() {
         .unwrap_or(0);
     println!("memory with the big state: {rss_mb} MB");
     let _ = std::fs::remove_dir_all(&dir);
-    assert!(worst < 500.0 * slack(), "a state read took {worst:.0} ms");
+    assert!(
+        worst < 500.0 * f64::from(pocketpane_core::ci_time::factor()),
+        "a state read took {worst:.0} ms"
+    );
     assert!(rss_mb < 400, "the core with the big state took {rss_mb} MB");
 }

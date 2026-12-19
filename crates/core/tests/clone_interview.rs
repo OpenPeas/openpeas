@@ -3653,7 +3653,7 @@ async fn the_door() {
     let l = tokio::spawn(clone::run_clone(n.clone(), api, Brain::default(), env, rx));
     // Its own ledger: the one state for the page is shared by all the tests here.
     let until = async |f: fn(&Value) -> bool| {
-        for _ in 0..500 {
+        for _ in 0..pocketpane_core::ci_time::tries(500) {
             tokio::time::sleep(Duration::from_millis(10)).await;
             let v = clone_setup(n.lock().await.db());
             if f(&v) {
@@ -3668,7 +3668,7 @@ async fn the_door() {
         assert_eq!(r["ok"], true, "{a} {r}");
     };
     // The door is open once the loop runs.
-    for _ in 0..100 {
+    for _ in 0..pocketpane_core::ci_time::tries(100) {
         if interview::from_ui(&json!({ "type": "clone.setup.start", "lang": "en" })).await["ok"]
             == true
         {
@@ -3691,7 +3691,7 @@ async fn the_door() {
     assert_eq!(s["question"]["fallback"], false);
     assert_eq!(n.lock().await.db().kv(ONLINE), Some(json!(false)));
     drop(tx);
-    tokio::time::timeout(Duration::from_secs(5), l)
+    tokio::time::timeout(pocketpane_core::ci_time::scaled(Duration::from_secs(5)), l)
         .await
         .expect("ends")
         .unwrap();
