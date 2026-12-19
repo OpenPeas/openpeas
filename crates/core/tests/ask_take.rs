@@ -4703,9 +4703,10 @@ async fn each_matter_says_it_waits_for_the_quota() {
         |_| {},
     ));
     let mut got = vec![];
-    // Until both said it (a busy machine takes longer), and a moment more: each says it once.
+    // Until both said it (a busy machine takes longer: up to 30 s on a shared CI runner), and a moment
+    // more: each says it once.
     let mut more = 20;
-    for _ in 0..500 {
+    for _ in 0..3000 {
         if got.len() >= 2 {
             more -= 1;
         }
