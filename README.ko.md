@@ -20,7 +20,9 @@
   <a href="#서버-직접-운영하기">셀프 호스팅</a>
 </p>
 
-<p align="center"><img src=".github/assets/hero-phone-to-mac.gif" width="830" alt="Mac의 Claude Code 창이 Mealtide 2.4를 TestFlight에 올려도 되는지 물으며 멈춰요. 휴대폰에도 같은 카드가 떠서 ‘허용’을 탭하면, 창이 이어서 끝까지 실행해요"></p>
+<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-ko.svg" height="44" alt="App Store에서 다운로드"></a></p>
+
+<p align="center"><img src=".github/assets/hero-clone-accept.gif" width="830" alt="Wendy가 내 코드를 스캔하고 분신에게 빵집 주문 페이지를 만들어 달라고 해요. 분신이 가격표대로 1,620달러를 견적하고 Wendy가 좋다고 해요. 휴대폰에서 ‘보기’와 ‘수락’을 누르면 Mac의 Claude Code가 만들기 시작하고, 휴대폰의 진행도 0/4에서 2/4로 함께 올라가요"></p>
 
 **OpenPeas는 내 컴퓨터에서 AI가 바로 일하게 해 주는 오픈 소스 앱이에요. 컴퓨터의 Claude Code 창을 모두 휴대폰으로 다루며 일을 맡기고, 진행 상황을 보고, 필요한 결정을 내려요. 자리에 없을 때는 디지털 분신이 나를 찾아온 사람을 대신 맞이하고, 연락처에 있는 사람과는 서로 일을 맡길 수 있어요.** OpenPeas는 독립 제품이며 Anthropic이 만들지 않았어요.
 
@@ -279,7 +281,7 @@ OpenPeas는 스스로 어떤 명령도 거부하지 않고, 제한을 따로 더
 
 세 단계, 5분 정도면 시작할 수 있어요. 설정 파일을 고칠 필요도, 개발 도구를 설치할 필요도 없어요.
 
-1. **휴대폰 앱을 설치하고 로그인하세요.** [App Store](https://openpeas.com/ko/download)에서 ‘OpenPeas’를 검색하세요. Apple, Google, 이메일로 로그인할 수 있어요. 이건 OpenPeas 계정이고, Claude 계정과는 별개예요.
+1. **휴대폰 앱을 설치하고 로그인하세요.** [App Store](https://apps.apple.com/app/openpeas/id6842396885)에서 ‘OpenPeas’를 받으세요. Apple, Google, 이메일로 로그인할 수 있어요. 이건 OpenPeas 계정이고, Claude 계정과는 별개예요.
 2. **Mac에 OpenPeas를 설치하세요.** [내려받아](https://openpeas.com/ko/download) 여세요. Claude Code에 무엇을 추가하는지 보여 주면 **추가**를 클릭하세요. Mac에서는 로그인하지 않아요.
 3. **Mac에 뜬 코드를 스캔하세요.** 휴대폰 앱에서 **스캔**을 탭하고 Mac의 QR 코드를 스캔하면 끝이에요.
 
@@ -523,6 +525,6 @@ Claude Code 공식 방식과 같아요. OpenPeas의 모드는 공식 모드인 A
 
 **감사의 말.** OpenPeas는 여러 오픈 소스 프로젝트 위에서 만들어졌어요. React Native, Tokio, Serde, RustCrypto 크레이트, rusqlite와 SQLite, rumqttc, rustls, Fastify, PostgreSQL, Eclipse Mosquitto, noble-curves, Sparkle 등이에요. 전체 목록과 각각의 라이선스는 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)에 있어요.
 
-**고지.** OpenPeas는 독립 제품이에요. Anthropic이 만들지 않았고, Anthropic의 보증이나 후원도 받지 않았어요. Claude와 Claude Code는 Anthropic의 상표예요.
+**고지.** OpenPeas는 독립 제품이에요. Anthropic이 만들지 않았고, Anthropic의 보증이나 후원도 받지 않았어요. Claude와 Claude Code는 Anthropic의 상표예요. Apple과 Apple 로고는 미국과 기타 국가에서 등록된 Apple Inc.의 상표이고, App Store는 Apple Inc.의 서비스 마크예요.
 
 <sub>이 README는 2026년 12월 17일에 마지막으로 업데이트했어요.</sub>
