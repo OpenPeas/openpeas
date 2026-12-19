@@ -1079,7 +1079,7 @@ fn usage_read_the_old_way_is_read_again_once() {
     kept.as_object_mut().unwrap().remove("past_v");
     let old: Usage = serde_json::from_value(kept).unwrap();
     assert!(old.past_wanted(), "read the old way: once more");
-    assert!(PAST_READING >= 2);
+    const { assert!(PAST_READING >= 2) };
     u.set_past(vec![PastReq {
         at: T0 - DAY,
         project: "app".into(),

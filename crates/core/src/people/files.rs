@@ -169,6 +169,8 @@ pub fn thumb(path: &Path) -> Option<String> {
     }
 }
 
+// Only the macOS thumbnail path names its files with it.
+#[cfg(target_os = "macos")]
 fn rand6() -> [u8; 6] {
     let mut b = [0u8; 6];
     let _ = getrandom::fill(&mut b);

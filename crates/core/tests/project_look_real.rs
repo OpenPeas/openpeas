@@ -10,7 +10,6 @@ use pocketpane_core::people::db::PeopleDb;
 use pocketpane_core::people::node::{Api, Reply};
 use pocketpane_core::quiet_ai::QuietAi;
 use serde_json::{Value, json};
-use std::future::Future;
 use std::path::{Path, PathBuf};
 use tokio::sync::Mutex;
 
@@ -43,13 +42,8 @@ impl Side for Mine {
 
 struct Off;
 impl Api for &Off {
-    fn call(
-        &self,
-        _m: &str,
-        _p: &str,
-        _b: Option<Value>,
-    ) -> impl Future<Output = Result<Reply, String>> + Send {
-        async { Err("offline".to_string()) }
+    async fn call(&self, _m: &str, _p: &str, _b: Option<Value>) -> Result<Reply, String> {
+        Err("offline".to_string())
     }
 }
 

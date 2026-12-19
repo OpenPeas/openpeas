@@ -14,6 +14,7 @@ import { idpNonceClaim, nonceHash } from '../src/auth/idp-tokens.ts'
 import { Clock, call, dbQuery, deviceRequest, emailSignup, lastEmailCode, makeApp, makeIdToken, registerPhone, resetDb, TEST_ORIGIN, TEST_PASSWORD, testClone, testEnv, testWeb } from './helpers.ts'
 import { registerPeopleKeys, signedList, TERMS_NOW } from './people-helpers.ts'
 import { inbox, mailsTo, makeOwner, makeVisitor, ok, openChat, type Owner, Visitor } from './web-helpers.ts'
+import { SITE_ONLY } from './internal-files.ts'
 
 const rowsJs = (await import('../src/web/pages/assets/rows.js' as string)) as any
 const AUD = JSON.parse(readFileSync(testEnv().IDP_TEST_JWKS!, 'utf8'))
@@ -105,7 +106,7 @@ test('item 1: no e-mail given or not verified means nothing is stored and the pa
   assert.deepEqual(await kept('google', 'g-1'), was)
 })
 
-test('item 1: a visitor who unsubscribed from this owner or whose mail bounced also sees no "we will e-mail you" on the page; the web page swaps those two lines by mail', async () => {
+test('item 1: a visitor who unsubscribed from this owner or whose mail bounced is not mailed; the page promises no e-mail to anyone', async () => {
   const o = await makeOwner(app, 'optout', { approval_required: false, online: true })
   const v = await makeVisitor(app, 'optout')
   await openChat(app, o, v)
@@ -114,8 +115,9 @@ test('item 1: a visitor who unsubscribed from this owner or whose mail bounced a
   assert.equal((await v.read(o)).mail, false)
   const s = { card: { display_name: 'Zhou Ning' }, me: {}, signedIn: true, canHelp: [], plays: [], items: [], out: [], state: 'waiting_owner', online: true, over: false, thinking: null, reported: new Set(), deleted: new Set(), handed: new Set(), pages: new Map(), openedMs: 0, now: 0 }
   const keys = (mail: boolean) => JSON.stringify(rowsJs.rows({ ...s, mail }))
-  assert.ok(keys(true).includes('"ask.sent"') && !keys(true).includes('ask.sentBack'))
-  assert.ok(keys(false).includes('"ask.sentBack"'))
+  // Since the waiting-for-the-owner screen was redone, the page promises no e-mail either way (the server
+  // still keeps who can be mailed, checked above): neither line is shown, with or without mail.
+  for (const mail of [true, false]) assert.ok(!keys(mail).includes('"ask.sent"') && !keys(mail).includes('ask.sentBack'), String(mail))
 })
 
 test('item 2: a visitor deletes this conversation: messages, files and the intro page written for him are gone, the clone forgets him, the owner\'s phone knows he deleted it; other pages are untouched', async () => {
@@ -202,7 +204,7 @@ test('item 3: the purpose of an add request is wiped like the name and avatar on
   assert.deepEqual((await left()).map((x) => x.note_enc), [null, null])
 })
 
-test('items 6, 7: the web terms of service and privacy policy open in their own language; unrecognized ones open in English; the English name is Terms of Service', async () => {
+test('items 6, 7: the web terms of service and privacy policy open in their own language; unrecognized ones open in English; the English name is Terms of Service', SITE_ONLY, async () => {
   const o = await makeOwner(app, 'legal', { online: true })
   const page = async (lang: string) => (await app.inject({ method: 'GET', url: `/u/${o.name}`, headers: { 'x-forwarded-proto': 'https', 'accept-language': lang } })).body as string
   for (const [lang, at] of Object.entries({ 'zh-CN': '/zh', en: '', ja: '/ja', ko: '/ko', fr: '/fr', es: '/es', de: '' })) {

@@ -67,11 +67,14 @@ def npm_closure(modules_root, start_dirs):
                 return None
             d = d.parent
 
-    def walk(pkg_dir, deps):
+    def walk(pkg_dir, deps, optional=()):
         for name in sorted(deps):
             hit = resolve(pkg_dir, name)
             if hit is None:
-                out.setdefault(name, ('?', 'NOT INSTALLED', ''))
+                # An optional dependency for another platform (fsevents is macOS-only) is not installed here
+                # and is not part of what this machine builds; a required one missing is a problem.
+                if name not in optional:
+                    out.setdefault(name, ('?', 'NOT INSTALLED', ''))
                 continue
             key = str(hit.resolve())
             if key in seen:
@@ -83,7 +86,7 @@ def npm_closure(modules_root, start_dirs):
                 repo = meta.get('repository')
                 repo = repo.get('url', '') if isinstance(repo, dict) else (repo or '')
                 out[f"{meta.get('name', name)}@{meta.get('version', '?')}"] = (meta.get('version', '?'), lic, repo)
-            walk(hit, {**meta.get('dependencies', {}), **meta.get('optionalDependencies', {})})
+            walk(hit, {**meta.get('dependencies', {}), **meta.get('optionalDependencies', {})}, meta.get('optionalDependencies', {}))
 
     for rel in start_dirs:
         pj = modules_root / rel / 'package.json'

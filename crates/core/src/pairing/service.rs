@@ -351,10 +351,10 @@ pub struct FollowConfig {
 }
 
 /// How long the server is not reached at all before the directory is asked whether the person moved.
-pub const FOLLOW_DOWN: i64 = 6 * 3600_000;
+pub const FOLLOW_DOWN: i64 = 6 * 3_600_000;
 /// How long a move found but not followable yet is tried before this computer gives up (and is
 /// removed as before, to be connected again by a code).
-pub const FOLLOW_GIVE_UP: i64 = 24 * 3600_000;
+pub const FOLLOW_GIVE_UP: i64 = 24 * 3_600_000;
 
 /// What asking about a move came to.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -1243,7 +1243,7 @@ impl Pairing {
         // Once an hour: my identity as my server has it now, kept when it goes on from what is
         // kept here with no reset (a key changed while this computer ran is followed later too)
         let due = self.with(|i| {
-            let due = i.identity_checked.is_none_or(|t| now_ms() - t >= 3600_000);
+            let due = i.identity_checked.is_none_or(|t| now_ms() - t >= 3_600_000);
             if due {
                 i.identity_checked = Some(now_ms());
             }

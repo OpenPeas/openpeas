@@ -5,11 +5,16 @@
 // (4) "HTTP bodies pass the http-input registration" is checked in the server one (services/account/test/people-samples.test.ts), not repeated on the phone side.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..', '..', 'docs', 'protocol', 'samples', 'people');
-const PROTOCOL = readFileSync(join(import.meta.dirname, '..', '..', '..', '..', 'docs', 'protocol-people.md'), 'utf8');
+// The full protocol document is internal; the public repository has the samples without it. In the internal
+// repo (scripts/ci-local.sh sets COUCHSHIP_INTERNAL) a missing document is an error, elsewhere the check that
+// reads it is skipped.
+const PROTOCOL_PATH = join(import.meta.dirname, '..', '..', '..', '..', 'docs', 'protocol-people.md');
+const PROTOCOL = existsSync(PROTOCOL_PATH) ? readFileSync(PROTOCOL_PATH, 'utf8') : null;
+if (process.env.COUCHSHIP_INTERNAL && PROTOCOL === null) throw new Error('docs/protocol-people.md is missing or renamed');
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
@@ -67,7 +72,8 @@ test('messages carrying a type: type matches the start of the file name (the typ
   assert.deepEqual(bad, []);
 });
 
-test('every sample file mentioned in the protocol exists and every file in the directory is mentioned by the protocol', () => {
+test('every sample file mentioned in the protocol exists and every file in the directory is mentioned by the protocol', { skip: PROTOCOL === null && 'docs/protocol-people.md is not in this repository' }, () => {
+  if (PROTOCOL === null) return;
   // The protocol writes paths relative to the samples root, like `http/xxx.json` and `contact.hello.json`
   const named = new Set([...PROTOCOL.matchAll(/`((?:[a-z_-]+\/)*[A-Za-z0-9._-]+\.json)`/g)].map((m) => m[1].replace(/^docs\/protocol\/samples\/people\//, '')));
   const missing = [...named].filter((n) => !files.includes(n) && !n.includes('vectors/') && !n.startsWith('docs/'));

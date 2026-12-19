@@ -217,8 +217,9 @@ mod tests {
         assert_eq!(preview("im_../x"), None);
     }
 
-    /// A real picture: kept, a preview made with `sips`, read back for a phone.
+    /// A real picture: kept, a preview made with `sips`, read back for a phone. `sips` is macOS only.
     #[test]
+    #[cfg(target_os = "macos")]
     fn saved_with_a_preview() {
         use base64::Engine as _;
         // A 2×2 red PNG.

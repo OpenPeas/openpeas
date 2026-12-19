@@ -37,8 +37,11 @@ fn nth(y: i64, m: i64, wd: i64, n: i64) -> i64 {
     first + (wd - weekday(first)).rem_euclid(7) + (n - 1) * 7
 }
 
-/// Holidays that move with the moon or the sun, by year: (month, day, name).
-const MOVING: &[(i64, &[(i64, i64, &str)])] = &[
+/// One holiday: (month, day, name).
+type Holiday = (i64, i64, &'static str);
+
+/// Holidays that move with the moon or the sun, by year.
+const MOVING: &[(i64, &[Holiday])] = &[
     (
         2026,
         &[

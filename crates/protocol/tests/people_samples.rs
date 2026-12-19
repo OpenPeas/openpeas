@@ -176,10 +176,14 @@ fn a_messages_type_goes_with_its_file_name() {
 
 #[test]
 fn every_named_sample_is_there_and_every_sample_is_named() {
-    let protocol = std::fs::read_to_string(
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/protocol-people.md"),
-    )
-    .unwrap();
+    // The full protocol document is internal; the public repository has the samples without it. In the
+    // internal repository (scripts/ci-local.sh sets COUCHSHIP_INTERNAL) a missing document is an error.
+    let doc = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/protocol-people.md");
+    if !doc.exists() && std::env::var_os("COUCHSHIP_INTERNAL").is_none() {
+        eprintln!("skipped: docs/protocol-people.md is not in this repository");
+        return;
+    }
+    let protocol = std::fs::read_to_string(doc).unwrap();
     // Names in back quotes ending in .json, relative to the samples' root.
     let mut named = std::collections::BTreeSet::new();
     for part in protocol.split('`').skip(1).step_by(2) {

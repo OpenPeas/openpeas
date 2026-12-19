@@ -84,11 +84,14 @@ export async function ipLimit(ctx: Ctx, req: FastifyRequest, prefix: string, lim
 
 /** Digits not used for padding: 88 is a hate-symbol code in the US and Germany, 14 likewise, and 4 is unlucky in Chinese, Japanese and Korean */
 const BAD_NUMBERS = /(^|[^0-9])(88|14|4|18|1488)$/
+/** What a padded name may not end with: those numbers also as the end of a longer one (488, 214), and a
+ * name whose own last digit joins the padding into one (li8 + 8) */
+const BAD_END = /(88|14|18)$|(^|[^0-9])4$/
 function suffixes(n: number): string[] {
   const out = new Set<string>()
   while (out.size < n) {
     const s = String(randomInt(2, 1000))
-    if (!BAD_NUMBERS.test(s)) out.add(s)
+    if (!BAD_NUMBERS.test(s) && !BAD_END.test(s)) out.add(s)
   }
   return [...out]
 }
@@ -115,7 +118,7 @@ export function candidates(name: string, words: string): string[] {
   for (const b of bases) {
     if (b.length > NAME_MAX - 4) continue
     if (b.length >= NAME_MIN) out.push(b)
-    for (const s of suffixes(3)) out.push(`${b}${s}`)
+    for (const s of suffixes(3)) if (!BAD_END.test(`${b}${s}`)) out.push(`${b}${s}`)
     if (b.length + 4 <= NAME_MAX) out.push(`${b}.${suffixes(1)[0]}`)
   }
   return [...new Set(out)].filter((c) => c !== clean && nameProblem(c) === null)

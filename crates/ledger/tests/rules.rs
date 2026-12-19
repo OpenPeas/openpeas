@@ -5,6 +5,14 @@ use pocketpane_ledger::rules::{self, Decision, NewRule, Project, RuleKind, UserR
 use serde_json::Value;
 use std::path::PathBuf;
 
+/// Where `/tmp` really is: on macOS it is a link to `/private/tmp`, and Claude Code writes its
+/// scratch folders there; elsewhere `/private/tmp` is not a temporary folder.
+const REAL_TMP: &str = if cfg!(target_os = "macos") {
+    "/private/tmp"
+} else {
+    "/tmp"
+};
+
 fn vectors() -> Value {
     let path = concat!(
         env!("CARGO_MANIFEST_DIR"),
@@ -263,11 +271,11 @@ fn temporary_folders_go_elsewhere_outside_asks() {
     let p = project(&v);
     let j = |cmd: &str| rules::judge("Bash", &serde_json::json!({ "command": cmd }), &p, &[]);
     for cmd in [
-        "echo hi > /tmp/scratch.txt",
-        "echo hi > /private/tmp/claude-501/x/scratch/a.py",
-        "rm /tmp/scratch.txt",
+        "echo hi > /tmp/scratch.txt".to_string(),
+        format!("echo hi > {REAL_TMP}/claude-501/x/scratch/a.py"),
+        "rm /tmp/scratch.txt".to_string(),
     ] {
-        let got = j(cmd);
+        let got = j(&cmd);
         assert_ne!(got.rule, "base.write_outside", "{cmd}: {got:?}");
     }
     let got = j("echo hi > /opt/elsewhere/notes.txt");
@@ -1204,7 +1212,7 @@ fn temporary_deletes_and_memory_notes_go() {
     for cmd in [
         "rm -f /tmp/cs-layout/a.png".to_string(),
         "rm -rf /tmp/cs-layout".to_string(),
-        "rm -rf /private/tmp/claude-1/session/scratchpad/dd".to_string(),
+        format!("rm -rf {REAL_TMP}/claude-1/session/scratchpad/dd"),
         "rm -f /tmp/cs-layout/*.png".to_string(),
         format!("rm -rf {tmpdir}"),
         "/usr/bin/trash /tmp/run-3/old.log".to_string(),
@@ -1299,15 +1307,18 @@ fn variables_set_on_the_line_are_their_values() {
     let v = vectors();
     let p = project(&v);
     for cmd in [
-        "S=/private/tmp/claude-1/sess/scratchpad; rm -rf $S/dd",
-        "S=/private/tmp/claude-1/sess/scratchpad\nrm -rf \"$S/layout\" && mkdir -p $S/layout",
-        "S=/tmp/run-3; cd $S/sweep; rm -f phone.log",
-        "export D=/tmp/run-3; rm -f ${D}/a.png",
-        "O=/tmp/run-3/out.md; : > $O",
-        "S=/tmp/run-3; echo x > $S/a.txt",
-        "X=$(mktemp -d); echo x > $X/a.txt",
-        "echo x > $UNSET/a.txt",
+        format!("S={REAL_TMP}/claude-1/sess/scratchpad; rm -rf $S/dd"),
+        format!(
+            "S={REAL_TMP}/claude-1/sess/scratchpad\nrm -rf \"$S/layout\" && mkdir -p $S/layout"
+        ),
+        "S=/tmp/run-3; cd $S/sweep; rm -f phone.log".to_string(),
+        "export D=/tmp/run-3; rm -f ${D}/a.png".to_string(),
+        "O=/tmp/run-3/out.md; : > $O".to_string(),
+        "S=/tmp/run-3; echo x > $S/a.txt".to_string(),
+        "X=$(mktemp -d); echo x > $X/a.txt".to_string(),
+        "echo x > $UNSET/a.txt".to_string(),
     ] {
+        let cmd = cmd.as_str();
         let got = judge_bash(&p, cmd);
         assert_eq!(
             got.decision,

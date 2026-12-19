@@ -12,3 +12,11 @@ export const SPEC_ONLY: { skip?: string } = has('docs/api-account.md')
 export const SPIKES_ONLY: { skip?: string } = has('spikes')
   ? {}
   : { skip: 'reads scripts under spikes/, which is not in this repository' }
+
+export const SITE_ONLY: { skip?: string } = has('docs/website-content')
+  ? {}
+  : { skip: 'reads the website texts under docs/website-content/, which are not in this repository' }
+
+export const HOSTING_ONLY: { skip?: string } = has('deploy/aws')
+  ? {}
+  : { skip: 'reads our own hosting setup under deploy/aws/, which is not in this repository' }

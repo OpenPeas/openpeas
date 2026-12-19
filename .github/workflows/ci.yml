@@ -77,19 +77,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
-      - name: PostgreSQL 16 and Mosquitto
+      - name: PostgreSQL 16, the en_US.UTF-8 locale, nc and jq
+        # selfcheck.sh runs with LC_ALL=en_US.UTF-8 and waits for the broker's port with nc; the backup loop reads JSON with jq.
         run: |
           sudo apt-get update
-          sudo apt-get install -y postgresql-16 mosquitto mosquitto-clients
-          sudo systemctl stop mosquitto || true
+          sudo apt-get install -y postgresql-16 locales netcat-openbsd jq
+          sudo locale-gen en_US.UTF-8
+      - name: Mosquitto 2.1.2 from source
+        # The server image runs Mosquitto 2.1.2 and its configuration uses 2.1 syntax (durations in seconds);
+        # Ubuntu's package is 2.0, so the same version is built here.
+        run: |
+          sudo apt-get install -y cmake libssl-dev libcjson-dev libsqlite3-dev libargon2-dev libedit-dev
+          curl -sSfL https://mosquitto.org/files/source/mosquitto-2.1.2.tar.gz | tar xz
+          cmake -S mosquitto-2.1.2 -B mosquitto-build -DCMAKE_BUILD_TYPE=Release -DWITH_DOCS=no -DWITH_TESTS=no
+          cmake --build mosquitto-build -j4
+          sudo cmake --install mosquitto-build
+          sudo ldconfig
+          mosquitto -h | head -n 1
       - run: cd services/account && npm ci && npx tsc --noEmit
       - run: cd services/push-relay && npm ci && npx tsc --noEmit
       - name: Account service tests
         env:
           PG_BIN: /usr/lib/postgresql/16/bin
-          MOSQUITTO_BIN: /usr/sbin/mosquitto
-          MOSQUITTO_CTRL: /usr/bin/mosquitto_ctrl
-          MOSQUITTO_DYNSEC: /usr/lib/x86_64-linux-gnu/mosquitto_dynamic_security.so
+          MOSQUITTO_BIN: /usr/local/sbin/mosquitto
+          MOSQUITTO_CTRL: /usr/local/bin/mosquitto_ctrl
+          MOSQUITTO_DYNSEC: /usr/local/lib/mosquitto_dynamic_security.so
         run: cd services/account && sh scripts/selfcheck.sh
       - name: Push relay tests
         env:

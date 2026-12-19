@@ -21,6 +21,7 @@ import { madePagesProblem, sameSite } from '../src/security/startup-guard.ts'
 import { call, Clock, dbQuery, deviceRequest, emailLogin, makeApp, PAGES_ORIGIN, resetDb, testClone, testEnv, testWeb, uid } from './helpers.ts'
 import { CASES_DIR, pageCases } from './people-s6b-cases.ts'
 import { inbox, JPEG, mailsTo, makeOwner, makeVisitor, ok, openChat, type Owner, uploadOut, type Visitor, WEB_HEADERS } from './web-helpers.ts'
+import { HOSTING_ONLY } from './internal-files.ts'
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 type App = Awaited<ReturnType<typeof makeApp>>
@@ -1057,7 +1058,7 @@ test('putting to S3 (tested against a local fake S3): every request is signed an
     s3.close()
   }
 })
-test('the CDN response headers (deploy/aws/made-pages/main.tf) equal the ones in the code; the bucket is not public and expiry deletion is only a fallback', () => {
+test('the CDN response headers (deploy/aws/made-pages/main.tf) equal the ones in the code; the bucket is not public and expiry deletion is only a fallback', HOSTING_ONLY, () => {
   const tf = readFileSync(new URL('../../../deploy/aws/made-pages/main.tf', import.meta.url), 'utf8')
   assert.ok(tf.includes(`"${SHELL_CSP}"`), 'CSP differs')
   assert.ok(tf.includes(SHELL_HEADERS['permissions-policy']), 'Permissions-Policy differs')
