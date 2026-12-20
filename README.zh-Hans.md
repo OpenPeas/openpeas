@@ -4,6 +4,8 @@
 
 <p align="center"><strong>你理想的 AI 助理，就是你的电脑。</strong></p>
 
+<p align="center">让你的电脑替你打工：AI 分身替你接客户、报价、把活干完，钱进你口袋。</p>
+
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0 for the apps, AGPL-3.0 for the server" src="https://img.shields.io/badge/license-Apache--2.0%20%2B%20AGPL--3.0-blue"></a>
   <a href="https://github.com/OpenPeas/openpeas/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/OpenPeas/openpeas"></a>
@@ -20,11 +22,11 @@
   <a href="#自建服务器">自建</a>
 </p>
 
-<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-zh-Hans.svg" height="44" alt="在 App Store 下载"></a></p>
+<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-zh-Hans.svg" height="44" alt="在 App Store 下载"></a>&nbsp;&nbsp;<a href="https://openpeas.com/zh/download/"><img src=".github/assets/mac-download-zh-Hans.svg" height="44" alt="下载 OpenPeas Mac 版"></a></p>
 
 <p align="center"><img src=".github/assets/hero-clone-accept.gif" width="830" alt="Wendy 扫你的码，请你的分身给她的面包店做个订购页。分身照你的价目表报价 1,620 美元，她说成交。你在手机上点「去看」和「接受」，Mac 上的 Claude Code 就开工，手机上的进度跟着从 0/4 走到 2/4"></p>
 
-**OpenPeas 是一个开源 App，让 AI 直接在你自己的电脑上工作：在手机上带着电脑上的所有 Claude Code 窗口干活，派活、看进度、做决定；你的数字分身替你接待来找你的人；你和联系人之间可以互相托付事情。** OpenPeas 是独立产品，不是 Anthropic 出品。
+**OpenPeas 是一个开源的 AI 分身，替你打工、替你赚钱。来找你的人先和分身聊：它问清对方要什么、照你的价目表报价、把活排好；你在手机上点一下「接受」，电脑上的 Claude Code 就开工。你还能在手机上带着电脑上的所有 Claude Code 窗口干活，派活、看进度、做决定；你和联系人之间也可以互相托付事情。** OpenPeas 是独立产品，不是 Anthropic 出品。
 
 OpenPeas 由 iPhone App 和 Mac 客户端组成。Claude Code 在你的 Mac 上跑，用你自己的账号；Mac 客户端是手机和 Claude Code 窗口（也就是会话）之间的桥梁。资料一直留在你的电脑上，不用搬到另一台云电脑；手机和服务器只传加密过的消息。手机 App、Mac 客户端、Claude Code 插件和服务器全部开源，服务器也可以自己搭。
 
@@ -32,15 +34,15 @@ OpenPeas 由 iPhone App 和 Mac 客户端组成。Claude Code 在你的 Mac 上�
 
 你的文件、你的软件、你的创意，还有没做完的工作，都在你自己的电脑上。OpenPeas 让你把工作直接交给这台电脑上的 AI：
 
-- **人不在电脑前，活照样往前走。** 无论身在何处，拿出手机说一句，电脑上就开一个 Claude Code 窗口去做。一件事，或者十件事，都可以同时做。
+- **替你接活。** 你的数字分身了解你的习惯、工作、业务和价格。别人通过一个链接随时都能找它：它介绍你、问清要什么，照你的价目表报价（报价单上写明以你确认为准）。发出去什么由你定。
+- **电脑替你干活。** 接下一单，或者在手机上说一句要做什么，电脑上就开一个 Claude Code 窗口去做。一件事，或者十件事，都可以同时做。
 - **需要你决定的时候，它会找到你。** 所有窗口的权限请求、提问和计划，排进手机上同一个列表，点一下就答，不用一个个窗口翻。
-- **另一个你。** 你的数字分身了解你的习惯、工作和业务。别人通过一个链接就能找它：它介绍、了解需求、拟好回复，发不发由你定。
 - **人和人之间托付事情。** 和联系人聊天、把一件事交给对方。两边的 AI 都参与：写清要什么、做完交回来，你逐条验收。
 
 <p align="center"><img src=".github/assets/many-windows-one-list.gif" width="800" alt="三个 Claude Code 窗口各自停下来问一件事，每一件都进了手机上的同一个列表"></p>
 
 > [!TIP]
-> **适合谁：** 想把自己电脑上的 Claude Code 当成 AI 助理、离开电脑也要接着推进的人。
+> **适合谁：** 接活的自由职业者、工作室和小生意，想让 AI 分身替你接客户、让电脑替你干活；也适合想把自己电脑上的 Claude Code 当成 AI 助理、离开电脑也要接着推进的人。
 > **不适合谁：** 一次只开一个会话、只想偶尔看一眼，用 Anthropic 官方的 [Remote Control](https://code.claude.com/docs/en/remote-control) 就够了，不用再装一个 App。
 
 ## 在手机上能做什么

@@ -4,6 +4,8 @@
 
 <p align="center"><strong>理想の AI アシスタントは、あなたのパソコンです。</strong></p>
 
+<p align="center">パソコンを働かせよう。AI 分身が仕事を取ってきて、見積もりを出し、仕上げまでやります。報酬はあなたに。</p>
+
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0 for the apps, AGPL-3.0 for the server" src="https://img.shields.io/badge/license-Apache--2.0%20%2B%20AGPL--3.0-blue"></a>
   <a href="https://github.com/OpenPeas/openpeas/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/OpenPeas/openpeas"></a>
@@ -20,11 +22,11 @@
   <a href="#サーバーをセルフホストする">セルフホスト</a>
 </p>
 
-<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-ja.svg" height="44" alt="App Store からダウンロード"></a></p>
+<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-ja.svg" height="44" alt="App Store からダウンロード"></a>&nbsp;&nbsp;<a href="https://openpeas.com/ja/download/"><img src=".github/assets/mac-download-ja.svg" height="44" alt="OpenPeas Mac 版をダウンロード"></a></p>
 
 <p align="center"><img src=".github/assets/hero-clone-accept.gif" width="830" alt="Wendy があなたのコードを読み取り、ベーカリーの注文ページを作れるか分身に尋ねます。分身は料金表から 1,620 ドルで見積もり、Wendy は「お願いします」と答えます。スマホで「見る」と「受ける」をタップすると Mac の Claude Code が作り始め、スマホの進み具合も 0/4 から 2/4 へ一緒に進みます"></p>
 
-**OpenPeas は、AI があなた自身のパソコンで直接働けるようにするオープンソースのアプリです。パソコンで動いているすべての Claude Code のウィンドウを、スマホから操作できます。作業を頼む、進み具合を見る、判断する。あなたに連絡してきた人への対応は、デジタル分身に任せられます。連絡先の人とは、仕事を任せ合えます。** OpenPeas は独立した製品で、Anthropic が作ったものではありません。
+**OpenPeas は、あなたの代わりに働いて稼ぐ、オープンソースの AI 分身です。連絡してきた人とは、まず分身が話します。用件を聞き、あなたの料金表から見積もりを出し、仕事を段取りします。スマホで「受ける」をタップすれば、パソコンの Claude Code が作業を始めます。パソコンで動いているすべての Claude Code のウィンドウも、スマホから操作できます。作業を頼む、進み具合を見る、判断する。連絡先の人とは、仕事を任せ合えます。** OpenPeas は独立した製品で、Anthropic が作ったものではありません。
 
 OpenPeas は、iPhone アプリと Mac アプリでできています。Claude Code はあなたの Mac で、あなた自身のアカウントのまま動きます。Mac アプリは、スマホと Claude Code のウィンドウ（セッション）をつなぐ橋渡し役です。データはずっとあなたのパソコンにあり、クラウド上の別のパソコンに移す必要はありません。スマホとサーバーがやり取りするのは、暗号化されたメッセージだけです。スマホアプリ、Mac アプリ、Claude Code プラグイン、サーバーはすべてオープンソースで、サーバーは自分で立てることもできます。
 
@@ -32,15 +34,15 @@ OpenPeas は、iPhone アプリと Mac アプリでできています。Claude C
 
 ファイルも、アプリも、アイデアも、やりかけの仕事も、もうあなたのパソコンの中にあります。OpenPeas を使えば、そのパソコンの AI に、そのまま仕事を任せられます。
 
-- **席を外していても、仕事は進む。** どこにいても、スマホでひとこと頼めば、パソコンで Claude Code のウィンドウが開いて作業が始まります。ひとつでも、十でも、同時に進められます。
+- **仕事を取ってくる。** デジタル分身は、あなたの習慣や仕事、ビジネス、料金を知っています。リンクひとつで誰でもいつでも話しかけられ、分身は自己紹介をし、用件を聞き、料金表から見積もりを出します（見積もりには、あなたの確認をもって正式と書かれます）。何を送るかは、あなたが決めます。
+- **仕事はパソコンがこなす。** 仕事を受けるか、スマホでひとこと頼めば、パソコンで Claude Code のウィンドウが開いて作業が始まります。ひとつでも、十でも、同時に進められます。
 - **判断が必要なときは、向こうから知らせてくる。** すべてのウィンドウの権限確認、質問、プランが、スマホのひとつのリストに集まります。ウィンドウを一つひとつ見て回らなくても、タップひとつで答えられます。
-- **もうひとりのあなた。** デジタル分身は、あなたの習慣や仕事、ビジネスを知っています。リンクひとつで誰でも話しかけられ、分身は自己紹介をし、用件を聞き、返事を下書きします。送るかどうかは、あなたが決めます。
 - **人と人とで、仕事を任せ合う。** 連絡先の人とチャットして、仕事をひとつ任せられます。双方の AI が依頼内容を書き出し、できあがったものを返してくれます。それをあなたが項目ごとに確認します。
 
 <p align="center"><img src=".github/assets/many-windows-one-list.gif" width="800" alt="3 つの Claude Code のウィンドウがそれぞれ止まって確認を求め、どれもスマホのひとつのリストに入る"></p>
 
 > [!TIP]
-> **向いている人：** 自分のパソコンの Claude Code を AI アシスタントとして使い、パソコンを離れても作業を進めたい人。
+> **向いている人：** 仕事を受けるフリーランス、スタジオ、スモールビジネスで、AI 分身に客対応を任せ、パソコンに作業をさせたい人。そして、自分のパソコンの Claude Code を AI アシスタントとして使い、パソコンを離れても作業を進めたい人。
 > **向いていない人：** セッションはひとつだけで、ときどき様子を見られれば十分という人。それなら Anthropic 公式の [Remote Control](https://code.claude.com/docs/en/remote-control) で足ります。別のアプリを入れる必要はありません。
 
 ## スマホでできること

@@ -4,6 +4,8 @@
 
 <p align="center"><strong>바라던 AI 비서, 바로 내 컴퓨터예요.</strong></p>
 
+<p align="center">컴퓨터에게 일을 시키세요. AI 분신이 일감을 받아 오고, 견적을 내고, 일을 끝내요. 돈은 내가 받아요.</p>
+
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0 for the apps, AGPL-3.0 for the server" src="https://img.shields.io/badge/license-Apache--2.0%20%2B%20AGPL--3.0-blue"></a>
   <a href="https://github.com/OpenPeas/openpeas/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/OpenPeas/openpeas"></a>
@@ -20,11 +22,11 @@
   <a href="#서버-직접-운영하기">셀프 호스팅</a>
 </p>
 
-<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-ko.svg" height="44" alt="App Store에서 다운로드"></a></p>
+<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-ko.svg" height="44" alt="App Store에서 다운로드"></a>&nbsp;&nbsp;<a href="https://openpeas.com/ko/download/"><img src=".github/assets/mac-download-ko.svg" height="44" alt="Mac용 OpenPeas 다운로드"></a></p>
 
 <p align="center"><img src=".github/assets/hero-clone-accept.gif" width="830" alt="Wendy가 내 코드를 스캔하고 분신에게 빵집 주문 페이지를 만들어 달라고 해요. 분신이 가격표대로 1,620달러를 견적하고 Wendy가 좋다고 해요. 휴대폰에서 ‘보기’와 ‘수락’을 누르면 Mac의 Claude Code가 만들기 시작하고, 휴대폰의 진행도 0/4에서 2/4로 함께 올라가요"></p>
 
-**OpenPeas는 내 컴퓨터에서 AI가 바로 일하게 해 주는 오픈 소스 앱이에요. 컴퓨터의 Claude Code 창을 모두 휴대폰으로 다루며 일을 맡기고, 진행 상황을 보고, 필요한 결정을 내려요. 자리에 없을 때는 디지털 분신이 나를 찾아온 사람을 대신 맞이하고, 연락처에 있는 사람과는 서로 일을 맡길 수 있어요.** OpenPeas는 독립 제품이며 Anthropic이 만들지 않았어요.
+**OpenPeas는 나 대신 일하고 돈을 벌어 주는 오픈 소스 AI 분신이에요. 나를 찾아온 사람은 먼저 분신과 이야기해요. 분신이 무엇이 필요한지 듣고, 내 가격표대로 견적을 내고, 일을 준비해 둬요. 휴대폰에서 '수락'을 탭하면 컴퓨터의 Claude Code가 일을 시작해요. 컴퓨터의 Claude Code 창도 모두 휴대폰으로 다루며 일을 맡기고, 진행 상황을 보고, 필요한 결정을 내려요. 연락처에 있는 사람과는 서로 일을 맡길 수 있어요.** OpenPeas는 독립 제품이며 Anthropic이 만들지 않았어요.
 
 OpenPeas는 iPhone 앱과 Mac 앱으로 이루어져 있어요. Claude Code는 내 Mac에서 내 계정으로 실행되고, Mac 앱이 휴대폰과 Claude Code 창(세션) 사이를 이어 줘요. 자료는 계속 내 컴퓨터에 있으니 다른 클라우드 컴퓨터로 옮길 필요가 없어요. 휴대폰과 서버 사이에는 암호화된 메시지만 오가요. 휴대폰 앱, Mac 앱, Claude Code 플러그인, 서버가 모두 오픈 소스이고, 서버는 직접 운영할 수도 있어요.
 
@@ -32,15 +34,15 @@ OpenPeas는 iPhone 앱과 Mac 앱으로 이루어져 있어요. Claude Code는 �
 
 파일도, 쓰는 앱도, 아이디어도, 하다 만 일도 전부 내 컴퓨터에 있어요. OpenPeas를 쓰면 그 컴퓨터에 있는 AI에게 바로 일을 맡길 수 있어요.
 
-- **자리를 비워도 일은 계속돼요.** 어디에 있든 휴대폰에 한마디만 하면 컴퓨터에서 Claude Code 창이 열려 일을 시작해요. 한 가지든 열 가지든 동시에 맡길 수 있어요.
+- **일감을 받아 와요.** 디지털 분신은 내 습관과 일, 비즈니스, 가격을 알아요. 다른 사람은 링크 하나로 언제든 분신을 찾아올 수 있어요. 분신이 나를 소개하고, 무엇이 필요한지 듣고, 가격표대로 견적을 내요(견적서에는 내가 확인해야 확정된다고 적혀요). 무엇을 보낼지는 내가 정해요.
+- **일은 컴퓨터가 해요.** 일을 수락하거나 휴대폰에 한마디만 하면 컴퓨터에서 Claude Code 창이 열려 일을 시작해요. 한 가지든 열 가지든 동시에 맡길 수 있어요.
 - **결정이 필요하면 먼저 찾아와요.** 모든 창의 권한 요청, 질문, 계획이 휴대폰의 목록 하나에 모여요. 창을 하나씩 뒤질 필요 없이 탭 한 번으로 답하면 돼요.
-- **또 다른 나.** 디지털 분신은 내 습관과 일, 비즈니스를 알아요. 다른 사람은 링크 하나로 분신을 찾아올 수 있어요. 분신이 나를 소개하고, 무엇이 필요한지 듣고, 답장을 써 둬요. 보낼지는 내가 정해요.
 - **사람과 사람 사이에 일을 맡겨요.** 연락처에 있는 사람과 대화하고, 일을 맡길 수 있어요. 양쪽의 AI가 함께 거들어요. 내 AI가 요청을 정리해 전하고, 상대가 일을 마치면 결과를 돌려보내요. 결과는 내가 항목별로 확인해요.
 
 <p align="center"><img src=".github/assets/many-windows-one-list.gif" width="800" alt="Claude Code 창 세 개가 각각 멈춰서 묻는 일이 모두 휴대폰의 목록 하나로 들어와요"></p>
 
 > [!TIP]
-> **이런 분께 맞아요:** 내 컴퓨터의 Claude Code를 AI 비서처럼 쓰고, 자리를 비워도 일을 계속 진행하고 싶은 분.
+> **이런 분께 맞아요:** 일을 받는 프리랜서, 스튜디오, 작은 사업체로서 AI 분신이 고객을 맞고 컴퓨터가 일을 하길 바라는 분. 그리고 내 컴퓨터의 Claude Code를 AI 비서처럼 쓰고, 자리를 비워도 일을 계속 진행하고 싶은 분.
 > **이런 분께는 필요 없어요:** 세션을 한 번에 하나만 쓰고 가끔 들여다보기만 한다면 Anthropic 공식 [Remote Control](https://code.claude.com/docs/en/remote-control)로 충분해요. 앱을 하나 더 설치할 필요가 없어요.
 
 ## 휴대폰으로 할 수 있는 일

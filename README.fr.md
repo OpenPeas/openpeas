@@ -4,6 +4,8 @@
 
 <p align="center"><strong>L’assistant IA idéal, c’est l’ordinateur que vous avez déjà.</strong></p>
 
+<p align="center">Faites travailler votre ordinateur : votre clone IA décroche des clients, chiffre le travail et le mène à bien. Vous êtes payé.</p>
+
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0 for the apps, AGPL-3.0 for the server" src="https://img.shields.io/badge/license-Apache--2.0%20%2B%20AGPL--3.0-blue"></a>
   <a href="https://github.com/OpenPeas/openpeas/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/OpenPeas/openpeas"></a>
@@ -20,11 +22,11 @@
   <a href="#héberger-le-serveur-vous-même">Auto-hébergement</a>
 </p>
 
-<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-fr.svg" height="44" alt="Télécharger dans l’App Store"></a></p>
+<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-fr.svg" height="44" alt="Télécharger dans l’App Store"></a>&nbsp;&nbsp;<a href="https://openpeas.com/fr/download/"><img src=".github/assets/mac-download-fr.svg" height="44" alt="Télécharger OpenPeas pour Mac"></a></p>
 
 <p align="center"><img src=".github/assets/hero-clone-accept.gif" width="830" alt="Wendy scanne votre code et demande à votre clone une page de commande pour sa boulangerie. Le clone fait un devis de 1 620 $ d’après votre grille tarifaire et elle accepte. Vous touchez Voir puis Accepter sur votre téléphone, Claude Code commence à le construire sur votre Mac, et le téléphone suit l’avancement de 0/4 à 2/4"></p>
 
-**OpenPeas est une app open source qui fait travailler l’IA directement sur votre propre ordinateur. Depuis votre téléphone, vous faites avancer toutes les fenêtres Claude Code de votre ordinateur : vous lancez des tâches, suivez leur avancement et prenez les décisions. Votre clone numérique accueille à votre place les personnes qui vous contactent, et vous pouvez confier des tâches à vos contacts, et eux à vous.** OpenPeas est un produit indépendant, qui n’est pas conçu par Anthropic.
+**OpenPeas est un clone IA open source qui travaille pour vous et vous fait gagner de l’argent. Les personnes qui vous contactent parlent d’abord à votre clone : il comprend ce qu’elles veulent, fait un devis d’après votre grille tarifaire et prépare le travail. Touchez « Accepter » sur votre téléphone, et Claude Code se met au travail sur votre ordinateur. Depuis votre téléphone, vous faites aussi avancer toutes les fenêtres Claude Code de votre ordinateur : vous lancez des tâches, suivez leur avancement et prenez les décisions. Et vous pouvez confier des tâches à vos contacts, et eux à vous.** OpenPeas est un produit indépendant, qui n’est pas conçu par Anthropic.
 
 OpenPeas se compose d’une app iPhone et d’une app Mac. Claude Code tourne sur votre Mac, avec votre propre compte ; l’app Mac fait le lien entre votre téléphone et vos fenêtres (sessions) Claude Code. Vos données restent sur votre ordinateur, sans passer par un ordinateur dans le cloud : le téléphone et le serveur ne transportent que des messages chiffrés. L’app mobile, l’app Mac, le plugin Claude Code et le serveur sont tous open source, et vous pouvez héberger le serveur vous-même.
 
@@ -32,15 +34,15 @@ OpenPeas se compose d’une app iPhone et d’une app Mac. Claude Code tourne su
 
 Vos fichiers, vos logiciels, vos idées et votre travail en cours sont déjà sur votre ordinateur. Avec OpenPeas, vous confiez le travail à l’IA directement sur cette machine :
 
-- **Le travail avance, même loin de l’ordinateur.** Où que vous soyez, une phrase sur votre téléphone suffit : une fenêtre Claude Code s’ouvre sur votre ordinateur pour s’en charger. Une tâche ou dix, tout avance en même temps.
+- **Il vous apporte du travail.** Votre clone numérique connaît vos habitudes, votre travail, votre activité et vos tarifs. On peut lui écrire à toute heure grâce à un simple lien : il vous présente, comprend ce qu’on attend de vous et fait un devis d’après votre grille tarifaire (le devis précise qu’il doit être confirmé par vous). C’est vous qui décidez de ce qui part.
+- **Votre ordinateur fait le travail.** Acceptez une mission, ou dites ce que vous voulez sur votre téléphone : une fenêtre Claude Code s’ouvre sur votre ordinateur pour s’en charger. Une tâche ou dix, tout avance en même temps.
 - **Quand il faut décider, c’est vous qu’on vient chercher.** Les demandes d’autorisation, les questions et les plans de toutes vos fenêtres arrivent dans une seule liste sur votre téléphone. Un simple toucher suffit pour répondre, sans jongler entre les fenêtres.
-- **Un autre vous.** Votre clone numérique connaît vos habitudes, votre travail et votre activité. On peut lui écrire grâce à un simple lien : il se présente, comprend ce qu’on attend de vous et prépare une réponse. C’est vous qui décidez de l’envoyer.
 - **Confier des tâches entre personnes.** Discutez avec vos contacts et confiez-leur une tâche. L’IA intervient des deux côtés : elle précise ce qui est attendu, le travail revient une fois terminé, et vous le vérifiez point par point.
 
 <p align="center"><img src=".github/assets/many-windows-one-list.gif" width="800" alt="Trois fenêtres Claude Code s’arrêtent chacune pour poser une question, et toutes arrivent dans la même liste sur le téléphone"></p>
 
 > [!TIP]
-> **À qui ça s’adresse :** les personnes qui veulent faire de Claude Code leur assistant IA, directement sur leur ordinateur, et continuer d’avancer loin de leur bureau.
+> **À qui ça s’adresse :** les freelances, studios et petites entreprises qui veulent qu’un clone IA accueille leurs clients et que leur ordinateur fasse le travail ; et les personnes qui veulent faire de Claude Code leur assistant IA, directement sur leur ordinateur, et continuer d’avancer loin de leur bureau.
 > **À qui ça ne s’adresse pas :** si vous n’utilisez qu’une session à la fois et voulez seulement y jeter un œil de temps en temps, le [Remote Control](https://code.claude.com/docs/en/remote-control) d’Anthropic suffit. Pas besoin d’installer une app de plus.
 
 ## Ce que vous pouvez faire depuis votre téléphone

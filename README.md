@@ -4,6 +4,8 @@
 
 <p align="center"><strong>The best AI assistant you could ask for is the computer you already own.</strong></p>
 
+<p align="center">Put your computer to work: your AI clone lands clients, quotes the job and gets it done. You get paid.</p>
+
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0 for the apps, AGPL-3.0 for the server" src="https://img.shields.io/badge/license-Apache--2.0%20%2B%20AGPL--3.0-blue"></a>
   <a href="https://github.com/OpenPeas/openpeas/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/OpenPeas/openpeas"></a>
@@ -20,11 +22,11 @@
   <a href="#self-host-the-server">Self-host</a>
 </p>
 
-<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-en.svg" height="44" alt="Download on the App Store"></a></p>
+<p align="center"><a href="https://apps.apple.com/app/openpeas/id6842396885"><img src=".github/assets/app-store-en.svg" height="44" alt="Download on the App Store"></a>&nbsp;&nbsp;<a href="https://openpeas.com/download"><img src=".github/assets/mac-download-en.svg" height="44" alt="Download OpenPeas for Mac"></a></p>
 
 <p align="center"><img src=".github/assets/hero-clone-accept.gif" width="830" alt="Wendy scans your code and asks your clone for an ordering page for her bakery. Your clone quotes $1,620 from your price list and she says let’s do it. You tap View and Accept on your phone, Claude Code on your Mac starts building it, and the phone follows along from 0 of 4 to 2 of 4"></p>
 
-**OpenPeas is an open-source app that puts AI to work on your own computer. From your phone, you run every Claude Code session on that computer: send tasks, follow progress, make the decisions. Your digital clone looks after the people who reach out to you, and you and your contacts can hand work to each other.** OpenPeas is an independent product, not made by Anthropic.
+**OpenPeas is an open-source AI clone that works for you and makes you money. People who reach out talk to your clone: it finds out what they need, quotes from your price list and lines up the job. Tap Accept on your phone, and Claude Code on your computer does the work. From your phone you also run every Claude Code session on that computer: send tasks, follow progress, make the decisions. And you and your contacts can hand work to each other.** OpenPeas is an independent product, not made by Anthropic.
 
 OpenPeas is an iPhone app plus a Mac app. Claude Code runs on your Mac under your own account, and the Mac app is the bridge between your phone and your Claude Code windows (sessions). Your stuff stays on your computer; nothing moves to a cloud machine, and the phone and the server only carry encrypted messages. The phone app, the Mac app, the Claude Code plugin and the server are all open source, and you can run the server yourself.
 
@@ -32,15 +34,15 @@ OpenPeas is an iPhone app plus a Mac app. Claude Code runs on your Mac under you
 
 Your files, your apps, your ideas and your unfinished work are already on your computer. OpenPeas lets you hand that work straight to the AI on that computer:
 
-- **Work keeps moving when you're away.** Wherever you are, say what you need on your phone, and a Claude Code window opens on your computer to do it. One thing or ten, all at the same time.
+- **It brings in work for you.** Your digital clone knows your habits, your work, your business and your prices. Anyone with your link can talk to it, any time of day: it introduces you, finds out what they need and quotes from your price list (the quote says it's subject to your confirmation). You decide what goes out.
+- **Your computer does the job.** Tap Accept on a job, or say what you need on your phone, and a Claude Code window opens on your computer to do it. One thing or ten, all at the same time.
 - **When it needs a decision, it finds you.** Permission prompts, questions and plans from every window land in one list on your phone. Answer with a tap instead of digging through windows.
-- **Another you.** Your digital clone knows your habits, your work and your business. Anyone with your link can talk to it: it introduces you, finds out what they need and drafts a reply, and you decide whether it goes out.
 - **Hand work to people you know.** Chat with your contacts and hand them a task. The AI on both sides pitches in: yours spells out what's needed, theirs does the work and hands it back, and you check the result item by item.
 
 <p align="center"><img src=".github/assets/many-windows-one-list.gif" width="800" alt="Three Claude Code windows each stop to ask something, and every request lands in one list on the phone"></p>
 
 > [!TIP]
-> **Who it's for:** people who want Claude Code on their own computer to work like an AI assistant, and keep things moving when they step away.
+> **Who it's for:** freelancers, studios and small businesses who want an AI clone to take on clients and a computer that does the work; and anyone who wants Claude Code on their own computer to work like an AI assistant and keep things moving when they step away.
 > **Who it's not for:** if you use one session at a time and just want to check in now and then, Anthropic's own [Remote Control](https://code.claude.com/docs/en/remote-control) is enough. You don't need another app.
 
 ## What you can do from your phone
