@@ -2,7 +2,7 @@
 // The feel follows iPhone "Mail": whichever direction the finger moves more at first is the one recognized (swipeAxis.ts); once left-right is recognized, the whole page's scrolling is stopped on the spot
 // (ui/swipeScroll.tsx), and until release it follows the finger however it drifts; if up-down is recognized the card does not move for this gesture. Releasing past halfway or with a flick to the left stops at the open position,
 // tapping the button does the thing and closes it; only one is open at a time, and swiping another closes the previous one itself. Screen-reader users pick the same button with "actions" on this row.
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, PanResponder, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius } from '../../theme/tokens';
@@ -17,7 +17,8 @@ let openRow: { close: () => void } | null = null;
 /** flat: a row inside one card (project list), corners not rounded individually. symbol: a Home row, swiping reveals a separate rounded-corner button with a system icon on it (same as the system App's swipe left). */
 /** more: one more button on the left ("Pin" on the tasks page); icon: the icon used on Android (eye with a slash if not given) */
 export type SwipeMore = { label: string; symbol: string; icon: IconName; onAction: () => void };
-export function SwipeRow({ children, label, onAction, flat, symbol, icon = 'eyeOff', more, onLayout }: { children: React.ReactNode; label: string; onAction: () => void; flat?: boolean; symbol?: string; icon?: IconName; more?: SwipeMore; /** Remember where it sits on the page (keepPlace) */ onLayout?: (e: LayoutChangeEvent) => void }) {
+/** danger: the main button is red; sure: the first tap only turns it into this word on the spot, the second tap does it */
+export function SwipeRow({ children, label, onAction, flat, symbol, icon = 'eyeOff', more, onLayout, danger, sure }: { children: React.ReactNode; label: string; onAction: () => void; flat?: boolean; symbol?: string; icon?: IconName; more?: SwipeMore; /** Remember where it sits on the page (keepPlace) */ onLayout?: (e: LayoutChangeEvent) => void; danger?: boolean; sure?: string }) {
   const t = useTheme();
   const one = symbol ? 80 : 104;
   // The gesture is built only once and how many buttons are shown may change later: take the width from here at the moment of use
@@ -35,10 +36,15 @@ export function SwipeRow({ children, label, onAction, flat, symbol, icon = 'eyeO
   const scrollNow = useRef(scroll);
   scrollNow.current = scroll;
   const axis = useRef<Axis>(null);
+  // the main button was tapped once and now asks to confirm (sure); closing the row resets it
+  const [armed, setArmed] = useState(false);
   const me = useRef({ close: () => settle(0) }).current;
   const settle = (to: number) => {
     open.current = to !== 0;
-    if (to === 0) buzzed.current = false;
+    if (to === 0) {
+      buzzed.current = false;
+      setArmed(false);
+    }
     if (open.current) {
       if (openRow && openRow !== me) openRow.close();
       openRow = me;
@@ -102,6 +108,12 @@ export function SwipeRow({ children, label, onAction, flat, symbol, icon = 'eyeO
     [scroll],
   );
   const act = () => {
+    // first tap (or a screen reader's action) only asks to confirm: open the row so the word can be seen
+    if (sure && !armed) {
+      setArmed(true);
+      if (!open.current) settle(-width.current);
+      return;
+    }
     did();
     settle(0);
     onAction();
@@ -118,12 +130,12 @@ export function SwipeRow({ children, label, onAction, flat, symbol, icon = 'eyeO
         {more ? (
           <Pressable accessibilityRole="button" onPress={actMore} accessibilityLabel={more.label} style={[styles.btn, { width: symbol ? one - 8 : one, backgroundColor: t.textBody, marginRight: symbol ? 8 : 0 }, symbol ? styles.round : null]}>
             {symbol ? <Sym name={more.symbol} else={more.icon} size={18} color="#FFFFFF" /> : null}
-            <Text numberOfLines={1} style={{ color: t.card, fontSize: symbol ? 13 : 16, fontWeight: '600' }}>{more.label}</Text>
+            <Text numberOfLines={1} adjustsFontSizeToFit style={{ color: t.card, fontSize: symbol ? 13 : 16, fontWeight: '600' }}>{more.label}</Text>
           </Pressable>
         ) : null}
-        <Pressable accessibilityRole="button" onPress={act} accessibilityLabel={label} style={[styles.btn, { width: symbol ? one - 8 : one, backgroundColor: t.textSub }, symbol ? styles.round : null]}>
+        <Pressable accessibilityRole="button" onPress={act} accessibilityLabel={armed && sure ? sure : label} style={[styles.btn, { width: symbol ? one - 8 : one, backgroundColor: danger ? t.red : t.textSub, paddingHorizontal: 6 }, symbol ? styles.round : null]}>
           {symbol ? <Sym name={symbol} else={icon} size={18} color="#FFFFFF" /> : null}
-          <Text style={{ color: t.card, fontSize: symbol ? 13 : 16, fontWeight: '600' }}>{label}</Text>
+          <Text numberOfLines={1} adjustsFontSizeToFit style={{ color: danger ? '#FFFFFF' : t.card, fontSize: symbol ? 13 : 16, fontWeight: '600' }}>{armed && sure ? sure : label}</Text>
         </Pressable>
       </Animated.View>
       <Animated.View

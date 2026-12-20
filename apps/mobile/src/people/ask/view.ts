@@ -114,13 +114,6 @@ export function againOf(f: Folded): 'cleared' | 'redone' | null {
 }
 export const deliveredKey = (f: Folded) => ({ cleared: 'ask.clearedWait', redone: 'ask.redoneWait' })[againOf(f) as string] ?? 'ask.deliveredWait';
 
-/** The other side's clone restated an understanding that does not match, and it is not yet dismissed: in the brief or after work started, a new version of the requirements (later than this restatement) dismisses it, and a new restatement counts again. Added in M3c (shared by the home page and the top box) */
-export function restateOff(r: Pick<AskRec, 'f' | 'self' | 'mine'>): boolean {
-  const rs = r.self.restate;
-  const f = r.f;
-  const lastV = f.versions[f.versions.length - 1];
-  return !!r.mine && rs?.verdict === 'mismatch' && (beforeWork(f.state) || f.state === 'working') && !r.self.known && !(lastV && lastV.at_ms > rs.at);
-}
 /** A matter I delegated out. No row for: finished ones, ones where "got it" was tapped */
 export function askRow(r: AskRec, o: ViewOpts & { waiting?: boolean; revision?: Draft }): AskBoxRow | null {
   const { f, self } = r;
@@ -139,8 +132,6 @@ export function askRow(r: AskRec, o: ViewOpts & { waiting?: boolean; revision?: 
   if (f.state === 'delivered') return f.delivered_by_clone && !f.taker_seen_ok ? quiet(o.tr('ask.review.byClone', { name })) : go(o.tr(deliveredKey(f), { name }), 'ask.goCheck');
   const qs = waitingMe(r);
   if (qs.length) return go(askedLine(qs, name, o), 'ask.goReply');
-  // Added in M3c: the other side's clone restated an understanding that my clone checked and found mismatching (requirement 17.30 item 30): needs my decision, and the home page shows a card too
-  if (restateOff(r)) return go(o.tr('home.ask.restateOff', { name }), 'ask.goSee');
   // Requirements change half done: written in this matter's own row, not taking another row
   if (o.revision) {
     const s = draftStep(o.revision, o);
@@ -214,8 +205,6 @@ export function topOf(r: AskRec, o: ViewOpts & { waiting?: boolean }): Top | nul
   const { f, self } = r;
   const name = o.nameOf(r.peer);
   const from = self.swapped_from ? [o.tr('ask.swapHidden', { old: o.nameOf(self.swapped_from.peer), name })] : [];
-  // The other side's clone understood differently from the brief (restateOff, the line at the top and the home page both call me to look): first write where it differs
-  if (restateOff(r)) return { tone: 'warm', title: o.tr('home.ask.restateOff', { name }), body: [self.restate?.note ?? o.tr('home.ask.restateHead', { name })] };
   switch (f.state) {
     case 'sent':
     case 'clarifying':
@@ -349,7 +338,8 @@ export type QRow = { question_id: string; text: string; sub: string; tone: 'warm
 export type QGroup = { title: string; count: string; rows: QRow[]; waiting: boolean };
 export function questionGroups(r: AskRec, o: ViewOpts): QGroup[] {
   const name = o.nameOf(r.peer);
-  const of = (q: Question) => q.who === (r.mine ? 'taker' : 'sender') && (q.escalated || q.to === 'human');
+  // What my clone answered on its own call is listed too, so I can change it
+  const of = (q: Question) => q.who === (r.mine ? 'taker' : 'sender') && (q.escalated || q.to === 'human' || (q.answer?.by === 'clone' && !!q.answer.tentative));
   const all = r.f.questions.filter(of);
   const look = r.self.look ?? {};
   const open = isFinal(r.f.state) ? [] : all.filter((q) => !q.answer);
@@ -359,7 +349,9 @@ export function questionGroups(r: AskRec, o: ViewOpts): QGroup[] {
   return [
     ...group('ask.waitYou', open.map((q) => {
       const on = look[q.question_id] === 'looking';
-      return { question_id: q.question_id, text: q.text, sub: on ? o.tr('ask.lookingUp') : o.tr(q.by === 'human' ? 'ask.theyAskedYou' : 'ask.cantAnswer', { name }), tone: on ? 'plain' : 'warm', ...(on ? { spin: true } : {}) } as QRow;
+      // My clone put it to me in my words: that question, and why it matters, in place of theirs
+      const m = asMine(q, r.self);
+      return { question_id: q.question_id, text: m.text, sub: on ? o.tr('ask.lookingUp') : (m.why ?? o.tr(q.by === 'human' ? 'ask.theyAskedYou' : 'ask.cantAnswer', { name })), tone: on ? 'plain' : 'warm', ...(on ? { spin: true } : {}) } as QRow;
     }), true),
     ...group('ask.youDecided', byMe.map((q) => ({ question_id: q.question_id, text: q.text, sub: q.answer!.text, tone: 'plain' }))),
     ...group('ask.cloneAnswered', byClone.map((q) => ({ question_id: q.question_id, text: q.text, sub: withSource(q, o, meaningOf(r.self.gloss, q.answer!.text)), tone: 'plain', tag: o.tr('ask.tentative') }))),
@@ -621,7 +613,12 @@ const doneBy = (r: AskRec, at: number, itemId: string): boolean => {
   return s === 'done';
 };
 /** Decided by the clone itself: not sourced in the brief, found by looking in the project */
-export const tentative = (q: Question) => q.answer?.by === 'clone' && (!!q.escalated || !q.answer.sources?.length);
+export const tentative = (q: Question) => q.answer?.by === 'clone' && (!!q.escalated || !q.answer.sources?.length || !!q.answer.tentative);
+/** A question of theirs as I see it: my clone's own wording and answers to tap when it put it to me (self.ask.ask_me) */
+export const asMine = <T extends Pick<Question, 'question_id' | 'text' | 'options'>>(q: T, self: Pick<AskRec['self'], 'askMe'>): T & { why?: string } => {
+  const m = !('answer' in q && q.answer) ? self.askMe?.[q.question_id] : undefined;
+  return m ? { ...q, text: m.text, options: m.options, ...(m.why ? { why: m.why } : {}) } : q;
+};
 /** Spanning several days: one section per day. The section for today gets an extra explanatory line at its head */
 export function byDays(rows: LogRow[], o: ViewOpts): { key: number; title: string; rows: LogRow[] }[] {
   const out: { key: number; title: string; rows: LogRow[] }[] = [];

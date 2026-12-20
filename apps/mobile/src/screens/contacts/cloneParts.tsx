@@ -1,4 +1,4 @@
-// The clone parts on the chat page and the profile page (mockups ChatTier, ChatTierSheet, ChatTierOff, ProfileTier):
+// The clone parts on the chat page (mockups ChatTier, ChatTierSheet, ChatTierOff, ProfileTier; since 2026-12-18 the tiers open from the round button at the left of the composer):
 // the three-tier line under the name and the opened '{name} when they reach you', one card above the composer (what they asked waiting for my answer, what the clone drafted waiting for my tap, intent, 'answer like this everywhere?', only one shown at a time),
 // and the cards the clone brings into the chat (clarifying questions, a tidied-up thing, three-line intent, quote, a finished page). What to lay out is in people/clone.ts and cloneCard.ts (tested); this only draws.
 import React, { useState } from 'react';
@@ -6,13 +6,12 @@ import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useRaised, useTheme } from '../../theme/ThemeProvider';
 import { txt } from '../../theme/tokens';
-import { Sheet } from '../../ui/Sheet';
 import { Group } from '../../ui/primitives';
 import { animateNextLayout, cardStyle, PillButton } from '../../ui/kit';
 import { haptic, Sym } from '../../ui/native';
 import { noOrphan } from '../../ui/fmt.ts';
 import { nameOf, type ContactView } from '../../people/model.ts';
-import { introLines, TIER_KEY, tierLine, tierRows, type Aim, type CloneChat, type CloneLook, type Pending } from '../../people/clone.ts';
+import { introLines, TIER_KEY, tierRows, type Aim, type CloneChat, type Pending } from '../../people/clone.ts';
 import { pageClosed, quoteOver, shownCard, type CardState, type QuoteCard, type ShownCard } from '../../people/cloneCard.ts';
 import { Recap, Score } from './CloneKeepsake';
 import { clone, useCloneLook } from '../../people/cloneApp.ts';
@@ -21,53 +20,32 @@ import { answerText } from '../../people/ask/view.ts';
 
 const NOTE: Record<string, string> = { me: 'clone.tierMeNote', receive: 'clone.tierReceiveNote', receive_work: 'clone.tierWorkNote' };
 
-/** '{name} when they reach you': one white card with three rows, the selected one has an orange check on the right, tapping a row switches to that tier and takes effect at once; when the clone is offline all three rows are grey with a sentence above saying why */
-export function TierSheet({ c, visible, onDismiss }: { c: ContactView; visible: boolean; onDismiss: () => void }) {
+/** The three tier rows: one white card, the selected one has an orange check on the right, tapping a row switches to that tier at once; when the clone is offline all three are grey. Used in the sheet and (since 2026-12-18) in the panel under the composer */
+export function TierChoices({ c, onPicked }: { c: ContactView; onPicked: () => void }) {
   const t = useRaised();
   const { t: tr } = useTranslation();
   const look = useCloneLook();
   const name = nameOf(c);
   const rows = tierRows(c, look);
   return (
-    <Sheet visible={visible} onDismiss={onDismiss} title={tr('contactProfile.tierRow', { name })} body={look === 'online' ? undefined : tr('clone.tierOff', { name })}>
-      <Group>
-        {rows.map((r, i) => (
-          <Pressable
-            key={r.tier}
-            accessibilityRole="radio"
-            accessibilityState={{ checked: r.on, disabled: !r.can }}
-            disabled={!r.can}
-            onPress={() => (haptic('pick'), r.on ? undefined : people.setTier(c.account_id, r.tier), onDismiss())}
-            style={({ pressed }) => [styles.tier, i ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.separator } : null, pressed ? { backgroundColor: t.secondary } : null]}
-          >
-            <View style={{ flex: 1, gap: 3 }}>
-              <Text style={{ color: r.can ? t.text : t.textFaint, fontSize: 17, lineHeight: 22, fontWeight: '600' }}>{tr(TIER_KEY[r.tier])}</Text>
-              <Text style={{ color: r.can || r.webNote ? t.textSub : t.textFaint, fontSize: 15, lineHeight: 20 }}>{tr(r.webNote ? 'clone.tierWebNote' : NOTE[r.tier], { name })}</Text>
-            </View>
-            <View style={{ width: 22, alignItems: 'center' }}>{r.on ? <Sym name="checkmark" else="checkTiny" size={17} weight="semibold" color={r.can ? t.accentText : t.textFaint} /> : null}</View>
-          </Pressable>
-        ))}
-      </Group>
-    </Sheet>
-  );
-}
-
-/**
- * The pill under the name: which tier applies to them now, tap to change (turning the clone off means switching to 'I handle it myself'); not shown when the clone is not on or it is not known yet.
- * The clone receiving is green (green is the clone), handling it myself or offline is grey (it used to be just a small grey line and it did not look tappable).
- */
-export function TierLine({ c, look, onPress }: { c: ContactView; look: CloneLook; onPress: () => void }) {
-  const t = useTheme();
-  const { t: tr } = useTranslation();
-  const line = tierLine(c, look);
-  if (!line) return null;
-  const on = !line.off && line.key !== TIER_KEY.me;
-  const color = on ? t.greenText : t.textSub;
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`${tr('contactProfile.tierRow', { name: nameOf(c) })}，${tr(line.key)}`} onPress={onPress} hitSlop={{ top: 4, bottom: 12, left: 24, right: 24 }} style={({ pressed }) => [styles.tierLine, { backgroundColor: on ? t.bubbleClone : t.secondary, opacity: pressed ? 0.5 : 1 }]}>
-      <Text numberOfLines={1} style={{ color, fontSize: 14, lineHeight: 18, fontWeight: '600' }}>{tr(line.key)}</Text>
-      <Sym name="chevron.down" else="chevronDown" size={10} weight="semibold" color={color} />
-    </Pressable>
+    <Group>
+      {rows.map((r, i) => (
+        <Pressable
+          key={r.tier}
+          accessibilityRole="radio"
+          accessibilityState={{ checked: r.on, disabled: !r.can }}
+          disabled={!r.can}
+          onPress={() => (haptic('pick'), r.on ? undefined : people.setTier(c.account_id, r.tier), onPicked())}
+          style={({ pressed }) => [styles.tier, i ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.separator } : null, pressed ? { backgroundColor: t.secondary } : null]}
+        >
+          <View style={{ flex: 1, gap: 3 }}>
+            <Text style={{ color: r.can ? t.text : t.textFaint, fontSize: 17, lineHeight: 22, fontWeight: '600' }}>{tr(TIER_KEY[r.tier])}</Text>
+            <Text style={{ color: r.can || r.webNote ? t.textSub : t.textFaint, fontSize: 15, lineHeight: 20 }}>{tr(r.webNote ? 'clone.tierWebNote' : NOTE[r.tier], { name })}</Text>
+          </View>
+          <View style={{ width: 22, alignItems: 'center' }}>{r.on ? <Sym name="checkmark" else="checkTiny" size={17} weight="semibold" color={r.can ? t.accentText : t.textFaint} /> : null}</View>
+        </Pressable>
+      ))}
+    </Group>
   );
 }
 
@@ -399,7 +377,6 @@ export function CardView({ c, state, name, mine, shot, gone, onDelete, onSay, on
 
 const styles = StyleSheet.create({
   tier: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13, paddingLeft: 18, paddingRight: 16, minHeight: 64 },
-  tierLine: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 3, height: 28, borderRadius: 14, paddingHorizontal: 12, maxWidth: '100%' },
   strip: { gap: 8, paddingHorizontal: 16, paddingVertical: 13, marginBottom: 8 },
   keep: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 16, paddingRight: 10, paddingVertical: 10, marginBottom: 8 },
   small: { fontSize: 13, lineHeight: 18 },

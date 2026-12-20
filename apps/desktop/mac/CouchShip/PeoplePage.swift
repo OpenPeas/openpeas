@@ -94,6 +94,48 @@ struct PeopleFace: View {
     }
 }
 
+// ---------------------------------------------------------------- marks kept on this computer
+
+/// Pinned rows and deleted chats, kept on this computer only (the phone keeps its own).
+/// A deleted chat is off the list, and its earlier lines are not shown, until a newer line comes from either side.
+@MainActor
+@Observable
+final class PeopleMarks {
+    static let shared = PeopleMarks()
+    /// Person → when pinned (ms).
+    private(set) var pinned: [String: Double]
+    /// Person → when the chat was deleted here (ms).
+    private(set) var hidden: [String: Double]
+    private static let pinnedKey = "couchship.people.pinned"
+    private static let hiddenKey = "couchship.people.chatHidden"
+
+    private init() {
+        pinned = UserDefaults.standard.dictionary(forKey: Self.pinnedKey) as? [String: Double] ?? [:]
+        hidden = UserDefaults.standard.dictionary(forKey: Self.hiddenKey) as? [String: Double] ?? [:]
+    }
+
+    func pin(_ id: String, _ on: Bool) {
+        pinned[id] = on ? Date().timeIntervalSince1970 * 1000 : nil
+        save()
+    }
+
+    func hide(_ id: String) {
+        hidden[id] = Date().timeIntervalSince1970 * 1000
+        pinned[id] = nil
+        save()
+    }
+
+    func shows(_ p: Person) -> Bool {
+        guard let at = hidden[p.id] else { return true }
+        return p.movedAt > at
+    }
+
+    private func save() {
+        UserDefaults.standard.set(pinned, forKey: Self.pinnedKey)
+        UserDefaults.standard.set(hidden, forKey: Self.hiddenKey)
+    }
+}
+
 // ---------------------------------------------------------------- the list
 
 struct PeopleList: View {
@@ -102,10 +144,13 @@ struct PeopleList: View {
     let s: PeopleState
     let picked: String?
     @State private var query = ""
+    /// Right-click "Delete": the confirm card above the list.
+    @State private var deleting: Person?
     @FocusState private var searching: Bool
+    private let marks = PeopleMarks.shared
 
     var body: some View {
-        let shown = People.sorted(s.contacts).filter { People.matches($0, query) }
+        let shown = People.sorted(s.contacts.filter(marks.shows), pinned: marks.pinned).filter { People.matches($0, query) }
         if route.peopleFriends {
             PeopleFriends(store: store, route: route, s: s)
         } else {
@@ -122,13 +167,21 @@ struct PeopleList: View {
                 if s.termsNeeded { PeopleTermsLine(store: store) }
                 if PeopleWakeCard.shows(store) { PeopleWakeCard(store: store, route: route) }
                 ForEach(s.joins) { j in PeopleJoinCard(store: store, j: j) }
+                if let p = deleting {
+                    PeopleConfirm(title: L("p.mac.deleteChatTitle %@", p.shown), text: L("p.mac.deleteChatBody %@", p.shown),
+                                  yes: L("p.contacts.deleteChat"), no: L("p.contactProfile.keep")) { ok in
+                        withAnimation(Motion.move) { deleting = nil }
+                        if ok { deleteChat(p) }
+                    }
+                }
                 if s.contacts.isEmpty {
                     PeopleEmpty(store: store, route: route, s: s)
                 } else if !shown.isEmpty {
                     VStack(spacing: 0) {
                         ForEach(Array(shown.enumerated()), id: \.element.id) { i, p in
                             if i > 0 { Rectangle().fill(Color.csLine).frame(height: 1).padding(.leading, 70) }
-                            PeopleRow(store: store, route: route, p: p, picked: p.id == picked)
+                            PeopleRow(store: store, route: route, p: p, picked: p.id == picked, pinned: marks.pinned[p.id] != nil,
+                                      pin: { marks.pin(p.id, $0) }, delete: { withAnimation(Motion.move) { deleting = p } })
                         }
                     }
                     .padding(.vertical, 4)
@@ -175,6 +228,20 @@ struct PeopleList: View {
         }
     }
 
+    /// Off the list at once; what came before is marked read so no number is left with no row.
+    private func deleteChat(_ p: Person) {
+        withAnimation(Motion.move) { marks.hide(p.id) }
+        if route.peer == p.id { route.closePerson() }
+        guard p.unread > 0 else { return }
+        Task {
+            guard let body = try? JSONSerialization.data(withJSONObject: ["type": "people.thread", "peer": p.id, "limit": 60]),
+                  let r = try? await store.client.action(json: body), let lines = r["lines"] as? [[String: Any]],
+                  let last = lines.last(where: { ($0["who"] as? String) == "them" || ($0["who"] as? String) == "their_clone" }),
+                  let id = last["id"] as? String else { return }
+            store.act(["type": "people.read", "peer": p.id, "upto_msg_id": id])
+        }
+    }
+
     private func step(_ list: [Person], _ d: Int) {
         guard !list.isEmpty else { return }
         let i = list.firstIndex { $0.id == route.peer } ?? (d > 0 ? -1 : list.count)
@@ -190,6 +257,10 @@ struct PeopleRow: View {
     let route: MainRoute
     let p: Person
     let picked: Bool
+    /// Pinned on this computer (PeopleMarks): a small pin left of the time, as the tasks'.
+    var pinned = false
+    var pin: (Bool) -> Void = { _ in }
+    var delete: () -> Void = {}
     @State private var hover = false
 
     var body: some View {
@@ -203,6 +274,7 @@ struct PeopleRow: View {
                         Image(systemName: "bell.slash").font(.system(size: 11)).foregroundStyle(Color.csFaint).accessibilityLabel(L("p.contacts.mute"))
                     }
                     Spacer(minLength: 6)
+                    if pinned { PinGlyph() }
                     Text(People.rowTime(p.movedAt)).font(.system(size: 13)).foregroundStyle(Color.csFaint)
                 }
                 HStack(spacing: 6) {
@@ -221,8 +293,11 @@ struct PeopleRow: View {
         .onHover { hover = $0 }
         .onTapGesture { route.openPerson(p.id) }
         .contextMenu {
+            Button(L(pinned ? "p.contacts.unpin" : "p.contacts.pin")) { pin(!pinned) }
             Button(L(p.muted ? "p.contacts.unmute" : "p.contacts.mute")) { store.act(["type": "people.set", "peer": p.id, "muted": !p.muted]) }
             Button(L("p.contacts.seeProfile")) { route.openPerson(p.id, sub: "profile") }
+            Divider()
+            Button(L("p.contacts.deleteChat"), role: .destructive) { delete() }
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)

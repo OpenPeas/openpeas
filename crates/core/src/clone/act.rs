@@ -1395,22 +1395,29 @@ fn keep_answer<A: Api, P: Phones>(
     learned(n, &q, &a, now)
 }
 
-/// The day's card answered: each of its questions that has an answer, all kept or none.
+/// The day's card answered: each of its questions that has an answer, all kept or none; one with
+/// `skip` is put off ("Skip for now", [`learn::skip`]).
 fn day_answers<A: Api, P: Phones>(
     n: &mut Node<A, P>,
     v: &Value,
     now: i64,
 ) -> (&'static str, Option<&'static str>) {
     let mut all = vec![];
+    let mut skipped = vec![];
     for x in v.as_array().into_iter().flatten().take(10) {
         let text = x["text"].as_str().unwrap_or("").trim().to_string();
-        if text.is_empty() {
+        let skip = x["skip"] == true;
+        if text.is_empty() && !skip {
             continue;
         }
         let q = learn::question(n.db(), x["question_id"].as_str().unwrap_or(""))
             // Someone waiting gets their answer with `answer`, told to them.
             .filter(|q| q.state == "open" && q.peer.is_empty());
         let Some(q) = q else { return GONE };
+        if skip {
+            skipped.push(q);
+            continue;
+        }
         if crate::outgoing::looks_secret(&text) || crate::outgoing::absolute(&text) {
             return (
                 "refused",
@@ -1421,7 +1428,7 @@ fn day_answers<A: Api, P: Phones>(
         }
         all.push((q, text));
     }
-    if all.is_empty() {
+    if all.is_empty() && skipped.is_empty() {
         return ("refused", Some(words::k("There’s no answer yet")));
     }
     for (q, text) in all {
@@ -1429,6 +1436,12 @@ fn day_answers<A: Api, P: Phones>(
         if r.0 != "done" {
             return r;
         }
+    }
+    for q in skipped {
+        if let Err(e) = learn::skip(n.db(), &q) {
+            eprintln!("clone: {e}");
+        }
+        question_off(n, &q, now);
     }
     ("done", None)
 }

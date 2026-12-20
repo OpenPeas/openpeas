@@ -74,13 +74,20 @@ export type ContactView = {
   tierLog?: TierMove[];
   /** How work they send is let through (synced through self.contact.meta; if never chosen it is not written and is asked at the first acceptance) */
   takeMode?: TakeMode;
+  /** Pinned conversation: when it was pinned (ms); kept on this phone only (chat info page) */
+  pinned?: number;
+  /** Chat deleted from the contacts list (swipe left): when (ms); kept on this phone only. The row stays hidden until something new comes from or goes to them */
+  chatHidden?: number;
 };
+
+/** Whether this row is on the contacts list: a deleted chat comes back once there is a newer message, an unread one, or something waiting for my decision */
+export const inChatList = (c: Pick<ContactView, 'chatHidden' | 'lastAt' | 'unread' | 'decide'>): boolean => !c.chatHidden || (c.lastAt ?? 0) > c.chatHidden || !!c.unread || !!c.decide;
 
 export const nameOf = (c: Pick<ContactView, 'remark' | 'name' | 'publicName' | 'email'>): string => displayName(c);
 
-/** Sorted by latest activity, the most recent on top */
+/** Sorted by latest activity, the most recent on top; pinned ones above all others, and among themselves also by latest activity */
 export function sortContacts<T extends ContactView>(list: T[]): T[] {
-  return [...list].sort((a, b) => (b.lastAt ?? b.since_ms) - (a.lastAt ?? a.since_ms) || a.account_id.localeCompare(b.account_id));
+  return [...list].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || (b.lastAt ?? b.since_ms) - (a.lastAt ?? a.since_ms) || a.account_id.localeCompare(b.account_id));
 }
 
 /** The number on the bottom bar "Contacts" = unread messages + add requests to me not yet handled (anyone adding me must be visible in this slot; before, only the home count was used).

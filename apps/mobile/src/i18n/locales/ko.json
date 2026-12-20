@@ -2004,7 +2004,11 @@
     "serverOldTitle": "계정 서버가 아직 업데이트되지 않아 연락처를 아직 쓸 수 없어요",
     "serverOldBody": "업데이트되면 여기서 사람을 추가하고 이야기할 수 있어요.",
     "updateTitle": "연락처를 쓰려면 OpenPeas를 업데이트하세요",
-    "noCode": "코드를 아직 못 받았어요. 연결되면 다시 보세요"
+    "noCode": "코드를 아직 못 받았어요. 연결되면 다시 보세요",
+    "pin": "고정",
+    "unpin": "고정 해제",
+    "deleteChat": "삭제",
+    "deleteChatSure": "삭제 확인"
   },
   "newFriends": {
     "title": "새 친구",
@@ -2098,6 +2102,11 @@
     "takeModeBody": "바꾸면 {{name}}님이 다음에 맡기는 일부터 적용돼요. 진행 중인 일은 그대로예요."
   },
   "contactChat": {
+    "whoClone": "분신이 대신 응대하는 중",
+    "whoWork": "분신이 응대하고 일도 바로 하는 중",
+    "whoMe": "지금은 직접 답장",
+    "whoOff": "분신 오프라인",
+    "whoChange": "변경",
     "today": "오늘 {{t}}",
     "yesterday": "어제 {{t}}",
     "onDate": "{{m}}월 {{d}}일 {{t}}",
@@ -2491,6 +2500,7 @@
     "sinceSent": "보냄: {{t}}",
     "sinceDelivered": "끝냄: {{t}}",
     "didntAnswer": "분신이 내용에서 답을 찾지 못해 대신 답하지 않았어요.",
+    "putToYou": "분신이 내용과 프로젝트를 살펴봤지만, 결과가 달라지는 일이라 직접 골라 주세요. 하나만 누르면 돼요.",
     "theyKnow": "{{name}}님도 답을 기다리는 걸 알고 있어요.",
     "askedAt": "“{{item}}”을 하다가 물었어요.",
     "yourCall": "답은 내가 정한 것으로 이 일에 남아요.",
@@ -3112,7 +3122,7 @@
     "webNote": "{{name}} 님은 웹에서 대화 중이에요. 이 대화는 저희 서버에서 볼 수 있어요",
     "webTextOnly": "웹에 있는 사람에게는 휴대폰에서 글만 보낼 수 있어요.",
     "webDeleteBody": "웹에서 나눈 대화가 {{name}} 님 쪽과 내 휴대폰, 컴퓨터에서 모두 지워지고 분신도 {{name}} 님을 잊어요. {{name}} 님에게 알리지 않으며, 다시 대화하려면 동의가 필요해요.",
-    "fillNote": "답하면 분신이 기억하고 앞으로 이렇게 답해요",
+    "fillNote": "답한 건 분신이 기억해요. 나머지는 나중에 해도 돼요",
     "forgetRow": "{{name}} 님의 분신이 나를 잊게 하기",
     "forgetTitle": "{{name}} 님의 분신이 나를 잊게 할까요?",
     "forgetBody": "나에 대해 기억한 것이 지워지고 다음에는 처음처럼 대해요. 대화 기록은 남아요.",
@@ -3145,7 +3155,16 @@
     "quizGot": "{{n}}문제 정답",
     "quizImage": "{{name}} 님의 분신 퀴즈에 도전했어요",
     "recapTitle": "{{name}} 님의 분신과 나눈 이야기",
-    "cloneOf": "{{name}} 님의 분신"
+    "cloneOf": "{{name}} 님의 분신",
+    "askedSep": ", ",
+    "askedBy": "{{names}} 님이 물었어요",
+    "askedByMore": "{{names}} 님 외 {{more}}명이 물었어요",
+    "askedByN": "{{n}}명이 물었어요",
+    "askedBySomeone": "누군가 물었어요",
+    "skip": "지금은 건너뛰기",
+    "skipped": "건너뛰었어요. 누가 다시 물으면 분신이 다시 모아서 물어볼게요.",
+    "undoSkip": "되돌리기",
+    "tellClone": "분신에게 알려주기"
   },
   "pickId": {
     "title": "내 ID 정하기",
@@ -3360,5 +3379,22 @@
       "busy": "오늘 ID를 받는 사람이 너무 많아요. 잠시 뒤에 다시 해 보세요.",
       "other": "받지 못했어요. 잠시 뒤에 다시 해 보세요.",
       "yourComputer": "내 컴퓨터"
+  },
+  "chatInfo": {
+    "title": "채팅 정보",
+    "search": "채팅 기록 검색",
+    "searchHint": "두 사람이 나눈 말 검색",
+    "searchNone": "「{{q}}」을(를) 찾지 못했어요",
+    "me": "나",
+    "pin": "채팅 고정",
+    "clear": "채팅 기록 지우기",
+    "clearTitle": "{{name}}님과의 채팅 기록을 지울까요?",
+    "clearBody": "이 휴대폰에서만 지워져요. {{name}}님 쪽, 내 컴퓨터와 다른 기기에는 그대로 남아요. 맡긴 일과 분신이 {{name}}님을 어떻게 응대하는지는 바뀌지 않아요.",
+    "clearConfirm": "지우기",
+    "cleared": "지웠어요",
+    "clearFailed": "지우지 못했어요. 잠시 후 다시 해 보세요",
+    "tilePhoto": "사진",
+    "tileCamera": "카메라",
+    "tileFile": "파일"
   }
 }

@@ -24,6 +24,9 @@ import type { FileRef } from '../repo.ts';
 import type { Item } from './fold.ts';
 
 /** The brief. Empty fields are not carried */
+/** A question of theirs my clone put to me instead (self.ask.ask_me): plain words, why it matters, answers to tap, the recommended first */
+export type AskMe = { text: string; why?: string; options: { label: string; description?: string }[] };
+
 export type Brief = {
   title: string;
   one_line: string;
@@ -147,8 +150,10 @@ export type AskSelf = {
   gloss?: Record<string, string>;
   /** My clone checked the delivery item by item. rounds, decisions, delivery_event_id were added in M3c (carried by C3b's self.ask.check: how many times this entry failed to match, what was left for me to decide at delivery, which delivery was checked) */
   check?: { items: { item_id: string; verdict: string; note?: string; /** When the other side reads another language: the same meaning; this sentence is what is sent to him when sending back or asking him to check */ say?: string; rounds?: number }[]; decisions?: CheckDecision[]; delivery_event_id?: string; at: number };
-  /** What the other side's clone restated as its understanding, checked by my clone against the brief (self.ask.restate, C3b): on a mismatch the home page shows a "mismatch" card. Added in M3c */
-  restate?: { event_id: string; verdict: 'match' | 'mismatch'; note?: string; at: number };
+  /** What the other side's clone restated as its understanding, checked by my clone against the brief (self.ask.restate, C3b). On a real misunderstanding my clone sets it right with their clone itself (told) and does not ask me (2026-12-19): kept only as a record, no card */
+  restate?: { event_id: string; verdict: 'match' | 'mismatch'; note?: string; told?: boolean; at: number };
+  /** Questions of theirs my clone would not answer, put to me in my words with answers to tap (self.ask.ask_me, 2026-12-19): shown in place of theirs, by question_id */
+  askMe?: Record<string, AskMe>;
   ai?: Trouble & { purpose?: string };
   /** The "version N · changed by {name}" line has been viewed up to which version */
   seen_version?: number;

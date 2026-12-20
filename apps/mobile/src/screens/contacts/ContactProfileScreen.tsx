@@ -1,7 +1,9 @@
 // A person's profile: big avatar on top, name (with the real name on a line below if a nickname is set), email (tap to copy),
-// 'Send message' and 'Hand off a thing'; nickname, finished things, ignored things (not shown if none); (only if the clone is on) 'Your clone'; mute notifications; (only if they have a clone) make their clone forget me; report, block, delete.
+// 'Send message' and 'Hand off a thing'; nickname; block, delete.
+// What belongs to the conversation (search, mute, pin, how his work is let through, finished and ignored things, make his clone forget me, clear, report)
+// moved to the chat info page behind '···' at the top right of the chat (ChatInfoScreen); the three tiers moved to the round button at the left of the composer. Only who he is, nickname, block and delete stay here.
 import React, { useState } from 'react';
-import { StyleSheet, Switch, Text, TextInput, View, Pressable } from 'react-native';
+import { StyleSheet, Text, TextInput, View, Pressable } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useRaised, useTheme } from '../../theme/ThemeProvider';
 import { useToast } from '../../voice/ui';
@@ -12,17 +14,12 @@ import { Sheet } from '../../ui/Sheet';
 import { PillButton, useConfirm } from '../../ui/kit';
 import { copyText, haptic, Sym } from '../../ui/native';
 import { Avatar } from '../../ui/Avatar';
-import { deleteSheet, goneLine, mutedFromNotify, nameOf, notifyFromMuted, type OpenAsk } from '../../people/model.ts';
+import { deleteSheet, goneLine, nameOf, type OpenAsk } from '../../people/model.ts';
 import type { ReportReason } from '../../people/api.ts';
 import { REPORT_ATTACH_MAX } from '../../people/api.ts';
 import { reportBody } from '../../people/report.ts';
 import { acceptKeyChange, people, peopleSnapshot, usePeople } from '../../people/store.ts';
-import { useCloneLook } from '../../people/cloneApp.ts';
-import { TIER_KEY, tierLine } from '../../people/clone.ts';
 import { canEntrust, entrust } from '../../people/askBox.ts';
-import { TierSheet } from './cloneParts';
-import { ForgetMe } from './ForgetMe';
-import { ProfileAskRows, useAskCounts } from '../ask/ignoredScreen';
 import { TAKE_MODES, type TakeMode } from '../../people/contactMeta.ts';
 
 /** Unfinished things between me and this person (read from the local store once hand-off is connected; none before) */
@@ -85,13 +82,8 @@ export function ContactProfileScreen({ navigation, route }: { navigation: any; r
   const { t: tr } = useTranslation();
   const id: string = route.params?.id;
   const c = usePeople((s) => s.data.contacts.find((x) => x.account_id === id));
-  const look = useCloneLook();
-  const [tierOpen, setTierOpen] = useState(false);
-  const [modeOpen, setModeOpen] = useState(false);
-  const counts = useAskCounts(id);
   const confirm = useConfirm();
   const [remarkOpen, setRemarkOpen] = useState(false);
-  const [reportOpen, setReportOpen] = useState(false);
   const [toast, say] = useToast();
   const [delOpen, setDelOpen] = useState<null | { title: string; body: string; first?: string }>(null);
 
@@ -100,10 +92,7 @@ export function ContactProfileScreen({ navigation, route }: { navigation: any; r
     return <Page title="">{null}</Page>;
   }
   const name = nameOf(c);
-  const muted = mutedFromNotify(c.notify);
   const gone = c.reach === 'unreachable' || !!c.web?.gone;
-  // when they cannot receive my messages, clone, reminders and sending messages are useless: not shown
-  const tier = gone ? null : tierLine(c, look);
   const real = c.remark ? c.name || c.publicName : null;
 
   const block = async () => {
@@ -154,42 +143,10 @@ export function ContactProfileScreen({ navigation, route }: { navigation: any; r
         )}
 
         <Group>
-          <Row title={tr('contactProfile.remark')} value={c.remark || tr('contactProfile.none')} onPress={() => setRemarkOpen(true)} last={!counts.done && !counts.ignored} />
-          {/* finished things, ignored things (screens/ask/ignoredScreen.tsx): the row is not shown if there is nothing */}
-          <ProfileAskRows peer={c.account_id} navigation={navigation} />
+          <Row title={tr('contactProfile.remark')} value={c.remark || tr('contactProfile.none')} onPress={() => setRemarkOpen(true)} last />
         </Group>
 
-        {tier ? (
-          // which tier the clone uses with them: opening it is the same block as the pill under the name on the chat page, same colour; no row when the clone is not on
-          <Group>
-            <Row title={tr('contactChat.yourClone')} value={tr(tier.key)} valueColor={!tier.off && tier.key !== TIER_KEY.me ? t.greenText : undefined} onPress={() => setTierOpen(true)} last />
-          </Group>
-        ) : null}
-
-        {/* how work they send is let through: chosen on the first acceptance, can be changed here; 'not chosen yet' if never chosen */}
-        {c.web || c.webOnly || gone ? null : (
-          <View style={{ gap: 6 }}>
-            <Group>
-              <Row title={tr('contactProfile.takeMode')} value={c.takeMode ? tr(`ask.in.takeMode.${c.takeMode}`) : tr('contactProfile.takeModeNone')} onPress={() => setModeOpen(true)} last />
-            </Group>
-            <Text style={{ color: t.textSub, fontSize: 14, lineHeight: 19, paddingHorizontal: 18 }}>{tr('contactProfile.takeModeNote', { name })}</Text>
-          </View>
-        )}
-
-        {c.web || gone ? null : <View style={{ gap: 6 }}>
-          <Group>
-            <View style={styles.switchRow}>
-              <Text style={{ flex: 1, color: t.text, fontSize: 17, lineHeight: 22 }}>{tr('contactProfile.mute')}</Text>
-              <Switch value={muted} onValueChange={(v) => (haptic('pick'), people.setNotify(c.account_id, notifyFromMuted(v)))} accessibilityLabel={tr('contactProfile.mute')} />
-            </View>
-          </Group>
-          <Text style={{ color: t.textSub, fontSize: 14, lineHeight: 19, paddingHorizontal: 18 }}>{tr('contactProfile.muteNote', { name })}</Text>
-        </View>}
-
-        <ForgetMe peer={c.account_id} name={name} />
-
         <Group>
-          <Row title={tr('contactProfile.report')} onPress={() => setReportOpen(true)} chevron={false} />
           <Row title={tr('contactProfile.block')} danger onPress={block} chevron={false} />
           <Row title={tr('contactProfile.delete')} danger onPress={remove} chevron={false} last />
         </Group>
@@ -210,23 +167,7 @@ export function ContactProfileScreen({ navigation, route }: { navigation: any; r
           <PillButton label={tr('contactProfile.keep')} onPress={() => setDelOpen(null)} />
         </View>
       </Sheet>
-      <TierSheet c={c} visible={tierOpen} onDismiss={() => setTierOpen(false)} />
-      <TakeModeSheet visible={modeOpen} name={name} mode={c.takeMode} onPick={(m) => (haptic('pick'), void people.setTakeMode(c.account_id, m), setModeOpen(false))} onDismiss={() => setModeOpen(false)} />
       <RemarkSheet visible={remarkOpen} placeholder={c.name || c.publicName || c.email || ''} value={c.remark ?? ''} onDone={(v) => (people.setRemark(c.account_id, v), setRemarkOpen(false))} onDismiss={() => setRemarkOpen(false)} />
-      <ReportSheet
-        visible={reportOpen}
-        name={name}
-        accountId={c.account_id}
-        onDismiss={() => setReportOpen(false)}
-        onSent={(alsoBlock) => {
-          setReportOpen(false);
-          if (alsoBlock) {
-            people.block(c.account_id);
-            return navigation.popToTop();
-          }
-          say(tr('contactProfile.reportSent'));
-        }}
-      />
     </View>
   );
 }
@@ -260,7 +201,7 @@ export const REASONS: [ReportReason, string][] = [
 
 /** Report (section 6): five single-choice reasons (the last one shows a text box), attach the latest 10 messages (not ticked by default), block at the same time (not ticked by default); a reason must be chosen before 'Report' can be tapped */
 /** How work they send is let through: pick one of three, tapping switches on the spot */
-function TakeModeSheet({ visible, name, mode, onPick, onDismiss }: { visible: boolean; name: string; mode?: TakeMode; onPick: (m: TakeMode) => void; onDismiss: () => void }) {
+export function TakeModeSheet({ visible, name, mode, onPick, onDismiss }: { visible: boolean; name: string; mode?: TakeMode; onPick: (m: TakeMode) => void; onDismiss: () => void }) {
   const { t: tr } = useTranslation();
   return (
     <Sheet visible={visible} onDismiss={onDismiss} title={tr('contactProfile.takeModeTitle', { name })} body={tr('contactProfile.takeModeBody', { name })}>
@@ -273,7 +214,7 @@ function TakeModeSheet({ visible, name, mode, onPick, onDismiss }: { visible: bo
   );
 }
 
-function ReportSheet({ visible, name, accountId, onDismiss, onSent }: { visible: boolean; name: string; /** Which conversation (for a web user it is web:..., replaced by their account when written into a report) */ accountId: string; onDismiss: () => void; onSent: (alsoBlock: boolean) => void }) {
+export function ReportSheet({ visible, name, accountId, onDismiss, onSent }: { visible: boolean; name: string; /** Which conversation (for a web user it is web:..., replaced by their account when written into a report) */ accountId: string; onDismiss: () => void; onSent: (alsoBlock: boolean) => void }) {
   const t = useRaised(); // sheet background: in dark mode a white card, the input is one step lighter than the sheet, otherwise the edge is invisible
   const { t: tr } = useTranslation();
   const [reason, setReason] = useState<ReportReason | null>(null);

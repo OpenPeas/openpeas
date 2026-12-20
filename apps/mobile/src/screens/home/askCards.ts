@@ -5,10 +5,11 @@ import { coreSaid } from '../../people/ask/coreSaid.ts';
 import type { AskRec } from '../../people/ask/book.ts';
 import type { Draft, TakeInfo } from '../../people/ask/types.ts';
 import { checkFresh, summary } from '../ask/reviewModel.ts';
-import { dueLabel, restateOff } from '../../people/ask/view.ts';
+import { asMine, dueLabel } from '../../people/ask/view.ts';
 import { tierNow, type CloneLook } from '../../people/clone.ts';
 import type { ContactView } from '../../people/model.ts';
 import { isWeb } from '../../people/repo.ts';
+import { TO_CONTACTS } from '../../people/cloneCards.ts';
 
 type Tr = (key: string, opts?: Record<string, unknown>) => string;
 
@@ -144,7 +145,7 @@ export function askCard(r: AskRec, o: Omit<Inputs, 'asks' | 'drafts' | 'requests
   if (waiting.length && !ENDED.includes(f.state)) {
     const round = `q:${waiting.map((q) => q.question_id).join(',')}`;
     const esc = waiting.filter((q) => q.escalated);
-    if (esc.length) return card('escalated', { need: tr('home.ask.needReply'), gray: tr('home.ask.cloneAsked', { name, n: esc.length }), head: tr('home.ask.cloneAsks', { name }), lines: [esc[0].text, tr('home.ask.cloneCant')], go: tr('home.ask.goReply'), since: esc[0].escalated!.at_ms, round });
+    if (esc.length) return card('escalated', { need: tr('home.ask.needReply'), gray: tr('home.ask.cloneAsked', { name, n: esc.length }), head: tr('home.ask.cloneAsks', { name }), lines: r.self.askMe?.[esc[0].question_id] ? [asMine(esc[0], r.self).text] : [esc[0].text, tr('home.ask.cloneCant')], go: tr('home.ask.goReply'), since: esc[0].escalated!.at_ms, round });
     return card('asked', { need: tr('home.ask.needReply'), gray: tr('home.ask.humanAsked', { name, n: waiting.length }), head: tr('home.ask.humanAsks', { name }), lines: [waiting[0].text], go: tr('home.ask.goReply'), since: waiting[0].at_ms, round });
   }
 
@@ -175,12 +176,7 @@ export function askCard(r: AskRec, o: Omit<Inputs, 'asks' | 'drafts' | 'requests
       const why = f.giveup?.note;
       return card('declined', { need: tr('home.ask.needDecide'), gray: tr('ask.stopped', { name }), head: tr('ask.stopped', { name }), lines: [why ? tr('home.ask.said', { name, said: why }) : tr('home.ask.noReason', { name })], go: goSee, round: `giveup:${lastId(r, 'ask.giveup')}` });
     }
-    // the understanding restated by the other side's clone, which my clone checked and found not matching (self.ask.restate; if it matches no disturbance, only a mismatch shows this card)
-    // a new version of the requirements (later than this restatement) closes it; a new restatement recomputes it (the same judgement as the box at the top, view.ts restateOff)
-    const rs = r.self.restate;
-    if (rs && restateOff(r)) {
-      return card('mismatch', { need: tr('home.ask.needDecide'), gray: tr('home.ask.restateOff', { name }), head: tr('home.ask.restateHead', { name }), lines: rs.note ? [rs.note] : [], go: goSee, since: rs.at, round: `restate:${rs.event_id}` });
-    }
+    // the understanding their clone restated: my clone sets a real misunderstanding right with them itself, no card (2026-12-19)
     return null;
   }
 
@@ -340,7 +336,8 @@ export function mixAsks<R extends { since: number }>(rows: R[], asks: HomeAsk[])
 /** The kinds sent by others and waiting for me (home page shows new messages from others, all types, one card per person, closed once seen or replied).
  * The others (the clone wrote it and waits for me to send, asked me before handing off, done and waiting for me to deliver, not sure where to open...) are my own clone waiting for my tap and stay one card per thing.
  * An add-contact request also comes from others, but 'agree' is tapped on the card, so it stays a separate card (counted within one per person, at most three cards together) */
-export const FROM_THEM: ReadonlySet<HomeAsk['kind']> = new Set<HomeAsk['kind']>(['accept', 'answered', 'escalated', 'review', 'evidence', 'rework', 'declined', 'asked', 'workAnswered', 'visitorAsk', 'intro', 'buildMore']);
+// Not here: intros and questions the clone could not answer stay off the home page and are counted on Contacts instead (people/cloneCards.ts TO_CONTACTS)
+export const FROM_THEM: ReadonlySet<HomeAsk['kind']> = new Set<HomeAsk['kind']>(['accept', 'answered', 'escalated', 'review', 'evidence', 'rework', 'declined', 'asked', 'workAnswered', 'buildMore']);
 
 /** At most how many people the home page shows (if more, it says how many more, and tapping goes to contacts) */
 export const PEOPLE_MAX = 3;
@@ -386,7 +383,9 @@ export function personCards(people: readonly PersonIn[], theirs: readonly HomeAs
 
 /** What goes in the home page 'Needs you' and 'Handle later': one card per person for things from others (an add-contact request also counts as a person), newest on top, at most PEOPLE_MAX people,
  * and for the ones that do not fit it counts how many more items there are; my own side stays one card per thing. Ones tapped 'Later' go to 'Handle later' (add-contact requests do not) */
-export function splitHome(all: readonly HomeAsk[], said: readonly PersonIn[], seenAt: (peer: string) => number, isLater: (c: HomeAsk) => boolean, tr: Tr): { now: HomeAsk[]; later: HomeAsk[]; more: { items: number; people: number } } {
+export function splitHome(given: readonly HomeAsk[], said: readonly PersonIn[], seenAt: (peer: string) => number, isLater: (c: HomeAsk) => boolean, tr: Tr): { now: HomeAsk[]; later: HomeAsk[]; more: { items: number; people: number } } {
+  // What others said to my clone (intros, questions it could not answer) stays off the home page and out of 'Handle later': it is counted on Contacts
+  const all = given.filter((c) => !TO_CONTACTS.has(c.kind));
   const persons = [...personCards(said, all.filter((c) => FROM_THEM.has(c.kind)), seenAt, tr), ...all.filter((c) => c.kind === 'contact').map((c) => ({ ...c, count: 1 }))].sort((a, b) => b.since - a.since);
   const shown = persons.filter((c) => c.kind === 'contact' || !isLater(c));
   const rest = shown.slice(PEOPLE_MAX);

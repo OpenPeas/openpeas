@@ -105,12 +105,11 @@ test('sorted into the same list as the window cards: by time, newest on top', ()
   assert.deepEqual(mixed.map((x) => ('ask' in x ? x.ask.kind : (x as any).id)), ['w', 'review', 'v']);
 });
 
-test('the other side"s clone restated it wrongly: the card only shows if my clone checked it and it does not match (no disturbance if it matches)', () => {
+test('the other side"s clone restated it wrongly: no card either way, my clone sets it right with them itself (2026-12-19)', () => {
   const evs = [brief(), accept()];
   assert.equal(kind(rec(evs, { restate: { event_id: 'm_x', verdict: 'match', at: 2500 } })), null);
-  const c = askCard(rec(evs, { restate: { event_id: 'm_x', verdict: 'mismatch', note: 'missed the file name with date', at: 2500 } }), o)!;
-  assert.equal(c.kind, 'mismatch');
-  assert.deepEqual(c.lines, ['missed the file name with date']);
+  assert.equal(kind(rec(evs, { restate: { event_id: 'm_x', verdict: 'mismatch', note: 'missed the file name with date', told: true, at: 2500 } })), null);
+  assert.equal(kind(rec(evs, { restate: { event_id: 'm_x', verdict: 'mismatch', at: 2500 } })), null, 'an old record from before this change does not hang on the home page either');
 });
 
 test('given the row of the box at the top of the chat (askRow): when it needs me the button text follows it, grey text uses the home page"s own (does not say "waiting for your review" again); no card if it did not turn orange', () => {
@@ -137,14 +136,6 @@ test('sent-back point 7: sent back or asked to check, the computer has not caugh
   assert.equal(kind(rec(back, { take: { step: 'working', at: 3500 } }, false)), 'rework');
   // the computer caught up (later than the review): it is fixing, not waiting for me
   assert.equal(kind(rec(back, { take: { step: 'reworking', at: 4500 } }, false)), null);
-});
-
-test('sent-back point 9: "understood differently" closes when a new version of the requirements appears; a new restatement recomputes it', () => {
-  const evs = [brief(), accept()];
-  assert.equal(kind(rec(evs, { restate: { event_id: 'e1', verdict: 'mismatch', at: 2500 } })), 'mismatch');
-  const revised = [...evs, review(3000, { type: 'ask.revise', by: 'human', items: ITEMS, changes: [{ item_id: 'it_1', from: 'a', to: 'b' }] })];
-  assert.equal(kind(rec(revised, { restate: { event_id: 'e1', verdict: 'mismatch', at: 2500 } })), null, 'the requirements changed, the old restatement is void');
-  assert.equal(kind(rec(revised, { restate: { event_id: 'e2', verdict: 'mismatch', at: 3500 } })), 'mismatch', 'the new restatement still does not match');
 });
 
 test('also: waiting for me to deliver, if the computer brought no comparison result do not write "all done"', () => {
@@ -271,4 +262,12 @@ test('a person tapped "Later" goes to "Handle later", and if they say something 
   const later = (c: HomeAsk) => c.id === first.id && c.round === first.round;
   assert.equal(splitHome([], said, none, later, tr).later.length, 1);
   assert.equal(splitHome([], [{ peer: 'li', unread: 2, text: 'hello?', at: 150 }], none, later, tr).now.length, 1);
+});
+
+test('intros and questions the clone could not answer stay off home and out of Handle later (counted on Contacts); follow-ups, drafts to approve and handed-off tasks stay', () => {
+  const all = [ask('intro', 'kevin', 300), ask('visitorAsk', 'yu', 250), ask('fillIn', 'self', 200), ask('quote', 'zhou', 150), ask('accept', 'zhou', 100)];
+  const r = splitHome(all, [], none, () => true, tr);
+  const now = splitHome(all, [], none, never, tr).now;
+  assert.deepEqual(now.map((c) => c.kind).sort(), ['accept', 'fillIn', 'quote']);
+  assert.ok(!r.later.some((c) => c.kind === 'intro' || c.kind === 'visitorAsk'));
 });

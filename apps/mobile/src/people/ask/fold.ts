@@ -65,7 +65,7 @@ export type Question = {
   event_id: string;
   /** Forwarded to the person himself (my clone could not answer) */
   escalated?: { at_ms: number; who: Role };
-  answer?: { text: string; by: string; who: Role; at_ms: number; sources?: { name: string; part?: string }[]; event_id: string };
+  answer?: { text: string; by: string; who: Role; at_ms: number; sources?: { name: string; part?: string }[]; /** My clone's own call, not straight from the brief: I can change it */ tentative?: boolean; event_id: string };
 };
 
 export type Folded = {
@@ -241,7 +241,7 @@ function take(f: Folded, e: AskEvent, b: Record<string, any>, t: string, who: Ro
         f.open_questions = f.open_questions.filter((q) => q !== b.question_id);
         const q = f.questions.find((x) => x.question_id === b.question_id);
         if (q && t === 'ask.escalate') q.escalated = { at_ms: e.server_ms, who };
-        if (q && t === 'ask.answer') q.answer = { text: str(b.text) ?? '', by: str(b.by) ?? 'human', who, at_ms: e.server_ms, ...(Array.isArray(b.sources) ? { sources: b.sources } : {}), event_id: e.msg_id };
+        if (q && t === 'ask.answer') q.answer = { text: str(b.text) ?? '', by: str(b.by) ?? 'human', who, at_ms: e.server_ms, ...(Array.isArray(b.sources) ? { sources: b.sources } : {}), ...(b.tentative === true ? { tentative: true } : {}), event_id: e.msg_id };
       }
       if (t === 'ask.ack') f.ack = { ...(str(b.restated) ? { restated: b.restated } : {}), at_ms: e.server_ms, by: str(b.by) ?? 'clone', event_id: e.msg_id };
       if (s === 'sent') f.state = 'clarifying';

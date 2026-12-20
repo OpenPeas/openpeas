@@ -669,7 +669,12 @@ fn by_itself<A: Api, P: Phones>(n: &mut Node<A, P>, env: &Env, now: i64) {
             eprintln!("clone: {e}");
         }
     }
-    match learn::card(n.db(), m, midnight(now, (env.tz_minutes)()), now) {
+    match learn::card(
+        n.db(),
+        words::owner(n.db()),
+        midnight(now, (env.tz_minutes)()),
+        now,
+    ) {
         Ok(Some(c)) => {
             let mut p = json!({
                 "type": "self.notice", "kind": "clone_questions", "title": c["title"], "line": c["line"],
@@ -1957,7 +1962,10 @@ where
         let p = Profile::load(n.db());
         let now_said: Vec<&Message> = d.lines.iter().collect();
         let lang = words::this_time(n.db(), &d.peer, &now_said);
-        let own = words::mine(n.db());
+        // What I read of it (a question for me, what is missing, what to pass on) is in my
+        // phone's language, where I read it, else the Mac's (2026-12-19: the Mac in English wrote
+        // the day's card in English to a phone in Chinese).
+        let own = words::owner(n.db());
         let who = owner(n.db());
         let name = name_of(n.db(), &d.peer);
         // The day's numbers: theirs, everyone's; a web visitor's the server counted already.

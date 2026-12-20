@@ -951,3 +951,136 @@ fn s05d_words_instead_of_an_option_go_in_at_once() {
     let _ = take(&mut w, "s1", T0 + 5_010);
     assert!(w.core.next("s1", "i1", T0 + 5_020).unwrap().is_none());
 }
+
+// ------------------------------------------------------------------ a question, once answered
+
+/// The window asks two questions at once (AskUserQuestion's hook).
+fn two_questions(w: &mut World, window: &str, card: &str, now: u64) {
+    w.core
+        .card(
+            CardRequest {
+                window: window.into(),
+                instance: "i1".into(),
+                card_id: card.into(),
+                tool: "AskUserQuestion".into(),
+                input: json!({"questions": [
+                    {"question": "How is land handed out?", "header": "Land",
+                     "options": [{"label": "Auction"}, {"label": "First come"}], "multiSelect": false},
+                    {"question": "What do visitors look at?", "header": "Visitors",
+                     "options": [{"label": "Reviews"}, {"label": "Looks"}, {"label": "Price"}], "multiSelect": true}]}),
+                suggestions: None,
+                permission_mode: Some("default".into()),
+                agent: None,
+                must_ask: false,
+            },
+            now,
+        )
+        .unwrap();
+}
+
+/// What the conversation keeps: `(who, words)`, in the order the pages place them (by time).
+fn said(w: &World, task: &str) -> Vec<(String, String)> {
+    let mut ms = w.core.task_detail(task).messages.unwrap_or_default();
+    ms.retain(|m| m.who != pocketpane_protocol::sync::Who::Note);
+    ms.sort_by(|a, b| {
+        let at = |m: &pocketpane_protocol::sync::Message| m.sent_at.clone().unwrap_or(m.at.clone());
+        at(a).cmp(&at(b))
+    });
+    ms.into_iter()
+        .map(|m| {
+            let who = serde_json::to_value(m.who).unwrap();
+            (who.as_str().unwrap_or("?").to_string(), m.text)
+        })
+        .collect()
+}
+
+fn pair(asked: &str, answered: &str) -> Vec<(String, String)> {
+    vec![
+        ("claude".to_string(), asked.to_string()),
+        ("you".to_string(), answered.to_string()),
+    ]
+}
+
+/// Regression: four questions
+/// answered on the phone, picks and own words, left nothing in the conversation. Now what Claude
+/// asked and what was answered stay, numbered alike, each once.
+#[test]
+fn q1_several_questions_answered_on_the_phone_stay_in_the_conversation() {
+    let mut w = world();
+    let t = window(&mut w, "s1");
+    w.turn("s1", T0 + 1);
+    two_questions(&mut w, "s1", "q2", T0 + 100);
+    let choice = format!("parts:{}", json!(["text:Set price, first come", "o2,o3"]));
+    w.send(
+        json!({"type": "card.answer", "card_id": "q2", "choice": choice}),
+        T0 + 60_000,
+    );
+    assert_eq!(
+        said(&w, &t),
+        pair(
+            "1. How is land handed out?\n2. What do visitors look at?",
+            "1. Set price, first come\n2. Looks, Price"
+        )
+    );
+    assert_eq!(
+        yous(&w, &t),
+        one("1. Set price, first come\n2. Looks, Price")
+    );
+}
+
+/// One question, an option picked: the question and the option's words.
+#[test]
+fn q2_one_question_picked_on_the_phone() {
+    let mut w = world();
+    let t = window(&mut w, "s1");
+    w.turn("s1", T0 + 1);
+    question(&mut w, "s1", "q1", T0 + 100);
+    w.send(
+        json!({"type": "card.answer", "card_id": "q1", "choice": "o1"}),
+        T0 + 9_000,
+    );
+    assert_eq!(
+        said(&w, &t),
+        pair("Which home-page guide?", "one sentence, one button")
+    );
+}
+
+/// One question, own words typed: the question, then the words once (as before, the words alone).
+#[test]
+fn q3_one_question_typed_on_the_phone() {
+    let mut w = world();
+    let t = window(&mut w, "s1");
+    w.turn("s1", T0 + 1);
+    question(&mut w, "s1", "q1", T0 + 100);
+    w.send(
+        json!({"type": "card.answer", "card_id": "q1", "choice": format!("text:{WORDS}")}),
+        T0 + 9_000,
+    );
+    assert_eq!(said(&w, &t), pair("Which home-page guide?", WORDS));
+}
+
+/// Answered on the Mac: the same two lines.
+#[test]
+fn q4_answered_on_the_mac() {
+    let mut w = world();
+    let t = window(&mut w, "s1");
+    w.turn("s1", T0 + 1);
+    question(&mut w, "s1", "q1", T0 + 100);
+    assert!(w.core.ui_answer("q1", "o2", None, T0 + 9_000));
+    assert_eq!(said(&w, &t), pair("Which home-page guide?", "as it is now"));
+}
+
+/// Answered somewhere else first: a second answer adds nothing.
+#[test]
+fn q5_a_second_answer_adds_nothing() {
+    let mut w = world();
+    let t = window(&mut w, "s1");
+    w.turn("s1", T0 + 1);
+    question(&mut w, "s1", "q1", T0 + 100);
+    assert!(w.core.ui_answer("q1", "o2", None, T0 + 9_000));
+    w.send(
+        json!({"type": "card.answer", "card_id": "q1", "choice": "o1"}),
+        T0 + 9_500,
+    );
+    assert_eq!(said(&w, &t), pair("Which home-page guide?", "as it is now"));
+}

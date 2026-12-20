@@ -71,6 +71,10 @@ export function useInCtx(r: AskRec | undefined): InCtx | null {
   }, [r, contact, look, sv, now, tr, pcRev, tick]);
 }
 
+/** Tapped "Can't do it, stop" on the answer page: the item page opens that sheet once it is shown */
+let giveupNext: string | null = null;
+export const giveupOnOpen = (id: string) => void (giveupNext = id);
+
 /** Route askIncoming / askDelivered: { id } */
 export function IncomingScreen({ route, navigation }: { route: { params?: { id?: string } }; navigation: Nav }) {
   const r = useAsk(route.params?.id);
@@ -124,6 +128,12 @@ function Taker({ r, navigation }: { r: AskRec; navigation: Nav }) {
     if (x === 'decline' || x === 'giveup') openedAt.current = { version: f.version, state: f.state };
     setSheetRaw(x);
   };
+  useEffect(() => {
+    if (giveupNext !== id) return;
+    giveupNext = null;
+    if (v.menu.includes('giveup')) setSheet('giveup');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const changedSince = (): string | null => {
     const o = openedAt.current;
     const now = askBook()?.asks.get(id)?.f ?? f;

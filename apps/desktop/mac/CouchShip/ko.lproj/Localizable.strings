@@ -1886,8 +1886,17 @@
 "p.contacts.serverOldBody" = "업데이트되면 여기서 사람을 추가하고 이야기할 수 있어요.";
 "p.contacts.updateTitle" = "연락처를 쓰려면 OpenPeas를 업데이트하세요";
 "p.contacts.noCode" = "코드를 아직 못 받았어요. 연결되면 다시 보세요";
+"p.contacts.pin" = "고정";
+"p.contacts.unpin" = "고정 해제";
+"p.contacts.deleteChat" = "삭제";
+"p.contacts.deleteChatSure" = "삭제 확인";
 "p.newFriends.title" = "새 친구";
 "p.newFriends.none" = "새 요청이 없어요";
+"p.contactChat.whoClone" = "분신이 대신 응대하는 중";
+"p.contactChat.whoWork" = "분신이 응대하고 일도 바로 하는 중";
+"p.contactChat.whoMe" = "지금은 직접 답장";
+"p.contactChat.whoOff" = "분신 오프라인";
+"p.contactChat.whoChange" = "변경";
 "p.contactChat.today %@" = "오늘 %@";
 "p.contactChat.yesterday %@" = "어제 %@";
 "p.contactChat.onDate %@ %@ %@" = "%1$@월 %2$@일 %3$@";
@@ -3015,6 +3024,8 @@
 "p.home.ask.moreTitle %@" = "%@ 님이 분신에게 하나 더 만들어 달래요";
 "p.home.ask.needLook" = "입력 필요 · 보기";
 "p.home.ask.cloneStuck %@" = "%@ 님이 물었는데 분신이 답을 몰라요";
+"p.home.ask.moreFrom %@" = "%@개 더";
+"p.home.ask.moreNew %@" = "새 메시지 %@개 더";
 "p.home.ask.cloneSaidWait %@" = "분신이 %@님에게 물어보고 답하겠다고 했어요";
 "p.home.ask.foundYou %@ %@" = "%1$@ 님이 찾아요: %2$@";
 "p.home.ask.draftFor %@" = "분신이 %@ 님에게 보낼 말을 썼어요";
@@ -3064,6 +3075,8 @@
 "p.tp.clone.tierMeNote %@" = "분신은 말하지 않아요. %@ 님의 말과 맡긴 일은 모두 직접 처리해요.";
 "p.tp.clone.tierReceiveNote %@" = "분신이 먼저 %@ 님과 이야기하며 자세히 물어봐요. 맡을지는 직접 정해요.";
 "p.tp.clone.tierWorkNote %@" = "%@ 님이 맡긴 일은 오는 대로 시작하고 끝나면 바로 전달해요. 누를 필요가 없어요.";
+"p.mac.deleteChatTitle %@" = "%@님과의 채팅을 삭제할까요?";
+"p.mac.deleteChatBody %@" = "이 컴퓨터에서 메시지가 지워져요. %@님은 연락처로 남고, 둘 중 누가 다시 말하면 이 줄이 돌아와요.";
 "p.mac.loadOlder" = "이전 대화 보기";
 "p.mac.wakeBody" = "누가 나를 찾으면 분신이 먼저 맞이해요.";
 "p.mac.wake" = "깨우기";

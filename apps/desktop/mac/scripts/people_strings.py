@@ -73,6 +73,9 @@ for sec, full in WANT:
         ARGS[full] = order
 
 EXTRA = [
+    # Right-click a contact row, "Delete chat": the confirm card (the phone's swipe-left Delete)
+    ("p.mac.deleteChatTitle %@", "Delete your chat with %@?", "删除和%@的聊天？", "%@さんとのチャットを削除しますか？", "%@님과의 채팅을 삭제할까요?", "Supprimer la discussion avec %@ ?", "¿Eliminar el chat con %@?"),  # zh-ok: translation table row
+    ("p.mac.deleteChatBody %@", "The messages are cleared from this computer. %@ stays your contact, and this row comes back when either of you writes.", "聊天记录会从这台电脑上清掉。%@还是你的联系人，你们谁再说话，这一行就回来。", "このパソコンからメッセージが消えます。%@さんは連絡先のままで、どちらかが話すとこの行は戻ります。", "이 컴퓨터에서 메시지가 지워져요. %@님은 연락처로 남고, 둘 중 누가 다시 말하면 이 줄이 돌아와요.", "Les messages sont effacés de cet ordinateur. %@ reste votre contact, et cette ligne revient dès que l’un de vous écrit.", "Los mensajes se borran de esta computadora. %@ sigue siendo tu contacto y esta fila vuelve cuando alguno de los dos escriba."),  # zh-ok: translation table row
     ("p.mac.loadOlder", "Show earlier", "看更早的", "もっと前を見る", "이전 대화 보기", "Voir plus ancien", "Ver anteriores"),  # zh-ok: translation table row
     ("p.mac.wakeBody", "When someone looks for you, it greets them first.", "有人找你时，它先替你招呼。", "誰かがあなたを訪ねてきたら、まず分身が応対します。", "누가 나를 찾으면 분신이 먼저 맞이해요.", "Quand quelqu’un vous cherche, il l’accueille d’abord.", "Cuando alguien te busca, te recibe primero."),  # zh-ok: translation table row
     ("p.mac.wake", "Wake", "唤醒", "起こす", "깨우기", "Réveiller", "Despertar"),  # zh-ok: translation table row

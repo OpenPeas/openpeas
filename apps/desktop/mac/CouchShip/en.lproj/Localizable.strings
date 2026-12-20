@@ -1886,8 +1886,17 @@
 "p.contacts.serverOldBody" = "Once it’s updated, you can add people and talk with them here.";
 "p.contacts.updateTitle" = "Update OpenPeas to use contacts";
 "p.contacts.noCode" = "Your code isn’t here yet. Check again when you’re online.";
+"p.contacts.pin" = "Pin";
+"p.contacts.unpin" = "Unpin";
+"p.contacts.deleteChat" = "Delete";
+"p.contacts.deleteChatSure" = "Confirm";
 "p.newFriends.title" = "New friends";
 "p.newFriends.none" = "No new requests";
+"p.contactChat.whoClone" = "Your clone is replying for you";
+"p.contactChat.whoWork" = "Your clone is replying and doing the work";
+"p.contactChat.whoMe" = "You’re replying yourself";
+"p.contactChat.whoOff" = "Your clone is offline";
+"p.contactChat.whoChange" = "Change";
 "p.contactChat.today %@" = "Today %@";
 "p.contactChat.yesterday %@" = "Yesterday %@";
 "p.contactChat.onDate %@ %@ %@" = "%1$@/%2$@ %3$@";
@@ -3015,6 +3024,8 @@
 "p.home.ask.moreTitle %@" = "%@ wants your clone to make one more";
 "p.home.ask.needLook" = "Needs input · take a look";
 "p.home.ask.cloneStuck %@" = "%@ asked something your clone couldn’t answer";
+"p.home.ask.moreFrom %@" = "%@ more";
+"p.home.ask.moreNew %@" = "%@ more new messages";
 "p.home.ask.cloneSaidWait %@" = "Your clone told %@ it would check with you first";
 "p.home.ask.foundYou %@ %@" = "From %1$@: %2$@";
 "p.home.ask.draftFor %@" = "Your clone has a draft for %@";
@@ -3064,6 +3075,8 @@
 "p.tp.clone.tierMeNote %@" = "Your clone stays quiet. Everything from %@ waits for you.";
 "p.tp.clone.tierReceiveNote %@" = "Your clone chats with %@ and gets the details. You decide what to accept.";
 "p.tp.clone.tierWorkNote %@" = "Requests from %@ start right away and go straight back when done.";
+"p.mac.deleteChatTitle %@" = "Delete your chat with %@?";
+"p.mac.deleteChatBody %@" = "The messages are cleared from this computer. %@ stays your contact, and this row comes back when either of you writes.";
 "p.mac.loadOlder" = "Show earlier";
 "p.mac.wakeBody" = "When someone looks for you, it greets them first.";
 "p.mac.wake" = "Wake";

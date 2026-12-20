@@ -163,8 +163,8 @@ test('what I handed off: the box at the top and the home card agree across all s
       assert.notEqual(card.kind, 'other', `${what}: recognised which kind`);
     }
   }
-  // the key ones: delivered and waiting for review, restatement mismatch, asked me directly, not accepted show a card; a clone delivery not seen, after a new version, and after tapping 'Got it' show none
-  const want = ['other side delivered:delivered:review', 'the other side clone restatement mismatch:sent:mismatch', 'other side asks me directly:working:asked', 'the other side clone asks, my clone cannot answer:working:escalated', 'other side did not accept:declined:declined', 'the other side clone delivered directly, they have not looked:delivered:-', 'restatement mismatch, later a new version:sent:-', 'other side did not accept, I tapped got it:declined:-', 'I accepted:accepted:-'];
+  // the key ones: delivered and waiting for review, asked me directly, not accepted show a card; a clone delivery not seen, after a new version, and after tapping 'Got it' show none
+  const want = ['other side delivered:delivered:review', 'the other side clone restatement mismatch:sent:-', 'other side asks me directly:working:asked', 'the other side clone asks, my clone cannot answer:working:escalated', 'other side did not accept:declined:declined', 'the other side clone delivered directly, they have not looked:delivered:-', 'restatement mismatch, later a new version:sent:-', 'other side did not accept, I tapped got it:declined:-', 'I accepted:accepted:-'];
   for (const w of want) assert.ok(seen.includes(w), `${w}(actual: ${seen.join('; ')})`);
 });
 

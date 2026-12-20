@@ -1676,19 +1676,66 @@ fn words_of(c: &Card, choice: &str) -> String {
     if c.kind != CardKind::Question {
         return choice.to_string();
     }
-    let one = |options: &[QuestionOption], x: &str| -> String {
-        if let Some(own) = x.strip_prefix("text:") {
-            return own.trim().to_string();
-        }
-        let label = |id: &str| options.iter().find(|o| o.id == id).map(|o| o.label.clone());
-        let picks: Option<Vec<String>> = x.split(',').map(|id| label(id.trim())).collect();
-        picks.map_or_else(|| x.to_string(), |p| p.join(", "))
-    };
     if let (Some(parts), Some(answers)) = (&c.questions, question_parts(choice)) {
-        let each = parts.iter().zip(&answers).map(|(p, a)| one(&p.options, a));
+        let each = parts
+            .iter()
+            .zip(&answers)
+            .map(|(p, a)| part_words(&p.options, a));
         return each.collect::<Vec<_>>().join("; ");
     }
-    one(c.options.as_deref().unwrap_or_default(), choice)
+    part_words(c.options.as_deref().unwrap_or_default(), choice)
+}
+
+/// One question's answer in words: the picked options' labels, or one's own words.
+fn part_words(options: &[QuestionOption], x: &str) -> String {
+    if let Some(own) = x.strip_prefix("text:") {
+        return own.trim().to_string();
+    }
+    let label = |id: &str| options.iter().find(|o| o.id == id).map(|o| o.label.clone());
+    let picks: Option<Vec<String>> = x.split(',').map(|id| label(id.trim())).collect();
+    picks.map_or_else(|| x.to_string(), |p| p.join(", "))
+}
+
+/// A question card answered, as the conversation keeps it: what Claude asked, then what the
+/// person answered, several questions numbered alike (2026-12-19: once answered, a question
+/// left nothing in the conversation, only a blank between the person's words and "Running").
+/// Only the window's own questions (AskUserQuestion): CouchShip's own cards ("Window asks you",
+/// a proposal, "Do it back on the computer") say their answer to the window as words, which the
+/// conversation keeps as it always did.
+fn question_record(c: &Card, choice: &str) -> Option<(String, String)> {
+    if c.kind != CardKind::Question
+        || c.closing == Some(true)
+        || c.proposal.is_some()
+        || c.at_computer.is_some()
+    {
+        return None;
+    }
+    let numbered = |lines: Vec<String>| {
+        lines
+            .iter()
+            .enumerate()
+            .map(|(i, l)| format!("{}. {}", i + 1, l.trim()))
+            .collect::<Vec<_>>()
+            .join("\n")
+    };
+    let (asked, answered) = match (&c.questions, question_parts(choice)) {
+        (Some(parts), Some(answers)) if parts.len() > 1 => (
+            numbered(parts.iter().map(|p| p.question.clone()).collect()),
+            numbered(
+                parts
+                    .iter()
+                    .zip(&answers)
+                    .map(|(p, a)| part_words(&p.options, a))
+                    .collect(),
+            ),
+        ),
+        _ => (
+            c.question.clone().unwrap_or_default(),
+            part_words(c.options.as_deref().unwrap_or_default(), choice),
+        ),
+    };
+    let (asked, answered) = (asked.trim().to_string(), answered.trim().to_string());
+    (!answered.is_empty()).then_some((asked, answered))
 }
 
 /// What the work log is written from ([`Engine::worklog_between`]): gathered once, written as
@@ -6152,6 +6199,52 @@ impl Engine {
         via: Via,
         now: Ms,
     ) {
+        // A question: what it asked and what was answered, picked or typed alike.
+        let asked = self
+            .ledger
+            .cards()
+            .iter()
+            .find(|c| c.card.id == card_id)
+            .and_then(|c| Some((c.card.clone(), question_record(&c.card, choice)?)));
+        if let Some((card, (question, answer))) = asked {
+            let sent_at = self.sent_at_of.remove(msg_id).map(iso);
+            let at = iso(now);
+            self.said_back.insert((card.task_id.clone(), at.clone()));
+            // Said to the window as words (a window told to stop first): the same answer.
+            self.typed_cards.insert(card_id.to_string());
+            let d = self.detail_mut(&card.task_id);
+            let ms = opt(&mut d.messages);
+            if !question.is_empty() {
+                ms.push(Message {
+                    who: Who::Claude,
+                    via: None,
+                    input: None,
+                    text: question,
+                    attachments: None,
+                    images: None,
+                    mid: Some(true),
+                    sent_at: None,
+                    file: None,
+                    note: None,
+                    // Where it was asked, before the answer whatever the phone's clock says.
+                    at: card.since.clone(),
+                });
+            }
+            ms.push(Message {
+                who: Who::You,
+                via: Some(via),
+                input: None,
+                text: answer,
+                attachments: None,
+                images: None,
+                mid: None,
+                sent_at,
+                file: None,
+                note: None,
+                at,
+            });
+            return;
+        }
         let words = choice
             .strip_prefix("text:")
             .or(reason)

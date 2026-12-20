@@ -1886,8 +1886,17 @@
 "p.contacts.serverOldBody" = "更新以后这里就能加人、和人说话。";
 "p.contacts.updateTitle" = "更新 OpenPeas 以后才能用联系人";
 "p.contacts.noCode" = "码还没拿到，联网后再看";
+"p.contacts.pin" = "置顶";
+"p.contacts.unpin" = "取消置顶";
+"p.contacts.deleteChat" = "删除";
+"p.contacts.deleteChatSure" = "确认删除";
 "p.newFriends.title" = "新的朋友";
 "p.newFriends.none" = "没有新的请求";
+"p.contactChat.whoClone" = "你的分身在替你接待";
+"p.contactChat.whoWork" = "你的分身在替你接待并直接干活";
+"p.contactChat.whoMe" = "现在由你自己回";
+"p.contactChat.whoOff" = "你的分身离线";
+"p.contactChat.whoChange" = "换";
 "p.contactChat.today %@" = "今天 %@";
 "p.contactChat.yesterday %@" = "昨天 %@";
 "p.contactChat.onDate %@ %@ %@" = "%1$@月%2$@日 %3$@";
@@ -3015,6 +3024,8 @@
 "p.home.ask.moreTitle %@" = "%@想让你的分身再做一个";
 "p.home.ask.needLook" = "需要你 · 看一眼";
 "p.home.ask.cloneStuck %@" = "%@问的，你的分身答不上";
+"p.home.ask.moreFrom %@" = "还有 %@ 条";
+"p.home.ask.moreNew %@" = "还有 %@ 条新消息";
 "p.home.ask.cloneSaidWait %@" = "你的分身跟%@说了，问过你再回";
 "p.home.ask.foundYou %@ %@" = "%1$@找你：%2$@";
 "p.home.ask.draftFor %@" = "你的分身拟了一句给%@";
@@ -3064,6 +3075,8 @@
 "p.tp.clone.tierMeNote %@" = "分身不开口。%@说的话、派来的事，都等你自己点。";
 "p.tp.clone.tierReceiveNote %@" = "分身先陪%@聊、把事问清楚；接不接，还是等你点。";
 "p.tp.clone.tierWorkNote %@" = "%@派来的事一到就开工，做完直接交给他，不用你点。";
+"p.mac.deleteChatTitle %@" = "删除和%@的聊天？";
+"p.mac.deleteChatBody %@" = "聊天记录会从这台电脑上清掉。%@还是你的联系人，你们谁再说话，这一行就回来。";
 "p.mac.loadOlder" = "看更早的";
 "p.mac.wakeBody" = "有人找你时，它先替你招呼。";
 "p.mac.wake" = "唤醒";

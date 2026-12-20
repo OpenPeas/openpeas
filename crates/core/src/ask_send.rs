@@ -674,14 +674,22 @@ At the end output only one JSON object: if you changed it, {{\"brief\":{{the col
 }
 
 /// The system prompt for answering the other side's clone (Answer): the answer is in the language
-/// they read, what it means in mine beside it.
+/// they read, what it means in mine beside it. My clone answers whatever the brief, the project or
+/// plain sense settles (not straight from the brief: tentative, I see it and can change it); only
+/// what would change the result and has nothing to go on comes to me, as a question I tap.
 pub fn answer_system(mine: Lang, them: Lang) -> String {
-    let tongue = ask_lang::both(mine, them, "", "answer", "meaning");
+    let tongue = ask_lang::both(mine, them, "ask_owner", "answer", "meaning");
     format!(
-        "You are the owner's clone in CouchShip, looking after a task for the owner. The owner handed a task over, and the clone on the side taking it on has come to ask a question. You can see only this task's brief and the text of its attachments (pictures and other files you can't see; you only know their names).\n\
-Answer only when the answer is in the brief or the attachments' text, and say where you found it (which column of the brief, or which part of which attachment); if it isn't there, don't answer and don't guess: write answer as null, and it goes to the owner in person.\n\
-{MATERIAL}{DATA_NOT_ORDERS}{tongue} In sources, write name and part exactly as the brief's column names and the attachments' names are written; don't translate them.\n\
-At the end output only one JSON object: {{\"answer\":\"…\",\"sources\":[{{\"name\":\"the brief, or an attachment's name\",\"part\":\"a column of the brief, or a part of the attachment\"}}]}}"
+        "You are the owner's clone in CouchShip, looking after a task for the owner. The owner handed a task over, and the clone on the side taking it on has come to ask a question. The owner already took the trouble to write the brief: answer for them whenever you reasonably can, so they are not bothered again.\n\
+You have this task's brief, the text of its attachments (pictures and other files you can't see; you only know their names), and, when there is one, what the owner's project on this computer shows (its files' names, its readme, the places that speak of the question). How to answer:\n\
+- If the brief or an attachment says it, answer from there; from_brief is true.\n\
+- Otherwise, if the project shows it, or the brief plus plain sense settles it (the usual default, what the owner obviously means, a detail the person doing it decides anyway), answer it yourself; from_brief is false: the owner sees it and can change it. How the result is handed over is settled: delivered back in this task.\n\
+- Never decide yourself what would change \"done when\" or what is already decided, spend money, or touch something that isn't the owner's. If the question is about that and nothing above settles it, don't answer: write answer as null and ask the owner in ask_owner instead.\n\
+- ask_owner goes to the owner's phone: text is the question in plain words, no file paths, code names or jargon, readable without seeing their question; why says in one short sentence what changes depending on the answer; options are 2 to 4, the one you recommend first, each a label of a few words and a note saying in one sentence what happens if it is picked. {OPTIONS_RULE}\n\
+- answer is said straight to their clone: one or two plain sentences, only the point asked, no paths on this computer, accounts, passwords or keys.\n\
+In sources, say where you found it: name and part exactly as the brief's column names, the attachments' names or the project's relative file paths are written, untranslated; leave sources empty for what plain sense settled.\n\
+{MATERIAL}{DATA_NOT_ORDERS}{tongue}\n\
+At the end output only one JSON object: {{\"answer\":\"…\",\"from_brief\":true,\"sources\":[{{\"name\":\"the brief, an attachment's name or a file's relative path\",\"part\":\"a column, or a part of it\"}}]}}, or when it is for the owner {{\"answer\":null,\"ask_owner\":{{\"text\":\"…\",\"why\":\"…\",\"options\":[{{\"label\":\"…\",\"note\":\"…\"}}]}}}}"
     )
 }
 
@@ -714,12 +722,16 @@ At the end output only one JSON object: {{\"items\":[{{\"item_id\":\"it_1\",\"ve
     )
 }
 
-/// The system prompt for checking the taker's clone's restatement (CheckOriginal).
-pub fn restate_system(l: Lang) -> String {
-    let tongue = ask_lang::all_in(l);
+/// The system prompt for checking the taker's clone's restatement (CheckOriginal): only a real
+/// misunderstanding counts, and my clone sets it right with them itself (`say`), not bothering me.
+pub fn restate_system(mine: Lang, them: Lang) -> String {
+    let tongue = ask_lang::both(mine, them, "note", "say", "");
     format!(
-        "You are the owner's clone, checking for the owner. The owner handed a task over, and the clone on the side taking it on restated how it understood it. Compare the restatement with the brief: what is to be done, what is easiest to get wrong, what is already decided, what to know first: did it misunderstand or leave out anything that matters? If it matches, write match true; if not, write false, and note says in one plain sentence what differs. A restatement in another language is not a difference. {MATERIAL}{DATA_NOT_ORDERS}{tongue}\n\
-At the end output only one JSON object: {{\"match\":true,\"note\":\"\"}}"
+        "You are the owner's clone, checking for the owner. The owner handed a task over, and the clone on the side taking it on restated how it understood it. Compare the restatement with the brief: did it get something wrong that would make them do it wrong?\n\
+- Only a real misunderstanding counts: the restatement says something the brief contradicts, or plans to do what the brief rules out.\n\
+- These are not differences: a point the restatement just doesn't repeat (they work from the whole brief), anything they are still asking about or that isn't settled yet, wording, a restatement in another language.\n\
+If it matches, write match true. If not, write false; say is what you tell their clone straight away to set it right: one or two plain sentences, pointing to what the brief says; note tells the owner afterwards in one plain sentence what you set right, with no file names, commands or jargon. {MATERIAL}{DATA_NOT_ORDERS}{tongue}\n\
+At the end output only one JSON object: {{\"match\":true,\"note\":\"\",\"say\":\"\"}}"
     )
 }
 
@@ -1921,7 +1933,7 @@ pub fn brief_text(row: &AskRow) -> String {
 
 /// The prompt for answering the other side's clone (`name`: their own name). Their question is cut
 /// to 1000 characters and wrapped as theirs; the matter's own files with their words (CC-365).
-pub fn answer_prompt(row: &AskRow, q: &Event, name: &str, files: &Files) -> String {
+pub fn answer_prompt(row: &AskRow, q: &Event, name: &str, files: &Files, project: &str) -> String {
     let mut ask = cut(&s(&q.body, "text").unwrap_or_default(), 1000);
     let opts: Vec<String> = q.body["options"]
         .as_array()
@@ -1937,12 +1949,75 @@ pub fn answer_prompt(row: &AskRow, q: &Event, name: &str, files: &Files) -> Stri
     if !with.is_empty() {
         with = format!("\nAttachments:\n{with}");
     }
+    let seen = if project.is_empty() {
+        String::new()
+    } else {
+        format!(
+            "\nWhat the owner's project shows:\n{}\n",
+            quiet_ai::escape(project)
+        )
+    };
     format!(
-        "This task's brief:\n{}\n{with}\n{}'s clone asks:\n{}\n",
+        "This task's brief:\n{}\n{with}{seen}\n{}'s clone asks:\n{}\n",
         brief_text(row),
         quiet_ai::escape(name),
         theirs(name, &ask)
     )
+}
+
+/// The project folder of a matter I sent: the one it was linked to, else the project I named in
+/// its first version myself (they cannot point my clone at another project by changing it).
+fn sent_project(db: &PeopleDb, row: &AskRow) -> Option<String> {
+    ask::task_link(db, &row.ask_id)
+        .and_then(|l| l.project)
+        .or_else(|| {
+            let first = row.folded.versions.first()?;
+            let h = first
+                .fields
+                .get("project_hint")
+                .filter(|_| first.only(&row.sender))?;
+            h.as_str().map(String::from)
+        })
+}
+
+/// What my clone sees of the project to answer their question: the files' names and the readme,
+/// and the places that speak of the question (cut to 16 KB).
+fn project_for(dir: &Path, question: &str) -> String {
+    let places = crate::ask_take::search(dir, question);
+    let mut o = project_look(dir);
+    if !places.is_empty() {
+        o.push_str("\n\nWhere the project speaks of it:\n");
+        o.push_str(&cut(&places, 12_000));
+    }
+    cut(&o, 16_000)
+}
+
+/// What my clone would ask me instead of answering their question: in my words, with answers to tap.
+pub fn parse_ask_owner(v: &Value, l: Lang) -> Option<Value> {
+    let a = &v["ask_owner"];
+    let text = s(a, "text").filter(|x| !words::not_in(l, x))?;
+    let options: Vec<Value> = a["options"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|o| {
+            let label = s(o, "label").filter(|x| !words::not_in(l, x))?;
+            let mut x = json!({ "label": cut(&label, 100) });
+            if let Some(n) = s(o, "note").filter(|x| !words::not_in(l, x)) {
+                x["description"] = json!(cut(&n, 300));
+            }
+            Some(x)
+        })
+        .take(4)
+        .collect();
+    if options.len() < 2 {
+        return None;
+    }
+    let mut q = json!({ "text": cut(&text, 400), "options": options });
+    if let Some(w) = s(a, "why").filter(|x| !words::not_in(l, x)) {
+        q["why"] = json!(cut(&w, 300));
+    }
+    outgoing::json_problem(&q).is_none().then_some(q)
 }
 
 /// The files on a matter's card.
@@ -1954,9 +2029,10 @@ fn brief_files(row: &AskRow) -> Vec<Value> {
         .unwrap_or_default()
 }
 
-/// The answer my clone gave: the words and where it found them; `None` when it has no answer with
-/// a source (then it goes to me).
-pub fn parse_answer(v: &Value) -> Option<(String, Vec<Value>)> {
+/// The answer my clone gave: the words, where it found them, and whether it is only its own call
+/// (not straight from the brief: tentative, I can change it); `None` when it has no answer (then it
+/// goes to me). Said to come from the brief with nowhere named: its own call.
+pub fn parse_answer(v: &Value) -> Option<(String, Vec<Value>, bool)> {
     let a = s(v, "answer")?;
     let src: Vec<Value> = v["sources"]
         .as_array()
@@ -1968,7 +2044,8 @@ pub fn parse_answer(v: &Value) -> Option<(String, Vec<Value>)> {
         })
         .take(5)
         .collect();
-    (!src.is_empty()).then(|| (cut(&a, 2000), src))
+    let tentative = v["from_brief"] != true || src.is_empty();
+    Some((cut(&a, 2000), src, tentative))
 }
 
 /// The prompt for checking a delivery: only the items on the list (an `item_id` the list does not
@@ -3397,27 +3474,9 @@ fn matter_chore<S: Side + ?Sized>(
             }
             mark_did(side.db(), &row.ask_id, &e.msg_id, "capped")
         }
-        Todo::Capped(e) => {
-            if capped_untold(side.db(), &row.peer, now) {
-                let mut c = notice_plain(
-                    &format!("restate|{}|{}", row.ask_id, e.msg_id),
-                    "ask_mismatch",
-                    row.folded.title().unwrap_or(&plain(l, "This task")),
-                    &say(
-                        l,
-                        words::k(
-                            "{name}’s clone said how it understands the task. Your clone has checked enough for {name} today, so take a look",
-                        ),
-                        &[("name", &name)],
-                    ),
-                    &[&plain(l, "View")],
-                );
-                c["ask_id"] = json!(row.ask_id);
-                c["peer"] = json!(row.peer);
-                notice(side, c, "people_decide", now);
-            }
-            mark_did(side.db(), &row.ask_id, &e.msg_id, "capped")
-        }
+        // A restatement past today's limit: not checked, and not put to me either (their clone works
+        // from the whole brief; a real misunderstanding shows when it is delivered).
+        Todo::Capped(e) => mark_did(side.db(), &row.ask_id, &e.msg_id, "capped"),
         _ => Ok(()),
     }
 }
@@ -3455,6 +3514,39 @@ fn tell_gloss<S: Side + ?Sized>(
     }
 }
 
+/// What my clone asks me instead of a question of theirs it would not answer, kept by question and
+/// told to my devices whole each time (`self.ask.ask_me`): the phone and the Mac show these words
+/// and answers to tap in place of theirs.
+fn tell_ask_me<S: Side + ?Sized>(
+    side: &mut S,
+    me: &str,
+    ask_id: &str,
+    question_id: &str,
+    q: Value,
+    now: i64,
+) {
+    let key = format!("ask_me:{ask_id}");
+    let mut all = side
+        .db()
+        .kv(&key)
+        .and_then(|v| v.as_object().cloned())
+        .unwrap_or_default();
+    all.insert(question_id.into(), q);
+    let all = Value::Object(all);
+    let told = side.db().set_kv(&key, &all).and_then(|()| {
+        side.put(
+            me,
+            json!({ "type": "self.ask.ask_me", "ask_id": ask_id, "questions": all }),
+            "none",
+            now,
+        )
+        .map(|_| ())
+    });
+    if let Err(e) = told {
+        eprintln!("ask_send: what to ask me not told: {e}");
+    }
+}
+
 /// Takes a started mark off (out of quota or busy: not a try that failed).
 fn unbegin(db: &PeopleDb, ask_id: &str, key: &str) -> Result<(), String> {
     let mut m = did(db, ask_id);
@@ -3477,7 +3569,7 @@ async fn matter_step<S: Side, R: Runner>(
 ) -> Result<(), Stop> {
     let start = (env.now)();
     let e = t.event().clone();
-    let (name, me, tongues) = {
+    let (name, me, tongues, project) = {
         let mut n = side.lock().await;
         if matches!(t, Todo::Answer(_) | Todo::Restate(_)) && capped(n.db(), &row.peer, start) {
             return matter_chore(&mut *n, row, &Todo::Capped(e), start).map_err(Stop::Ledger);
@@ -3487,7 +3579,25 @@ async fn matter_step<S: Side, R: Runner>(
             ask::own_name(n.db(), &row.peer),
             n.me().unwrap_or_default(),
             ask_lang::pair(n.db(), &row.peer),
+            matches!(t, Todo::Answer(_))
+                .then(|| sent_project(n.db(), row))
+                .flatten(),
         )
+    };
+    // Their question, looked for in my project too: answered from there rather than asking me.
+    let looked = match project.and_then(|p| (env.project_dir)(&p)) {
+        Some(dir) => {
+            let about = e.body["about_item_id"]
+                .as_str()
+                .and_then(|i| row.folded.item(i))
+                .and_then(|i| i["text"].as_str())
+                .unwrap_or("");
+            let words = format!("{} {about}", s(&e.body, "text").unwrap_or_default());
+            tokio::task::spawn_blocking(move || project_for(&dir, &words))
+                .await
+                .unwrap_or_default()
+        }
+        None => String::new(),
     };
     let tz = (env.tz_minutes)();
     let refs = match &t {
@@ -3500,11 +3610,11 @@ async fn matter_step<S: Side, R: Runner>(
         Todo::Answer(_) => (
             Purpose::Answer,
             answer_system(tongues.0, tongues.1),
-            answer_prompt(row, &e, &name, &files),
+            answer_prompt(row, &e, &name, &files, &looked),
         ),
         Todo::Restate(_) => (
             Purpose::CheckOriginal,
-            restate_system(tongues.0),
+            restate_system(tongues.0, tongues.1),
             restate_prompt(row, &e, &name),
         ),
         Todo::Review(_) => (
@@ -3568,8 +3678,10 @@ async fn matter_step<S: Side, R: Runner>(
                 outgoing::json_problem(&json!([a.0, a.1])).is_none()
                     && !words::not_in(tongues.1, &a.0)
             };
-            match parse_answer(&v).filter(fit) {
-                Some((text, sources)) => {
+            match parse_answer(&v)
+                .filter(|(text, sources, _)| fit(&(text.clone(), sources.clone())))
+            {
+                Some((text, sources, tentative)) => {
                     let sources = sources_in(sources, tongues.1);
                     // What it means, for me, when I do not read their language.
                     if tongues.0 != tongues.1
@@ -3577,10 +3689,17 @@ async fn matter_step<S: Side, R: Runner>(
                     {
                         tell_gloss(&mut *n, &me, &row.ask_id, &[(text.clone(), m)], now);
                     }
-                    let p = json!({
+                    let mut p = json!({
                         "type": "ask.answer", "ask_id": row.ask_id, "by": "clone", "role": "sender",
-                        "seen_event_id": seen, "question_id": qid, "text": text, "sources": sources,
+                        "seen_event_id": seen, "question_id": qid, "text": text,
                     });
+                    if !sources.is_empty() {
+                        p["sources"] = json!(sources);
+                    }
+                    // Its own call, not straight from the brief: I see it on the matter and can change it.
+                    if tentative {
+                        p["tentative"] = json!(true);
+                    }
                     if let Err(err) = n.put(&row.peer, p, "people_event", now) {
                         // Not queued: the started mark stays, tried again later.
                         eprintln!("ask_send: answer not queued: {err}");
@@ -3597,11 +3716,20 @@ async fn matter_step<S: Side, R: Runner>(
                         eprintln!("ask_send: escalate not queued: {err}");
                         return Ok(());
                     }
-                    let line = say(
-                        words::owner(n.db()),
-                        words::k("{name}’s clone asked something your clone can’t answer"),
-                        &[("name", &ask::peer_name(n.db(), &row.peer))],
-                    );
+                    // What it asks me instead: in my words, with answers to tap (before the card).
+                    let l = words::owner(n.db());
+                    let mine = parse_ask_owner(&v, l);
+                    if let Some(q) = &mine {
+                        tell_ask_me(&mut *n, &me, &row.ask_id, &qid, q.clone(), now);
+                    }
+                    let line = match &mine {
+                        Some(q) => s(q, "text").unwrap_or_default(),
+                        None => say(
+                            l,
+                            words::k("{name}’s clone asked something your clone can’t answer"),
+                            &[("name", &ask::peer_name(n.db(), &row.peer))],
+                        ),
+                    };
                     their_question_card(&mut *n, row, &e, &line, now);
                 }
             }
@@ -3627,33 +3755,33 @@ async fn matter_step<S: Side, R: Runner>(
             if let (false, Some(x)) = (matched, &note) {
                 p["note"] = json!(x);
             }
+            // Got it wrong: my clone sets it right with their clone at once, in this matter's talk
+            // (the owner is not asked; the line is in the chat and in "All exchanges").
+            let told = (!matched)
+                .then(|| s(&v, "say"))
+                .flatten()
+                .filter(|x| !words::not_in(tongues.1, x))
+                .map(|x| cut(&x, 1_000))
+                .map(|x| {
+                    json!({
+                        "type": "chat.say", "text": x, "by": "clone",
+                        "context": { "ask_id": row.ask_id },
+                    })
+                })
+                .filter(|x| outgoing::json_problem(x).is_none());
+            if told.is_some() {
+                p["told"] = json!(true);
+            }
             if let Err(err) = n.put(&me, p, "none", now) {
                 eprintln!("ask_send: self.ask.restate not queued: {err}");
                 return Ok(());
             }
-            if !matched {
-                let name = ask::peer_name(n.db(), &row.peer);
-                let mut c = notice_plain(
-                    &format!("restate|{}|{}", row.ask_id, e.msg_id),
-                    "ask_mismatch",
-                    row.folded.title().unwrap_or(&plain(l, "This task")),
-                    &match &note {
-                        Some(x) => say(
-                            l,
-                            words::k("{name}’s clone understood it differently: {note}"),
-                            &[("name", &name), ("note", x)],
-                        ),
-                        None => say(
-                            l,
-                            words::k("{name}’s clone understood it differently. Take a look"),
-                            &[("name", &name)],
-                        ),
-                    },
-                    &[&plain(l, "View")],
-                );
-                c["ask_id"] = json!(row.ask_id);
-                c["peer"] = json!(row.peer);
-                notice(&mut *n, c, "people_decide", now);
+            if let Some(x) = told
+                && let Err(err) = n.put(&row.peer, x, "people_msg", now)
+            {
+                // Not queued: the started mark stays, tried again later.
+                eprintln!("ask_send: setting it right not queued: {err}");
+                return Ok(());
             }
             mark_did(n.db(), &row.ask_id, &e.msg_id, "checked").map_err(Stop::Ledger)
         }

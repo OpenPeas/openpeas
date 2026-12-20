@@ -108,6 +108,8 @@ export function DraftPage({ d, navigation, act, onLeave, inAsk, toast }: { d: Dr
         ) : (
           <Link label={tr('ask.skipAnswers')} onPress={() => void once(() => book?.skipDraft(d.draft_id), true)} />
         )}
+        {/* Changed my mind while the clone is asking: nothing was sent yet, so it can be dropped here */}
+        {d.revise_of ? null : <Link label={tr('ask.drop1')} onPress={() => void drop()} />}
       </Page>
     );
   }

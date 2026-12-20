@@ -2004,7 +2004,11 @@
     "serverOldTitle": "账号服务器还没更新，暂时用不了联系人",
     "serverOldBody": "更新以后这里就能加人、和人说话。",
     "updateTitle": "更新 OpenPeas 以后才能用联系人",
-    "noCode": "码还没拿到，联网后再看"
+    "noCode": "码还没拿到，联网后再看",
+    "pin": "置顶",
+    "unpin": "取消置顶",
+    "deleteChat": "删除",
+    "deleteChatSure": "确认删除"
   },
   "newFriends": {
     "title": "新的朋友",
@@ -2098,6 +2102,11 @@
     "takeModeBody": "改了以后，{{name}}下次派的活照新的来；已经在做的不变。"
   },
   "contactChat": {
+    "whoClone": "你的分身在替你接待",
+    "whoWork": "你的分身在替你接待并直接干活",
+    "whoMe": "现在由你自己回",
+    "whoOff": "你的分身离线",
+    "whoChange": "换",
     "today": "今天 {{t}}",
     "yesterday": "昨天 {{t}}",
     "onDate": "{{m}}月{{d}}日 {{t}}",
@@ -2491,6 +2500,7 @@
     "sinceSent": "{{t}} 发出的",
     "sinceDelivered": "{{t}} 交付的",
     "didntAnswer": "你的分身在交代里找不到答案，没替你答。",
+    "putToYou": "你的分身看过交代和项目了，这几处会影响结果，要你来选，点一下就行。",
     "theyKnow": "{{name}}那边知道在等你回话。",
     "askedAt": "做到「{{item}}」时问的。",
     "yourCall": "你答的算你定的，记进这件事。",
@@ -3112,7 +3122,7 @@
     "webNote": "{{name}}在网页上和你聊，这段话我们的服务器看得到",
     "webTextOnly": "和网页上的人，手机上现在只能发文字。",
     "webDeleteBody": "你们在网页上的聊天，{{name}}那边和你的手机、电脑上都会删掉，分身也会忘了{{name}}。{{name}}不会收到通知，以后要聊得重新请你同意。",
-    "fillNote": "答完你的分身就记住，以后别人问都这么答",
+    "fillNote": "答了的分身就记住，以后别人问都这么答；没写的先留着",
     "forgetRow": "让{{name}}的分身忘了我",
     "forgetTitle": "让{{name}}的分身忘了你？",
     "forgetBody": "它记得你的那些会删掉，下次你来就像第一次。你们的聊天记录还在。",
@@ -3145,7 +3155,16 @@
     "quizGot": "答对了 {{n}} 题",
     "quizImage": "{{name}}的分身考了考我",
     "recapTitle": "我和{{name}}的分身聊了什么",
-    "cloneOf": "{{name}}的分身"
+    "cloneOf": "{{name}}的分身",
+    "askedSep": "、",
+    "askedBy": "{{names}} 问到",
+    "askedByMore": "{{names}} 等 {{more}} 人也问到",
+    "askedByN": "{{n}} 个人问到",
+    "askedBySomeone": "有人问到",
+    "skip": "先跳过",
+    "skipped": "先跳过了。以后有人再问到，分身会再攒下来问你。",
+    "undoSkip": "撤回",
+    "tellClone": "告诉分身"
   },
   "pickId": {
     "title": "起一个你的 ID",
@@ -3360,5 +3379,22 @@
       "busy": "今天领的人太多了，过会儿再试。",
       "other": "没领成，过会儿再试。",
       "yourComputer": "你的电脑"
+  },
+  "chatInfo": {
+    "title": "聊天信息",
+    "search": "查找聊天记录",
+    "searchHint": "搜你们说过的话",
+    "searchNone": "没找到「{{q}}」",
+    "me": "你",
+    "pin": "置顶聊天",
+    "clear": "清空聊天记录",
+    "clearTitle": "清空和{{name}}的聊天记录？",
+    "clearBody": "只清这台手机上的。{{name}}那边、你的电脑和别的设备上的都还在；托付的事和你的分身怎么接待{{name}}都不变。",
+    "clearConfirm": "清空",
+    "cleared": "清空了",
+    "clearFailed": "没清成，过一会儿再试",
+    "tilePhoto": "照片",
+    "tileCamera": "拍摄",
+    "tileFile": "文件"
   }
 }

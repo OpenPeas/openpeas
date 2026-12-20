@@ -1886,8 +1886,17 @@
 "p.contacts.serverOldBody" = "Cuando se actualice, podrás agregar gente y hablar con ella aquí.";
 "p.contacts.updateTitle" = "Actualiza OpenPeas para usar los contactos";
 "p.contacts.noCode" = "Tu código aún no ha llegado. Vuelve a mirar cuando tengas conexión.";
+"p.contacts.pin" = "Fijar";
+"p.contacts.unpin" = "Dejar de fijar";
+"p.contacts.deleteChat" = "Eliminar";
+"p.contacts.deleteChatSure" = "Confirmar";
 "p.newFriends.title" = "Nuevos amigos";
 "p.newFriends.none" = "No hay solicitudes nuevas";
+"p.contactChat.whoClone" = "Tu clon responde por ti";
+"p.contactChat.whoWork" = "Tu clon responde y hace el trabajo";
+"p.contactChat.whoMe" = "Respondes tú mismo";
+"p.contactChat.whoOff" = "Tu clon está desconectado";
+"p.contactChat.whoChange" = "Cambiar";
 "p.contactChat.today %@" = "Hoy %@";
 "p.contactChat.yesterday %@" = "Ayer %@";
 "p.contactChat.onDate %@ %@ %@" = "%2$@/%1$@ %3$@";
@@ -3015,6 +3024,8 @@
 "p.home.ask.moreTitle %@" = "%@ quiere que tu clon haga uno más";
 "p.home.ask.needLook" = "Requiere acción · Échale un vistazo";
 "p.home.ask.cloneStuck %@" = "%@ preguntó y tu clon no lo sabe";
+"p.home.ask.moreFrom %@" = "%@ más";
+"p.home.ask.moreNew %@" = "%@ mensajes nuevos más";
 "p.home.ask.cloneSaidWait %@" = "Tu clon le dijo a %@ que primero te preguntaría";
 "p.home.ask.foundYou %@ %@" = "%1$@ te busca: %2$@";
 "p.home.ask.draftFor %@" = "Tu clon preparó un mensaje para %@";
@@ -3064,6 +3075,8 @@
 "p.tp.clone.tierMeNote %@" = "Tu clon no habla. Lo que %@ diga o encargue te espera a ti.";
 "p.tp.clone.tierReceiveNote %@" = "Tu clon habla primero con %@ y aclara los detalles. Tú decides si aceptas.";
 "p.tp.clone.tierWorkNote %@" = "Lo que encarga %@ empieza al llegar y se entrega al terminar, sin preguntarte.";
+"p.mac.deleteChatTitle %@" = "¿Eliminar el chat con %@?";
+"p.mac.deleteChatBody %@" = "Los mensajes se borran de esta computadora. %@ sigue siendo tu contacto y esta fila vuelve cuando alguno de los dos escriba.";
 "p.mac.loadOlder" = "Ver anteriores";
 "p.mac.wakeBody" = "Cuando alguien te busca, te recibe primero.";
 "p.mac.wake" = "Despertar";

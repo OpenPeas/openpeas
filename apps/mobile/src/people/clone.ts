@@ -137,12 +137,14 @@ export function listed(contacts: ContactView[]): ContactView[] {
 }
 
 // ---------------------------------------------------------------- reminder cards, lines waiting for my approval
-export type Notice = { id: string; kind: string; peer: string | null; title: string; line: string; at: number; question_id?: string; pending_id?: string; /** The three-line intent, already split (sent by new computers; line is in the owner's language, do not split it) */ intro?: { who: string; about: string; want: string }; questions?: { question_id: string; text: string }[]; /** Report: opening lands on this item in the conversation (the card the clone made) */ focus?: string };
+/** One question of "Add a few lines": answered, or put off ("Skip for now") */
+export type Said = { question_id: string; text: string } | { question_id: string; skip: true };
+export type Notice = { id: string; kind: string; peer: string | null; title: string; line: string; at: number; question_id?: string; pending_id?: string; /** The three-line intent, already split (sent by new computers; line is in the owner's language, do not split it) */ intro?: { who: string; about: string; want: string }; questions?: { question_id: string; text: string; /** Who asked, by the names they gave (computers from 2026-12-19) */ asked_by?: string[]; /** How many people asked */ asked_n?: number }[]; /** Report: opening lands on this item in the conversation (the card the clone made) */ focus?: string };
 export type Pending = { id: string; peer: string; text: string; reason: string; at: number; /** This line looks like a commitment or a quote: a reminder the computer wrote, shown under the line */ heed?: string; card?: CloneCard; files?: string[]; sources?: string[]; /** A line held by the server (master switch off): approval goes through the account service, not the computer */ server?: true };
 /** A tap of mine that has had no reply yet */
 export type Job = { id: string; at: number; /** Which computer it was handed to and when; absent if not handed over */ sent?: number; pc?: string; /** The computer received it: we must ask whether it got done, and no changing mind before that */ had?: true; /** When it was last asked */ asked?: number; /** Replaces one that may still be in transit: send right behind it without waiting for the computer to wake (the computer follows the later one) */ follow?: true; peer: string | null; text?: string; /** The mailbox side already saw it done; only the computer's reply is awaited (it may also carry "always answer like this?") */ over?: true } & (
   | { what: 'answer'; question_id: string; notice: Notice }
-  | { what: 'answers'; list: { question_id: string; text: string }[]; notice: Notice }
+  | { what: 'answers'; list: Said[]; notice: Notice }
   | { what: 'keep'; question_id: string; keep: Keep }
   | { what: 'approve' | 'drop'; pending: Pending }
   /** A matter the clone forwarded to me, where I tapped "Let the clone handle it": the clone on the computer treats it as my approval and continues */
@@ -236,7 +238,7 @@ export function onNotice(b0: Box, p: Record<string, unknown>, at: number, seq?: 
     ...(pending_id ? { pending_id } : {}),
     ...(introOf(p.intro) ? { intro: introOf(p.intro)! } : {}),
     ...(str(p.focus_msg_id) ? { focus: str(p.focus_msg_id) } : {}),
-    ...(Array.isArray(p.questions) ? { questions: p.questions.flatMap((q) => (typeof q?.question_id === 'string' && str(q?.text) ? [{ question_id: q.question_id, text: str(q.text)! }] : [])) } : {}),
+    ...(Array.isArray(p.questions) ? { questions: p.questions.flatMap((q) => (typeof q?.question_id === 'string' && str(q?.text) ? [{ question_id: q.question_id, text: str(q.text)!, ...(Array.isArray(q.asked_by) ? { asked_by: q.asked_by.filter((x: unknown): x is string => typeof x === 'string' && !!x.trim()).slice(0, 3) } : {}), ...(typeof q.asked_n === 'number' ? { asked_n: q.asked_n } : {}) }] : [])) } : {}),
   };
   if (n.questions) {
     n.questions = n.questions.filter((q) => !(b.closed[`q:${q.question_id}`] >= at));

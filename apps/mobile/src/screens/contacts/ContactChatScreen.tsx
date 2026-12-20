@@ -1,8 +1,9 @@
 // A one-person chat: like an ordinary chat app.
-// - Top bar: back, the other person's name (tap for their profile; no avatar); if the clone is on, a pill under the name shows which tier applies to them now, tap to change or switch it off there (cloneParts.tsx).
+// - Top bar: back, the other person's name (tap for their profile; no avatar), '···' on the right for the chat info page (ChatInfoScreen: search, mute, pin, clear, report…).
 // - Top box: unfinished things (data from people/askBox.ts); not shown at all if there are none; does not scroll with the chat.
-// - The main thread holds only what people said: every message has an avatar on both sides, top-aligned, the bubble has a small tail towards the avatar (like WeChat); the clone's words use the owner's avatar, a light green bubble, and a small line above.
-// - Composer: one line that grows, '+' on the left and a round send button on the right; no microphone, no model. A sent message appears at once, delivery happens in the background.
+// - The main thread holds only what people said: every message has an avatar on both sides, top-aligned, the bubble has a small tail towards the avatar; the clone's words use the owner's avatar, a light green bubble, and a small line above.
+// - Composer: one line: a round button on the left for who answers him (the three tiers, only once the clone has been opened), the box (microphone inside),
+//   hand off, and '+' that turns into send once something is typed. '+' and the round button open a panel where the keyboard was. No model. A sent message appears at once, delivery happens in the background.
 // - Long press: copy; your own can be recalled within two minutes; the other person's can be reported (with that message attached). Indecent text is covered first; on iPhone nude images are blurred first.
 // Layout is in people/chatView.ts (tested), send and receive in people/core.ts (tested); this page only displays.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -24,7 +25,7 @@ import { RowButton } from '../pane/HomeRows';
 import { justSent } from '../ask/nav.ts';
 import { Toast, useToast } from '../../voice/ui';
 import { warmBg } from '../ask/parts';
-import { ComposerIcon, RoundAct } from '../../ui/composer';
+import { ComposerIcon } from '../../ui/composer';
 import { useDraft } from '../../ui/drafts.ts';
 import { useWriteVoice } from '../../ui/WriteField';
 import { DictationBar } from '../../voice/dictate';
@@ -35,7 +36,7 @@ import { NativeMenu } from '../../ui/native/menuView';
 import { keyboardLift } from '../../ui/keyboardLift.ts';
 import { useTyped } from '../../ui/quietTyping.ts';
 import { noOrphan } from '../../ui/fmt.ts';
-import { nameOf } from '../../people/model.ts';
+import { nameOf, type ContactView } from '../../people/model.ts';
 import { people, peopleSnapshot, pullPeopleNow, setOpenPeer, usePeople } from '../../people/store.ts';
 import { chat, fileOf, useChat, type Pending } from '../../people/chat.ts';
 import { buildRows, fileSize, reachLine, type ChatRow } from '../../people/chatView.ts';
@@ -51,9 +52,9 @@ import { rejectSources } from '../ask/reviewWire';
 import { clone, cloneBox, cloneReachable, useCloneChat, useCloneLook } from '../../people/cloneApp.ts';
 import { besideCard, cardState, madeView, shownCard, type ShownCard } from '../../people/cloneCard.ts';
 import { withReportLines, withTierLines } from '../../people/tierLog.ts';
-import { aimNext, tierLine, tierNow, type Aim, type Pending as Drafted, type Telling } from '../../people/clone.ts';
+import { aimNext, tierLine, tierNow, type Aim, type CloneLook, type Pending as Drafted, type Telling } from '../../people/clone.ts';
 import { reportBody, withRecent } from '../../people/report.ts';
-import { CardView, CloneStrip, LinkText, TierLine, TierSheet } from './cloneParts';
+import { CardView, CloneStrip, LinkText, TierChoices } from './cloneParts';
 
 const AV = 36;
 const MAX_LEN = 4000;
@@ -91,10 +92,20 @@ export function ContactChatScreen({ navigation, route }: { navigation: any; rout
     return () => clearInterval(timer);
   }, []);
   const cl = useCloneChat(id, now);
-  const [tierOpen, setTierOpen] = useState(false);
   // who this line in the composer goes to and which question it answers: fixed the moment typing starts, a new one arriving midway does not change it (people/clone.ts aimNext)
   const [aim, setAim] = useState<Aim | null>(null);
-  const [plusOpen, setPlusOpen] = useState(false);
+  // the panel where the keyboard was: '+' tiles or the three tiers; tapping the box brings the keyboard back
+  const [panel, setPanel] = useState<null | 'plus' | 'tier'>(null);
+  const closePanel = () => setPanel(null);
+  const togglePanel = (x: 'plus' | 'tier') => {
+    if (panel === x) {
+      setPanel(null);
+      return input.current?.focus();
+    }
+    Keyboard.dismiss();
+    animateNextLayout();
+    setPanel(x);
+  };
   const [reportOf, setReportOf] = useState<ChatMsg | null>(null);
   const [menuOf, setMenuOf] = useState<{ m: ChatMsg; items: MenuItem[] } | null>(null);
   // tapping 'recorded in version N': change it back, view this version
@@ -157,6 +168,8 @@ export function ContactChatScreen({ navigation, route }: { navigation: any; rout
 
   // keyboard: iOS works out how much to give up (same as the task chat page, ui/keyboardLift.ts); the Android window shrinks itself
   const [lift, setLift] = useState(0);
+  // how tall the keyboard was last time: the panel takes its place at the same height (a typical one before the keyboard has been up)
+  const kbH = useRef(0);
   useEffect(() => {
     if (Platform.OS !== 'ios') return;
     const move = (e: KeyboardEvent, hide = false) => {
@@ -164,6 +177,7 @@ export function ContactChatScreen({ navigation, route }: { navigation: any; rout
       const next = hide ? 0 : keyboardLift(e?.endCoordinates, win, win);
       if (next === null) return;
       if (e?.duration) LayoutAnimation.configureNext({ duration: e.duration, update: { duration: e.duration, type: LayoutAnimation.Types.keyboard } });
+      if (!hide && e?.endCoordinates?.height > 100) kbH.current = e.endCoordinates.height;
       setLift(next);
     };
     const subs = [Keyboard.addListener('keyboardWillShow', (e) => move(e)), Keyboard.addListener('keyboardWillChangeFrame', (e) => move(e)), Keyboard.addListener('keyboardWillHide', (e) => move(e, true))];
@@ -194,13 +208,15 @@ export function ContactChatScreen({ navigation, route }: { navigation: any; rout
 
   const list = useRef<FlatList<Line>>(null);
   const focusedOn = useRef<string | null>(null);
+  const readBack = st.ready && st.more ? st.loadMore : null;
   useEffect(() => {
     if (!focus || focusedOn.current === focus) return;
     const i = lines.findIndex((x) => 'm' in x && (x as { m?: { msg_id?: string } }).m?.msg_id === focus);
-    if (i < 0) return;
+    // picked in 'Search chat history' and further back than what is loaded: read further back until it is there (or nothing more)
+    if (i < 0) return void readBack?.();
     focusedOn.current = focus;
     requestAnimationFrame(() => list.current?.scrollToIndex({ index: i, viewPosition: 0.5, animated: false }));
-  }, [focus, lines]);
+  }, [focus, lines, readBack]);
 
   if (!c) return <View style={{ flex: 1, backgroundColor: t.grouped }} />;
   // above the composer: cannot receive (on top), waiting for 'got it' after a device change, some that failed the check; if several apply, all are shown
@@ -280,7 +296,7 @@ export function ContactChatScreen({ navigation, route }: { navigation: any; rout
   };
 
   const pickMedia = async (camera: boolean) => {
-    setPlusOpen(false);
+    setPanel(null);
     const opts = { mediaType: 'photo' as const, selectionLimit: camera ? 1 : 9, maxWidth: 2000, maxHeight: 2000, quality: 0.8 as const };
     if (camera && Platform.OS === 'android' && (await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA).catch(() => null)) !== PermissionsAndroid.RESULTS.GRANTED) return say(tr('attach.noPermission'));
     const res = camera ? await launchCamera(opts) : await launchImageLibrary(opts);
@@ -290,7 +306,7 @@ export function ContactChatScreen({ navigation, route }: { navigation: any; rout
     if (list.length) chat.sendFiles(id, list);
   };
   const pickFile = async () => {
-    setPlusOpen(false);
+    setPanel(null);
     try {
       const [doc] = await pick();
       const [copy] = await keepLocalCopy({ files: [{ uri: doc.uri, fileName: doc.name ?? 'file' }], destination: 'cachesDirectory' });
@@ -350,10 +366,10 @@ export function ContactChatScreen({ navigation, route }: { navigation: any; rout
     );
   };
 
-  // the top bar shows only the name, no avatar (each message already has one beside it)
-  // when the clone is on, an extra pill under the name 'which tier applies to them now', so the top bar is taller
+  // the top bar shows only the name, no avatar (each message already has one beside it); which tier is now the round button at the left of the composer
   const tiered = !!tierLine(c, look);
-  const topH = insets.top + (tiered ? 76 : 56);
+  const topH = insets.top + 56;
+  const panelH = Math.max(220, (kbH.current || 300) - insets.bottom);
   return (
     <View style={{ flex: 1, backgroundColor: t.grouped }}>
       <View style={{ height: topH }} />
@@ -380,71 +396,92 @@ export function ContactChatScreen({ navigation, route }: { navigation: any; rout
         ListFooterComponent={c.web ? <Text style={[styles.center, styles.note, { color: t.textSub }]}>{noOrphan(tr('clone.webNote', { name }))}</Text> : null}
         ListEmptyComponent={st.ready && !c.web ? <Text style={[styles.center, styles.empty, { color: t.textSub, transform: [{ scaleY: -1 }] }]}>{tr('contactChat.empty')}</Text> : null}
       />
-      <View style={{ paddingHorizontal: 10, paddingBottom: lift > 0 ? lift + 8 : Math.max(10, insets.bottom - 6) }}>
+      {/* bottom: the box sits 8 above the home indicator area */}
+      <View style={{ paddingHorizontal: 8, paddingBottom: panel ? 8 : lift > 0 ? lift + 8 : insets.bottom + 8 }}>
         {reach ? <Text style={[styles.center, { color: t.textSub, paddingBottom: 6 }]}>{noOrphan(reach)}</Text> : null}
         {c.codeWrong ? <CodeWrongLine name={name} /> : c.keyChanged ? <KeyChangedLine id={id} name={name} /> : null}
         {warn ? <Text style={[styles.center, { color: t.textSub, paddingBottom: 6 }]}>{noOrphan(warn)}</Text> : null}
         <CloneStrip x={cl} name={name} aim={to} typing={!!draft} relay={relay} gone={!!c.web?.gone} editOpen={to.to === 'edit' && !!cloneBox().pendings[to.pending.id]} onEdit={editDraft} onDrop={(p) => clone.drop(p.id)} onWrite={write} />
         {/* they deleted their account and this conversation: the messages stay, but nothing more can be sent */}
-        {c.web?.gone ? <Text style={[styles.center, { color: t.textSub }]}>{noOrphan(tr(c.web.gone === 'chat' ? 'clone.leftNote' : 'clone.goneNote'))}</Text> : <>
-        {/* same composer as the rest of the product: the whole top line for typing, below it '+' on the left and a round send button on the right; no microphone or model between people */}
-        <View style={[styles.box, { backgroundColor: t.card }]}>
-          {/* draw the placeholder ourselves: the system placeholder that does not fit wraps to two lines, so an empty composer would be two lines tall; here one line that does not fit is cut with an ellipsis */}
-          {draft ? null : (
-            <View pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={styles.hint}>
-              <Text numberOfLines={1} style={{ color: t.textSub, fontSize: 17, lineHeight: 23 }}>
-                {to.to === 'answer' ? tr('clone.answerHint') : tr('contactChat.placeholder', { name })}
-              </Text>
-            </View>
-          )}
-          <TextInput
-            ref={input}
-            value={draft}
-            onChangeText={keys.typed}
-            multiline
-            maxLength={MAX_LEN}
-            accessibilityLabel={tr('contactChat.placeholder', { name })}
-            style={[styles.input, { color: t.text }]}
-          />
-          {voice.dict.phase.kind !== 'idle' ? (
+        {c.web?.gone ? <Text style={[styles.center, { color: t.textSub }]}>{noOrphan(tr(c.web.gone === 'chat' ? 'clone.leftNote' : 'clone.goneNote'))}</Text> : voice.dict.phase.kind !== 'idle' ? (
+          <View style={[styles.dictate, { backgroundColor: t.card }]}>
             <DictationBar d={voice.dict} />
-          ) : (
-          <View style={styles.foot}>
-            <Pressable accessibilityRole="button" accessibilityLabel={tr('contactChat.plus')} onPress={() => (Keyboard.dismiss(), setPlusOpen(true))} hitSlop={6} style={styles.plus}>
-              <Sym name="plus" else="plus" size={19} weight="medium" color={t.textBody} />
-            </Pressable>
-            {/* microphone: same set as the task chat box (record, transcribe, put into the input, tap send yourself), only shown when the server has voice configured */}
-            {voice.on ? <ComposerIcon name="mic" else="plus" say={tr('voice.micLabel')} onPress={() => (Keyboard.dismiss(), voice.dict.start())} /> : null}
-            {/* hand-off sits right outside: hidden inside '+' users could not find it; an icon, not text, understood in every country. A person from the web or one who cannot receive cannot be handed things, so it is not shown */}
+          </View>
+        ) : (
+          <>
+          {/* who answers him now: one line of words above the composer, its 'Change' opens the three tiers where the keyboard was (no name in it, a name can be any length) */}
+          {tiered ? <WhoLine c={c} look={look} open={panel === 'tier'} onPress={() => togglePanel('tier')} /> : null}
+          {/* one line: the box (microphone inside on the right) | hand off | '+'; no send button, the keyboard's return key sends */}
+          <View style={styles.bar}>
+            <View style={[styles.box, { backgroundColor: t.card }]}>
+              {/* draw the placeholder ourselves: the system placeholder that does not fit wraps to two lines, so an empty composer would be two lines tall; here one line that does not fit is cut with an ellipsis */}
+              {draft ? null : (
+                <View pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={styles.hint}>
+                  <Text numberOfLines={1} style={{ color: t.textSub, fontSize: 17, lineHeight: 23 }}>
+                    {to.to === 'answer' ? tr('clone.answerHint') : tr('contactChat.placeholder', { name })}
+                  </Text>
+                </View>
+              )}
+              <TextInput
+                ref={input}
+                value={draft}
+                onChangeText={keys.typed}
+                multiline
+                // the return key sends: grows over several lines as it wraps, but return never adds a new line
+                returnKeyType="send"
+                enablesReturnKeyAutomatically
+                submitBehavior="submit"
+                onSubmitEditing={send}
+                maxLength={MAX_LEN}
+                // typing again puts the keyboard back in place of the panel
+                onFocus={closePanel}
+                accessibilityLabel={tr('contactChat.placeholder', { name })}
+                style={[styles.input, { color: t.text }]}
+              />
+              {/* microphone inside the box on the right: the same as the task composer, only when the server has voice set up */}
+              {voice.on ? <ComposerIcon name="mic" else="plus" say={tr('voice.micLabel')} onPress={() => (closePanel(), Keyboard.dismiss(), voice.dict.start())} /> : null}
+            </View>
+            {/* hand off stays outside: hidden in '+' people could not find it; an icon, not a word, readable in every language. Not for people from the web or who cannot receive */}
             {c.web || c.webOnly || c.reach === 'unreachable' || !canEntrust() ? null : (
-              <Pressable accessibilityRole="button" accessibilityLabel={tr('contactChat.entrust')} onPress={() => (Keyboard.dismiss(), entrust(navigation, id))} hitSlop={6} style={({ pressed }) => [styles.entrust, { opacity: pressed ? 0.5 : 1 }]}>
-                <EntrustIcon size={21} />
+              <Pressable accessibilityRole="button" accessibilityLabel={tr('contactChat.entrust')} onPress={() => (closePanel(), Keyboard.dismiss(), entrust(navigation, id))} hitSlop={4} style={({ pressed }) => [styles.side, { opacity: pressed ? 0.5 : 1 }]}>
+                <EntrustIcon size={23} />
               </Pressable>
             )}
-            <View style={{ flex: 1 }} />
-            <RoundAct act="send" say={tr('contactChat.send')} disabled={!draft.trim()} onPress={send} />
+            {/* no send button: '+' always stays here; the keyboard's return key sends */}
+            <Pressable accessibilityRole="button" accessibilityLabel={tr('contactChat.plus')} accessibilityState={{ expanded: panel === 'plus' }} onPress={() => togglePanel('plus')} hitSlop={4} style={({ pressed }) => [styles.side, { opacity: pressed ? 0.5 : 1 }]}>
+              <Sym name={panel === 'plus' ? 'xmark.circle' : 'plus.circle'} else="plus" size={27} weight="regular" color={t.textBody} />
+            </Pressable>
           </View>
+          </>
+        )}
+      </View>
+      {/* where the keyboard was: '+' shows tiles, the round button shows the three tiers */}
+      {panel && !c.web?.gone ? (
+        <View style={[styles.panel, { minHeight: panelH + insets.bottom, paddingBottom: insets.bottom + 12, borderTopColor: t.separator }]}>
+          {panel === 'tier' ? (
+            <View style={{ gap: 10 }}>
+              <Text style={[styles.panelTitle, { color: t.textSub }]}>{noOrphan(look === 'online' ? tr('contactProfile.tierRow', { name }) : tr('clone.tierOff', { name }))}</Text>
+              <TierChoices c={c} onPicked={closePanel} />
+            </View>
+          ) : (
+            <PlusPanel webOnly={!!c.webOnly} canHand={!c.web && !c.webOnly && c.reach !== 'unreachable' && canEntrust()} onCamera={() => pickMedia(true)} onLibrary={() => pickMedia(false)} onFile={pickFile} onEntrust={() => (closePanel(), entrust(navigation, id))} />
           )}
         </View>
-        </>}
-      </View>
+      ) : null}
 
       {/* top bar last, stacked on top */}
       <View style={[styles.top, { paddingTop: insets.top, height: topH, backgroundColor: t.grouped }]}>
         {inPane ? <View style={{ width: 44 }} /> : <Drop height={44} say={tr('common.back')} onPress={() => navigation.goBack()} style={{ width: 44 }} icon={<Sym name="chevron.left" else="back" size={18} color={t.text} />} />}
         <View style={styles.whoCol}>
-          <Pressable accessibilityRole="button" accessibilityLabel={tr('contactChat.avatar', { name })} onPress={toProfile} style={({ pressed }) => [tiered ? styles.whoTight : styles.who, { opacity: pressed ? 0.5 : 1 }]}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('contactChat.avatar', { name })} onPress={toProfile} style={({ pressed }) => [styles.who, { opacity: pressed ? 0.5 : 1 }]}>
             <Text numberOfLines={1} style={{ color: t.text, fontSize: 17, lineHeight: 22, fontWeight: '600', maxWidth: '100%' }}>{name}</Text>
           </Pressable>
-          {tiered ? <TierLine c={c} look={look} onPress={() => (Keyboard.dismiss(), setTierOpen(true))} /> : null}
         </View>
-        <View style={{ width: 44 }} />
+        <Drop height={44} say={tr('chatInfo.title')} onPress={() => (closePanel(), Keyboard.dismiss(), navigation.navigate('ChatInfo', { id }))} style={{ width: 44 }} icon={<Sym name="ellipsis" else="more" size={18} color={t.text} />} />
       </View>
       <Toast text={toast} top={topH + 4} />
 
-      <TierSheet c={c} visible={tierOpen} onDismiss={() => setTierOpen(false)} />
       {voice.sheets}
-      <PlusSheet visible={plusOpen} name={name} webOnly={!!c.webOnly} onDismiss={() => setPlusOpen(false)} onEntrust={() => (setPlusOpen(false), entrust(navigation, id))} onCamera={() => pickMedia(true)} onLibrary={() => pickMedia(false)} onFile={pickFile} />
       <ReportOne
         m={reportOf}
         name={name}
@@ -816,26 +853,48 @@ function QuoteImage({ f }: { f: FileRef }) {
 }
 
 // ---------------------------------------------------------------- 「＋」
-function PlusSheet({ visible, name, webOnly, onDismiss, onEntrust, onCamera, onLibrary, onFile }: { visible: boolean; name: string; webOnly: boolean; onDismiss: () => void; onEntrust: () => void; onCamera: () => void; onLibrary: () => void; onFile: () => void }) {
+/** '+': tiles where the keyboard was — photo, camera, file, hand off a thing (when he can take one). A person from the web: text only, one line why */
+function PlusPanel({ webOnly, canHand, onCamera, onLibrary, onFile, onEntrust }: { webOnly: boolean; canHand: boolean; onCamera: () => void; onLibrary: () => void; onFile: () => void; onEntrust: () => void }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
-  // before hand-off (M3) is connected, when the other side is from the web: 'Hand off a thing' is greyed out; a web person gets the reason
-  const entrustOff = webOnly || !canEntrust();
+  if (webOnly) return <Text style={[styles.panelTitle, { color: t.textSub }]}>{noOrphan(tr('clone.webTextOnly'))}</Text>;
+  const tiles: { key: string; label: string; icon: React.ReactNode; onPress: () => void }[] = [
+    { key: 'library', label: tr('chatInfo.tilePhoto'), icon: <Sym name="photo.on.rectangle" else="photo" size={26} weight="regular" color={t.textBody} />, onPress: onLibrary },
+    { key: 'camera', label: tr('chatInfo.tileCamera'), icon: <Sym name="camera" else="camera" size={26} weight="regular" color={t.textBody} />, onPress: onCamera },
+    { key: 'file', label: tr('chatInfo.tileFile'), icon: <Sym name="doc" else="file" size={26} weight="regular" color={t.textBody} />, onPress: onFile },
+    ...(canHand ? [{ key: 'entrust', label: tr('contactChat.entrust'), icon: <EntrustIcon size={28} />, onPress: onEntrust }] : []),
+  ];
   return (
-    <Sheet visible={visible} onDismiss={onDismiss} title={tr('contactChat.plusTitle', { name })}>
-      <View style={{ gap: 12 }}>
-        {/* if hand-off works, its button is already beside '+', so it is not shown again here; if not, say why */}
-        {entrustOff ? <Group>
-          <Row title={tr('contactChat.entrust')} subtitle={webOnly ? tr('contactChat.entrustWebOnly', { name }) : tr('contactChat.entrustNote')} onPress={entrustOff ? undefined : onEntrust} disabled={entrustOff} chevron={!entrustOff} last />
-        </Group> : null}
-        {/* from the web: the phone can only send text (files must be sent from the computer where the clone lives) */}
-        {webOnly ? <Text style={{ color: t.textSub, fontSize: 14, lineHeight: 19, paddingHorizontal: 18 }}>{noOrphan(tr('clone.webTextOnly'))}</Text> : <Group>
-          <Row title={tr('attach.camera')} onPress={onCamera} chevron={false} />
-          <Row title={tr('attach.library')} onPress={onLibrary} chevron={false} />
-          <Row title={tr('attach.file')} onPress={onFile} chevron={false} last />
-        </Group>}
-      </View>
-    </Sheet>
+    <View style={styles.tiles}>
+      {tiles.map((x) => (
+        <Pressable key={x.key} accessibilityRole="button" accessibilityLabel={x.label} onPress={x.onPress} style={({ pressed }) => [styles.tile, { opacity: pressed ? 0.5 : 1 }]}>
+          <View style={[styles.tileFace, { backgroundColor: t.card }]}>{x.icon}</View>
+          <Text numberOfLines={2} style={[styles.tileLabel, { color: t.textSub }]}>{x.label}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+/**
+ * The line above the composer: who answers him now, in words. The clone receiving: green dot + "your clone is receiving";
+ * me: "you reply yourself"; clone offline: "your clone is offline". No name: a name can be any length. Tapping the line opens the three tiers where the keyboard was.
+ */
+function WhoLine({ c, look, open, onPress }: { c: ContactView; look: CloneLook; open: boolean; onPress: () => void }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const line = tierLine(c, look);
+  if (!line) return null;
+  const tier = tierNow(c, look);
+  const on = !line.off && tier !== 'me';
+  const words = line.off ? tr('contactChat.whoOff') : tr(tier === 'receive_work' ? 'contactChat.whoWork' : tier === 'receive' ? 'contactChat.whoClone' : 'contactChat.whoMe');
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={`${words}，${tr('contactChat.whoChange')}`} accessibilityState={{ expanded: open }} onPress={onPress} hitSlop={6} style={({ pressed }) => [styles.whoLine, { opacity: pressed ? 0.5 : 1 }]}>
+      {on ? <View style={[styles.whoDot, { backgroundColor: t.greenText }]} /> : null}
+      <Text numberOfLines={1} style={[styles.whoText, { color: t.textSub, flexShrink: 1 }]}>{words}</Text>
+      <Text style={[styles.whoText, { color: t.textSub }]}> · </Text>
+      <Text style={[styles.whoText, { color: t.accentText, fontWeight: '600' }]}>{tr('contactChat.whoChange')}</Text>
+    </Pressable>
   );
 }
 
@@ -909,7 +968,6 @@ const styles = StyleSheet.create({
   top: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, gap: 8 },
   who: { alignSelf: 'stretch', flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 3, minHeight: 44, paddingVertical: 4 },
   whoCol: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  whoTight: { alignItems: 'center', justifyContent: 'center', maxWidth: '100%', paddingTop: 2 },
   tellActs: { flexDirection: 'row', gap: 8, marginTop: 2 },
   shot: { width: '100%', aspectRatio: 1.5, borderRadius: 12, borderCurve: 'continuous' },
   center: { textAlign: 'center', fontSize: 13, lineHeight: 18, paddingVertical: 8 },
@@ -931,14 +989,27 @@ const styles = StyleSheet.create({
   blurText: { color: '#FFFFFF', fontSize: 14, lineHeight: 19, textAlign: 'center', fontWeight: '600' },
   file: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 11, borderRadius: 16, borderCurve: 'continuous', minWidth: 180 },
   full: { flex: 1, backgroundColor: 'rgba(0,0,0,0.94)' },
-  box: { borderRadius: 24, borderCurve: 'continuous', paddingHorizontal: 8, paddingTop: 4, paddingBottom: 6 },
-  // one line tall normally, grows as more is written, scrolls inside the box at about 7 lines
-  input: { minHeight: 40, maxHeight: 188, paddingHorizontal: 10, paddingTop: 10, paddingBottom: 4, fontSize: 17, lineHeight: 23, textAlignVertical: 'top' },
-  // aligned with the input text: box left 8 + text left 10, box top 4 + text top 10
-  hint: { position: 'absolute', left: 18, right: 18, top: 14 },
-  foot: { flexDirection: 'row', alignItems: 'center' },
-  entrust: { width: 36, height: 38, marginLeft: -4, alignItems: 'center', justifyContent: 'center' },
-  plus: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
+  // one row: round buttons and the box sit on the bottom line, the box grows upward as more is written
+  // sizes on a 393-wide iPhone: box 40 tall with corners of 8, 8 above the home indicator area,
+  // the last icon 10.5 from the right edge, the box right edge 92 from it; ours: box left 10, the '+' centre 24 from the right edge
+  bar: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginLeft: 2, marginRight: -4 },
+  box: { flex: 1, flexDirection: 'row', alignItems: 'flex-end', minHeight: 40, borderRadius: 8, paddingLeft: 4 },
+  // one line tall normally (40), grows as more is written, scrolls inside the box at about 7 lines
+  input: { flex: 1, minHeight: 40, maxHeight: 188, paddingHorizontal: 10, paddingTop: 8, paddingBottom: 9, fontSize: 17, lineHeight: 23, textAlignVertical: 'top' },
+  // aligned with the input text: box left 4 + text left 10, text top 8 (+1 for the system inset)
+  hint: { position: 'absolute', left: 14, right: 44, top: 9 },
+  side: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  dictate: { borderRadius: 8, marginLeft: 2, marginRight: -4, paddingHorizontal: 8, paddingVertical: 4 },
+  whoLine: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', paddingHorizontal: 10, paddingBottom: 6, gap: 0 },
+  whoDot: { width: 7, height: 7, borderRadius: 4, marginRight: 6 },
+  whoText: { fontSize: 14, lineHeight: 19 },
+  // the panel where the keyboard was
+  panel: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 16, paddingHorizontal: 16 },
+  panelTitle: { fontSize: 15, lineHeight: 20, paddingHorizontal: 4 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14 },
+  tile: { width: '25%', alignItems: 'center', gap: 6 },
+  tileFace: { width: 60, height: 60, borderRadius: 16, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
+  tileLabel: { fontSize: 13, lineHeight: 17, textAlign: 'center' },
   askWrap: { paddingHorizontal: 12, paddingBottom: 6 },
   askBox: { borderRadius: 18, borderCurve: 'continuous', overflow: 'hidden' },
   askLine3: { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 1 },

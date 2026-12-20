@@ -634,6 +634,7 @@ pub fn view<A: Api, P: Phones>(n: &Node<A, P>, ask_id: &str) -> Option<Value> {
         v["take"] = t;
     }
     v["told"] = told_of(n.db(), ask_id);
+    ask_me_words(&mut v);
     if let Some((count, last_at)) = crate::ask_log::summary(n.db(), ask_id) {
         v["window"] = json!({ "count": count, "last_at": last_at });
     }
@@ -661,13 +662,37 @@ fn told_of(db: &super::db::PeopleDb, ask_id: &str) -> Value {
 }
 
 /// The `self.*` kinds of a matter the Mac reads back ([`told_of`]).
-pub const TOLD: [&str; 5] = [
+pub const TOLD: [&str; 6] = [
     "self.ask.check",
     "self.ask.restate",
     "self.ask.ai",
     "self.ask.cost",
     "self.ask.gloss",
+    "self.ask.ask_me",
 ];
+
+/// A question of theirs still waiting for me that my clone put to me in my words, with answers to
+/// tap (`self.ask.ask_me`): the page shows those (their own words kept in `their_text`).
+fn ask_me_words(v: &mut Value) {
+    let mine = v["told"]["ask_me"]["questions"].clone();
+    let Some(qs) = v["page"]["questions"].as_array_mut() else {
+        return;
+    };
+    for q in qs.iter_mut().filter(|q| q["answer"].is_null()) {
+        let Some(m) = q["question_id"].as_str().map(|id| &mine[id]) else {
+            continue;
+        };
+        let (Some(text), Some(options)) = (m["text"].as_str(), m["options"].as_array()) else {
+            continue;
+        };
+        q["their_text"] = q["text"].clone();
+        q["text"] = json!(text);
+        q["options"] = json!(options);
+        if let Some(w) = m["why"].as_str() {
+            q["why"] = json!(w);
+        }
+    }
+}
 
 /// Where this computer is with a matter I took, as my phone is told it (`self.ask.take`, the phone's
 /// `take.ts` reads it): the Mac's pages read the same.
@@ -781,6 +806,9 @@ pub fn page(row: &ask::AskRow, events: &[Event]) -> Value {
                         });
                         if b["sources"].is_array() {
                             a["sources"] = b["sources"].clone();
+                        }
+                        if b["tentative"] == true {
+                            a["tentative"] = json!(true);
                         }
                         q["answer"] = a;
                     }
@@ -928,6 +956,7 @@ pub fn cards<A: Api, P: Phones>(n: &Node<A, P>) -> Value {
             v["take"] = t;
         }
         v["told"] = told_of(n.db(), &r.ask_id);
+        ask_me_words(&mut v);
         asks.push(v);
     }
     let drafts: Vec<Value> = crate::ask_send::drafts(n.db())

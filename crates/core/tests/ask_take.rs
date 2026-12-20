@@ -608,7 +608,7 @@ async fn received_by_the_clone_from_the_first_word_to_the_delivery() {
     w.brief().await;
     w.ai(
         json!({ "restated": "Add one export button", "steps": ["Add the button"], "unclear": [
-        { "item_id": "it_2", "theirs": "with the date", "why": "did not say which date", "question": "Is the date written as 2026-12-11 okay?" }] }),
+        { "item_id": "it_2", "theirs": "with the date", "why": "did not say which date", "question": "Is the date written as 2026-12-11 okay?", "options": ["Yes, 2026-12-11", "No, 20261211"] }] }),
     );
     let v = w.go().await;
     assert_eq!(of(&v, "ask.ack")[0]["restated"], "Add one export button");
@@ -616,6 +616,11 @@ async fn received_by_the_clone_from_the_first_word_to_the_delivery() {
     assert_eq!(
         (&q["by"], &q["about_item_id"]),
         (&json!("clone"), &json!("it_2"))
+    );
+    // Answers they can just tap, the recommended one first (2026-12-19).
+    assert_eq!(
+        (&q["options"], &q["recommended"]),
+        (&json!(["Yes, 2026-12-11", "No, 20261211"]), &json!(0))
     );
     assert!(
         notices(&v).is_empty(),

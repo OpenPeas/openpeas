@@ -333,6 +333,22 @@ export async function listMessages(q: Q, peer: string, limit = 80, before?: numb
   );
   return rows.reverse().map(rowToMsg);
 }
+/**
+ * Search chat history (chat info page): messages in this conversation whose text contains the words, newest first, at most limit. Only what is stored on this phone;
+ * retracted ones and covered ones not yet opened are skipped (otherwise the original text could be found). instr narrows down whole rows first, then only the text itself counts (field names, file names do not).
+ */
+export async function searchMessages(q: Q, peer: string, words: string, limit = 200): Promise<ChatMsg[]> {
+  const w = words.trim().toLowerCase();
+  if (!w) return [];
+  const rows = await q.all<MsgRow>('SELECT * FROM messages WHERE peer = ? AND retracted = 0 AND (masked = 0 OR revealed = 1) AND instr(lower(body), ?) > 0 ORDER BY COALESCE(server_ms, created_ms) DESC LIMIT ?', [peer, w, limit * 3]);
+  return rows.map(rowToMsg).filter((m) => m.text?.toLowerCase().includes(w)).slice(0, limit);
+}
+/** Clear chat history: delete only this phone's messages with him (his side, my other devices and the computer are untouched); the person, tasks and tier stay. Returns the files those messages referenced (the caller deletes the cache) */
+export async function clearMessages(q: Q, peer: string): Promise<string[]> {
+  const blobs = await blobsOf(q, 'peer = ?', [peer]);
+  await q.run('DELETE FROM messages WHERE peer = ?', [peer]);
+  return blobs;
+}
 /** Messages that may be shown in this task window: things I said there, and those attached to those tasks. Whether they count is decided by windowOf in window.ts */
 export async function windowRows(q: Q, taskId: string, askIds: string[]): Promise<ChatMsg[]> {
   const rows = await q.all<MsgRow>(`SELECT * FROM messages WHERE retracted = 0 AND ((dir = 'out' AND instr(body, ?) > 0)${askIds.length ? ` OR ask_id IN (${askIds.map(() => '?').join(', ')})` : ''})`, [`"window":{"task_id":${JSON.stringify(taskId)}}`, ...askIds]);

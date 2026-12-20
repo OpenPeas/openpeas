@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as C from './clone.ts';
 import * as K from './cloneCard.ts';
-import { cloneCards, SELF } from './cloneCards.ts';
+import { cloneCards, contactNotices, SELF } from './cloneCards.ts';
 import { homeAsks, tierOf } from '../screens/home/askCards.ts';
 import { contactsBadge, lastLineText, type ContactView } from './model.ts';
 import { applyLocal } from './ops.ts';
@@ -529,4 +529,16 @@ test('report (clone_report): not on home, no sound, recorded as one line in the 
   assert.equal(cards(b).length, 1);
   b = C.onNotice(b, { type: 'self.notice', notice_id: 'nt_pass', kind: 'clone_go', peer: LI, title: '', line: '', buttons: [], done: true }, 120);
   assert.equal(cards(b).length, 0);
+});
+
+test('intros and unanswered questions count on that contact: only ones after the chat was last seen; follow-ups and drafts do not count', () => {
+  const b = C.emptyBox();
+  b.notices = {
+    n1: { id: 'n1', kind: 'visitor_intent', peer: LI, title: 'Looking for you', line: 'Who: Li; About: outsourcing; Wants: a quote', at: 100 },
+    n2: { id: 'n2', kind: 'clone_question', peer: LI, title: 'Asked', line: 'Do you charge?', at: 300, question_id: 'q1' },
+    n3: { id: 'n3', kind: 'clone_fill', peer: null, title: 'Follow-ups', line: '', at: 300, questions: [{ question_id: 'q2', text: '1. Where did you work before' }] },
+  };
+  assert.deepEqual(contactNotices(b, () => 0), { [LI]: 2 });
+  assert.deepEqual(contactNotices(b, () => 200), { [LI]: 1 });
+  assert.deepEqual(contactNotices(b, () => 400), {});
 });

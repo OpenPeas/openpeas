@@ -3,12 +3,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import type { AskRec } from './book.ts';
+import { readAskMe, type AskRec } from './book.ts';
 import { newDraft } from './drafts.ts';
 import { planDue } from './due.ts';
 import { foldAsk, type AskEvent } from './fold.ts';
 import type { AskSelf, Brief, Draft, SaidRead } from './types.ts';
-import { answersOf, answerText, askingMe, askRow, backLines, byDays, checkLine, costLine, coveredWords, declineLines, draftNotes, draftRow, draftTop, dueLabel, entrustedTasks, fullText, fullView, headLine, howChecked, itemRows, itemsHead, logRows, partsOf, questionGroups, reviewing, saidNote, sinceLine, stoppedLine, topOf, troubleLine, versionLine, waitingMe, type ViewOpts } from './view.ts';
+import { answersOf, answerText, askingMe, askRow, backLines, byDays, checkLine, costLine, coveredWords, declineLines, draftNotes, draftRow, draftTop, dueLabel, entrustedTasks, fullText, fullView, headLine, howChecked, itemRows, itemsHead, logRows, asMine, partsOf, questionGroups, reviewing, saidNote, sinceLine, stoppedLine, topOf, troubleLine, versionLine, waitingMe, type ViewOpts } from './view.ts';
 
 const LOC = join(import.meta.dirname, '..', '..', 'i18n', 'locales');
 const en = JSON.parse(readFileSync(join(LOC, 'en.json'), 'utf8'));
@@ -99,6 +99,29 @@ test('top box, how each step reads after delegating; finished ones and ones wher
 
 const Q1 = (o: Record<string, unknown> = {}) => ev(LI, at(9, 20), { type: 'ask.question', by: 'clone', question_id: 'q1', text: 'Should the export include costs?', about_item_id: 'it_1', options: [{ label: 'Include', description: 'One more column' }, 'Leave out'], ...o });
 const ESC = () => ev(ME, at(9, 21), { type: 'ask.escalate', by: 'clone', question_id: 'q1' });
+
+test('2026-12-19: my clone put their question to me in my words with answers to tap; what it answered on its own call is listed so I can change it', () => {
+  const askMe = { q1: { text: 'Show costs in the export?', why: 'Decides whether the file gets one more column', options: [{ label: 'Show them', description: 'One more column' }, { label: 'Leave them out' }] } };
+  const r = rec([brief(), accept(), Q1(), ESC()], { askMe });
+  const g = questionGroups(r, O)[0];
+  assert.deepEqual([g.rows[0].text, g.rows[0].sub], ['Show costs in the export?', 'Decides whether the file gets one more column']);
+  // The answer page asks with my clone's answers, and the one I pick is what goes back
+  const shown = askingMe(r).map((q) => asMine(q, r.self));
+  assert.deepEqual(partsOf(shown)[0].options.map((x) => x.label), ['Show them', 'Leave them out']);
+  assert.deepEqual(answersOf(shown, 'o1'), [{ question_id: 'q1', picks: ['Leave them out'] }]);
+  // Answered on its own (not escalated, its own call): listed under "Your clone answered", marked as its guess
+  const own = rec([brief(), accept(), Q1(), ev(ME, at(9, 25), { type: 'ask.answer', by: 'clone', question_id: 'q1', text: 'Leave them out.', tentative: true })]);
+  const o2 = questionGroups(own, O)[0];
+  assert.deepEqual([o2.title, o2.rows[0].sub, o2.rows[0].tag], ['Your clone answered', 'Leave them out.', 'Your clone’s best guess for now. You confirm it at review']);
+  // Answered straight from the brief (with where): nothing for me to look at
+  const sure = rec([brief(), accept(), Q1(), ev(ME, at(9, 25), { type: 'ask.answer', by: 'clone', question_id: 'q1', text: 'Leave them out.', sources: [{ name: 'Brief', part: 'Want' }] })]);
+  assert.deepEqual(questionGroups(sure, O), []);
+});
+
+test('2026-12-19: readAskMe keeps only questions in plain words with 2 to 4 answers', () => {
+  const x = readAskMe({ q1: { text: 'Which?', options: [{ label: 'A' }, { label: 'B', description: 'b' }, { label: '' }] }, q2: { text: 'One?', options: [{ label: 'A' }] }, q3: { options: [{ label: 'A' }, { label: 'B' }] } });
+  assert.deepEqual(x, { q1: { text: 'Which?', options: [{ label: 'A' }, { label: 'B', description: 'b' }] } });
+});
 
 test('the other side\'s clone asks and my clone cannot answer: turns orange to go and reply; what is written when answered or found; ones answered only from what is in the brief do not bother me', () => {
   const plain = rec([brief(), accept(), Q1()]);

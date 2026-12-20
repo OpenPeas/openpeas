@@ -2081,7 +2081,11 @@
     "serverOldTitle": "Tu servidor de cuentas aún no está actualizado, así que los contactos no están disponibles",
     "serverOldBody": "Cuando se actualice, podrás agregar gente y hablar con ella aquí.",
     "updateTitle": "Actualiza OpenPeas para usar los contactos",
-    "noCode": "Tu código aún no ha llegado. Vuelve a mirar cuando tengas conexión."
+    "noCode": "Tu código aún no ha llegado. Vuelve a mirar cuando tengas conexión.",
+    "pin": "Fijar",
+    "unpin": "Dejar de fijar",
+    "deleteChat": "Eliminar",
+    "deleteChatSure": "Confirmar"
   },
   "newFriends": {
     "title": "Nuevos amigos",
@@ -2176,6 +2180,11 @@
     "takeModeBody": "La próxima tarea de {{name}} usará la nueva opción. Las que ya están en marcha no cambian."
   },
   "contactChat": {
+    "whoClone": "Tu clon responde por ti",
+    "whoWork": "Tu clon responde y hace el trabajo",
+    "whoMe": "Respondes tú mismo",
+    "whoOff": "Tu clon está desconectado",
+    "whoChange": "Cambiar",
     "today": "Hoy {{t}}",
     "yesterday": "Ayer {{t}}",
     "onDate": "{{d}}/{{m}} {{t}}",
@@ -2584,6 +2593,7 @@
     "sinceSent": "Envío: {{t}}",
     "sinceDelivered": "Terminó: {{t}}",
     "didntAnswer": "Tu clon no encontró la respuesta en el encargo y no contestó por ti.",
+    "putToYou": "Tu clon revisó el encargo y el proyecto, pero esto cambia el resultado y te toca decidir. Toca una opción.",
     "theyKnow": "{{name}} sabe que se espera tu respuesta.",
     "askedAt": "Preguntado al hacer “{{item}}”.",
     "yourCall": "Tu respuesta cuenta como decisión tuya y queda en esta tarea.",
@@ -3233,7 +3243,7 @@
     "webNote": "{{name}} chatea desde la web. Nuestro servidor puede leer esta conversación",
     "webTextOnly": "A quien está en la web solo puedes enviar texto desde el teléfono.",
     "webDeleteBody": "Este chat web se borrará para {{name}} y de tus teléfonos y computadoras, y tu clon olvidará a {{name}}. {{name}} no recibe aviso y necesitará tu permiso para volver a hablar.",
-    "fillNote": "Tu clon lo recordará y responderá así en adelante",
+    "fillNote": "Tu clon recuerda lo que respondas. Lo demás puede esperar.",
     "forgetRow": "Que el clon de {{name}} me olvide",
     "forgetTitle": "¿Que el clon de {{name}} te olvide?",
     "forgetBody": "Se borra lo que recuerda de ti y la próxima vez será como la primera. Los mensajes se conservan.",
@@ -3266,7 +3276,17 @@
     "quizGot": "{{n}} aciertos",
     "quizImage": "Hice el quiz del clon de {{name}}",
     "recapTitle": "De qué hablé con el clon de {{name}}",
-    "cloneOf": "El clon de {{name}}"
+    "cloneOf": "El clon de {{name}}",
+    "askedSep": ", ",
+    "askedBy": "Preguntó {{names}}",
+    "askedByMore": "Preguntaron {{names}} y {{more}} más",
+    "askedByN": "Preguntaron {{n}} personas",
+    "askedByN_one": "Preguntó {{n}} persona",
+    "askedBySomeone": "Alguien preguntó",
+    "skip": "Saltar por ahora",
+    "skipped": "Saltada. Si alguien vuelve a preguntarlo, tu clon te la guardará otra vez.",
+    "undoSkip": "Deshacer",
+    "tellClone": "Decírselo a tu clon"
   },
   "pickId": {
     "title": "Elige tu ID",
@@ -3485,5 +3505,22 @@
       "busy": "Demasiadas solicitudes hoy. Inténtalo más tarde.",
       "other": "No se completó. Inténtalo más tarde.",
       "yourComputer": "tu computadora"
+  },
+  "chatInfo": {
+    "title": "Info del chat",
+    "search": "Buscar en el chat",
+    "searchHint": "Busca lo que se han dicho",
+    "searchNone": "No se encontró «{{q}}»",
+    "me": "Tú",
+    "pin": "Fijar chat",
+    "clear": "Vaciar el historial",
+    "clearTitle": "¿Vaciar el historial con {{name}}?",
+    "clearBody": "Solo en este teléfono. Sigue en el lado de {{name}}, en tu computadora y en tus otros dispositivos. Las tareas encargadas y cómo tu clon atiende a {{name}} no cambian.",
+    "clearConfirm": "Vaciar",
+    "cleared": "Vaciado",
+    "clearFailed": "No se pudo vaciar. Inténtalo en un momento.",
+    "tilePhoto": "Fotos",
+    "tileCamera": "Cámara",
+    "tileFile": "Archivo"
   }
 }

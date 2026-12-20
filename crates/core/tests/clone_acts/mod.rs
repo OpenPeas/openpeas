@@ -1611,16 +1611,18 @@ async fn one_card_a_day() {
     assert_eq!(q.len(), 3);
     assert_eq!(c[1]["push"], "people_decide");
     for x in &q {
-        assert!(
-            x["text"]
-                .as_str()
-                .unwrap()
-                .starts_with("Asked by 2 people: "),
-            "{x}"
-        );
+        // Who asked is beside the question (the names they gave), never in it.
+        assert_eq!(x["asked_n"], 2, "{x}");
+        assert_eq!(x["asked_by"].as_array().unwrap().len(), 2, "{x}");
+        assert!(!x["text"].as_str().unwrap().contains("Bob"), "{x}");
         assert!(!x["text"].as_str().unwrap().contains("cat"));
     }
-    assert!(!c[1].to_string().contains("Bob"));
+    assert!(
+        c[1]["line"]
+            .as_str()
+            .unwrap()
+            .contains("Asked by 2 people: ")
+    );
     // Answered together; a secret, a question that is somebody's, nothing at all: none is kept.
     let a = |i: usize, t: &str| json!({ "question_id": q[i]["question_id"], "text": t });
     for bad in [
@@ -1645,6 +1647,11 @@ async fn one_card_a_day() {
     assert_eq!(r["outcome"], "done");
     assert_eq!(w.db(learn::all).await.len(), 3);
     assert_eq!(w.db(learn::open).await.len(), 1);
+    // "Skip for now": the last one goes, nothing is kept for it.
+    let skip = json!({ "answers": [{ "question_id": q[1]["question_id"], "skip": true }] });
+    assert_eq!(w.phone(skip).await["outcome"], "done");
+    assert_eq!(w.db(learn::all).await.len(), 3);
+    assert!(w.db(learn::open).await.is_empty());
 }
 
 // ---------------------------------------------------------------- what it must not do

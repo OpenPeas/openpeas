@@ -52,7 +52,7 @@ targets:
         # key whose private half signs every update. The app asks
         # once whether to update automatically, so Sparkle's own first-launch prompt is off.
         SUFeedURL: https://openpeas.com/downloads/appcast.xml
-        SUPublicEDKey: XfBt2a0TWEMU+SQRBHUPYUYr0mNpkTLi/E20kiCw53w= # gitleaks:allow (public half; the private one is in a keychain)
+        SUPublicEDKey: 5ZqLyimuuuw4GSr/1YwhoRCwxkCeRc+09kv3mFxbfmA= # gitleaks:allow (public half; the private one is in a keychain)
         SUEnableAutomaticChecks: true # privacy policy: at launch and about once a day
         SUScheduledCheckInterval: 86400
         SUVerifyUpdateBeforeExtraction: true

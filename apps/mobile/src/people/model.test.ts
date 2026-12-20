@@ -3,13 +3,27 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { trEn as tr } from './testTr.test-helper.ts';
-import { checkAddEmail, contactsBadge, deleteSheet, lastLineText, listTime, matches, mutedFromNotify, notifyFromMuted, requestFace, requestName, sortContacts, sortRequests, type ContactView } from './model.ts';
+import { checkAddEmail, contactsBadge, deleteSheet, inChatList, lastLineText, listTime, matches, mutedFromNotify, notifyFromMuted, requestFace, requestName, sortContacts, sortRequests, type ContactView } from './model.ts';
 
 const c = (id: string, extra: Partial<ContactView> = {}): ContactView => ({ account_id: id, email: `${id}@example.com`, notify: 'all', reach: 'ok', since_ms: 1000, ...extra });
 
 test('sorted by latest activity, the most recent on top; those with no activity by the time they became a contact', () => {
   const list = sortContacts([c('a', { lastAt: 10 }), c('b', { lastAt: 30 }), c('c', { since_ms: 20 })]);
   assert.deepEqual(list.map((x) => x.account_id), ['b', 'c', 'a']);
+});
+
+test('pinned ones come above the rest, and among themselves are still sorted by latest activity', () => {
+  const list = sortContacts([c('a', { lastAt: 10, pinned: 5 }), c('b', { lastAt: 30 }), c('c', { lastAt: 20, pinned: 1 })]);
+  assert.deepEqual(list.map((x) => x.account_id), ['c', 'a', 'b']);
+});
+
+test('a chat deleted by swiping left stays off the list until a newer message, an unread one, or something waiting for my decision', () => {
+  assert.equal(inChatList(c('a', { lastAt: 50 })), true);
+  assert.equal(inChatList(c('a', { lastAt: 50, chatHidden: 60 })), false);
+  assert.equal(inChatList(c('a', { chatHidden: 60 })), false);
+  assert.equal(inChatList(c('a', { lastAt: 70, chatHidden: 60 })), true);
+  assert.equal(inChatList(c('a', { lastAt: 50, chatHidden: 60, unread: 1 })), true);
+  assert.equal(inChatList(c('a', { lastAt: 50, chatHidden: 60, decide: 1 })), true);
 });
 
 test('number on the bottom bar "Contacts": unread messages plus add requests to me; those awaiting my decision count in home and are not counted again here; people with notifications off still count', () => {

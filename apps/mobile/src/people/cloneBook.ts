@@ -7,7 +7,7 @@ import type { CloneEvent } from './core.ts';
 import type { Db } from './db/db.ts';
 import * as R from './repo.ts';
 import type { ChatMsg } from './repo.ts';
-import { chatOf, dropNotice, dropPending, emptyBox, forgetIn, onHeard, onMine, onNotice, onPending, onSaid, onThinking, onWebReply, type Box, type CloneChat, type Job, type Pending } from './clone.ts';
+import { chatOf, dropNotice, dropPending, emptyBox, forgetIn, onHeard, onMine, onNotice, onPending, onSaid, onThinking, onWebReply, type Box, type CloneChat, type Job, type Pending, type Said } from './clone.ts';
 
 export type CloneDeps = {
   db: Db;
@@ -182,10 +182,10 @@ export class CloneBook {
     const { [noticeId]: _n, ...notices } = this.box.notices;
     return this.start({ id: this.d.uuid(), what: 'answer', at: this.now(), peer: n.peer, question_id: n.question_id, text: said, notice: n }, { ...this.box, notices });
   }
-  /** "Add a few lines": each one answered counts, those not written are kept */
-  answers(noticeId: string, list: { question_id: string; text: string }[]): Went | null {
+  /** "Add a few lines": each one answered or skipped counts, those not written are kept */
+  answers(noticeId: string, list: Said[]): Went | null {
     const n = this.box.notices[noticeId];
-    const said = list.map((x) => ({ question_id: x.question_id, text: x.text.trim() })).filter((x) => x.text);
+    const said: Said[] = list.flatMap((x): Said[] => ('skip' in x ? [x] : x.text.trim() ? [{ question_id: x.question_id, text: x.text.trim() }] : []));
     if (!n || !said.length) return null;
     const { [noticeId]: _n, ...notices } = this.box.notices;
     return this.start({ id: this.d.uuid(), what: 'answers', at: this.now(), peer: null, list: said, notice: n }, { ...this.box, notices });

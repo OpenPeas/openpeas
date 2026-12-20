@@ -11,7 +11,7 @@ import { cancelToPc, onPeopleKeysMsg, onSyncChange, pcHas, reachable, sendToPc, 
 import { cloneApi, type Call } from './api.ts';
 import type { PeopleSaved } from './cache.ts';
 import { attachWebTalk } from './chat.ts';
-import { emptyBox, lookOf, mergeThreads, NO_CHAT, readSettings, readState, readThreads, webRow, type Box, type CloneChat, type CloneInfo, type CloneLook } from './clone.ts';
+import { emptyBox, lookOf, mergeThreads, NO_CHAT, readSettings, readState, readThreads, webRow, type Box, type CloneChat, type CloneInfo, type CloneLook, type Said } from './clone.ts';
 import { CloneBook, type Went } from './cloneBook.ts';
 import type { AskCard, IntroCard } from './cloneCard.ts';
 import type { CloneEvent, PeopleCore } from './core.ts';
@@ -245,7 +245,7 @@ export const clone = {
     if (bare) bare.setData({ ...bare.data(), wakeOff: true });
   },
   answer: (noticeId: string, text: string) => said(book?.answer(noticeId, text)),
-  answers: (noticeId: string, list: { question_id: string; text: string }[]) => said(book?.answers(noticeId, list)),
+  answers: (noticeId: string, list: Said[]) => said(book?.answers(noticeId, list)),
   approve: (id: string, text?: string) => said(book?.approve(id, text)),
   /** "Let the clone handle it" */
   go: (noticeId: string) => said(book?.go(noticeId)),

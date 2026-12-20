@@ -1886,8 +1886,17 @@
 "p.contacts.serverOldBody" = "更新されると、ここで人を追加して話せます。";
 "p.contacts.updateTitle" = "連絡先を使うには OpenPeas を更新してください";
 "p.contacts.noCode" = "コードはまだ届いていません。つながったらもう一度見てください";
+"p.contacts.pin" = "ピン留め";
+"p.contacts.unpin" = "ピン留めを外す";
+"p.contacts.deleteChat" = "削除";
+"p.contacts.deleteChatSure" = "削除する";
 "p.newFriends.title" = "新しい友だち";
 "p.newFriends.none" = "新しいリクエストはありません";
+"p.contactChat.whoClone" = "分身があなたの代わりに対応中";
+"p.contactChat.whoWork" = "分身が対応して作業も進めています";
+"p.contactChat.whoMe" = "今はあなた自身が返信";
+"p.contactChat.whoOff" = "分身はオフライン";
+"p.contactChat.whoChange" = "変更";
 "p.contactChat.today %@" = "今日 %@";
 "p.contactChat.yesterday %@" = "昨日 %@";
 "p.contactChat.onDate %@ %@ %@" = "%1$@月%2$@日 %3$@";
@@ -3015,6 +3024,8 @@
 "p.home.ask.moreTitle %@" = "%@さんが分身にもう1つ作ってほしいそうです";
 "p.home.ask.needLook" = "入力待ち · 確認";
 "p.home.ask.cloneStuck %@" = "%@さんの質問に分身が答えられません";
+"p.home.ask.moreFrom %@" = "ほか %@ 件";
+"p.home.ask.moreNew %@" = "ほかに新着 %@ 件";
 "p.home.ask.cloneSaidWait %@" = "分身は%@さんに「本人に確認してから返事します」と伝えました";
 "p.home.ask.foundYou %@ %@" = "%1$@さんから：%2$@";
 "p.home.ask.draftFor %@" = "分身が%@さんへの一言を用意しました";
@@ -3064,6 +3075,8 @@
 "p.tp.clone.tierMeNote %@" = "分身は話しません。%@さんの話も頼みごとも、あなたが自分で対応します。";
 "p.tp.clone.tierReceiveNote %@" = "まず分身が%@さんと話して内容を確かめます。引き受けるかはあなたが決めます。";
 "p.tp.clone.tierWorkNote %@" = "%@さんの頼みごとは届いたらすぐ始め、終わったらそのまま渡します。確認は不要です。";
+"p.mac.deleteChatTitle %@" = "%@さんとのチャットを削除しますか？";
+"p.mac.deleteChatBody %@" = "このパソコンからメッセージが消えます。%@さんは連絡先のままで、どちらかが話すとこの行は戻ります。";
 "p.mac.loadOlder" = "もっと前を見る";
 "p.mac.wakeBody" = "誰かがあなたを訪ねてきたら、まず分身が応対します。";
 "p.mac.wake" = "起こす";

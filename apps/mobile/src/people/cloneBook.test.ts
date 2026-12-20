@@ -242,6 +242,17 @@ test('several lines waiting on me: show the latest, say how many more; "Don\'t s
   assert.equal(book.chat(LI).line, null, 'it was not going out anyway, nothing to say');
 });
 
+test('add a few lines: one answered, one skipped, one left; who asked comes through', async () => {
+  const { book, st } = await make();
+  await book.on({ t: 'notice', p: { notice_id: 'nt_s', kind: 'clone_questions', title: 'x', line: 'x', questions: [{ question_id: 'a', text: 'A', asked_by: ['Sam'], asked_n: 1 }, { question_id: 'b', text: 'B' }, { question_id: 'c', text: 'C' }] }, at: 10 });
+  assert.deepEqual(book.box.notices.nt_s.questions?.[0], { question_id: 'a', text: 'A', asked_by: ['Sam'], asked_n: 1 });
+  book.answers('nt_s', [{ question_id: 'a', text: 'Answer A' }, { question_id: 'b', skip: true }]);
+  await book.idle();
+  assert.deepEqual(st.sent[0].payload, { type: 'clone.set', answers: [{ question_id: 'a', text: 'Answer A' }, { question_id: 'b', skip: true }] });
+  await book.onResult(result(st.sent[0].id, { outcome: 'done' }));
+  assert.deepEqual(book.box.notices.nt_s.questions, [{ question_id: 'c', text: 'C' }]);
+});
+
 test('add a few lines with only one answered: the unwritten one stays', async () => {
   const { book, st } = await make();
   await book.on({ t: 'notice', p: { notice_id: 'nt_f', kind: 'clone_questions', title: 'x', line: 'x', questions: [{ question_id: 'a', text: 'A' }, { question_id: 'b', text: 'B' }] }, at: 10 });

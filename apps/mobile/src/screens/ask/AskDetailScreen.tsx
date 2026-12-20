@@ -17,7 +17,7 @@ import { askBook, peerName, useAsk, useCovered, useViewOpts } from '../../people
 import type { AskRec } from '../../people/ask/book.ts';
 import { isFinal, type Question } from '../../people/ask/fold.ts';
 import { addMeaning, meaningOf, withMeaning } from '../../people/ask/gloss.ts';
-import { canRetry, cloneTalk, costLine, headLine, itemRows, itemsHead, questionGroups, restateOff, reviewing, sinceLine, tentative, topOf, troubleLine, versionLine, withSource, type QGroup } from '../../people/ask/view.ts';
+import { canRetry, cloneTalk, costLine, headLine, itemRows, itemsHead, questionGroups, reviewing, sinceLine, tentative, topOf, troubleLine, versionLine, withSource, type QGroup } from '../../people/ask/view.ts';
 import { useAskLogCount } from '../../people/askLogApp.ts';
 import { winCount } from './askWindowView.ts';
 import { DraftPage } from './DraftScreen';
@@ -150,8 +150,6 @@ function Detail({ r, navigation }: { r: AskRec; navigation: any }) {
         {top ? (
           <TopBlock top={top} onLong={theirWords ? () => onTheirs({ msg_id: theirId, text: theirWords, at: f.last_event_at ?? 0 }) : undefined}>
             {top.resend ? <PillButton compact label={tr('contactChat.failed')} onPress={() => void book.resend(id)} style={{ marginTop: 6 }} /> : null}
-            {/* His clone understood it differently: revising the requirements is in this block (same page as that item in the "..." menu) */}
-            {restateOff(r) ? <PillButton compact label={tr('ask.changeAsk')} onPress={() => navigation.navigate('AskEdit', { ask: id })} style={{ marginTop: 6, backgroundColor: t.card }} /> : null}
           </TopBlock>
         ) : null}
         {/* A step that was not delivered (not the brief, not a cancellation): can be resent here too */}

@@ -17,7 +17,7 @@ import { uuid4 } from '../../sync/wire.ts';
 import { dueOf } from './due.ts';
 import { foldAsk, isFinal, lastEventId, type AskEvent, type Folded, type Item } from './fold.ts';
 import { answerDraft, applyFix, askIdOf, briefAt, briefOf, diffBrief, newDraft, onDraftMsg, readTrouble, rebase, revisePayload, reviseDraft, skipDraft, swapBrief, troubleOn, undoPayload, undoRevise } from './drafts.ts';
-import type { AskSelf, Brief, CheckDecision, Draft, DraftAnswer, GoOn, Job, SaidRead, TakeTap, Trouble } from './types.ts';
+import type { AskMe, AskSelf, Brief, CheckDecision, Draft, DraftAnswer, GoOn, Job, SaidRead, TakeTap, Trouble } from './types.ts';
 import { needsVersion, readTake, resultFor, runOutcome, tapAnswered, tapPayload, tapStillValid } from './take.ts';
 
 export type AskRec = {
@@ -105,6 +105,16 @@ export const pushFor = (type: string, extra: Record<string, unknown>): PushClass
   return PUSH[type] ?? 'none';
 };
 /** decisions of self.ask.check: unrecognised ones are skipped; the first option is always what the other side is doing now */
+/** self.ask.ask_me's questions, by question_id: kept only with plain words and 2 to 4 answers to tap */
+export function readAskMe(x: unknown): Record<string, AskMe> {
+  const out: Record<string, AskMe> = {};
+  for (const [id, q] of Object.entries((x ?? {}) as Record<string, any>)) {
+    const options = (Array.isArray(q?.options) ? q.options : []).filter((o: any) => o && typeof o.label === 'string' && o.label.trim()).slice(0, 4).map((o: any) => ({ label: o.label, ...(typeof o.description === 'string' && o.description ? { description: o.description } : {}) }));
+    if (typeof q?.text !== 'string' || !q.text.trim() || options.length < 2) continue;
+    out[id] = { text: q.text, ...(typeof q.why === 'string' && q.why ? { why: q.why } : {}), options };
+  }
+  return out;
+}
 const checkDecisions = (v: unknown[]): CheckDecision[] =>
   v.flatMap((d: any) => {
     if (!d || typeof d.decision_id !== 'string' || typeof d.chose !== 'string') return [];
@@ -540,9 +550,13 @@ export class AskBook {
           // Whether the understanding restated by the other side's clone matched (a mismatch gets a card on home); an old copy of the same restatement does not overwrite a new one
           const v = p.verdict;
           if (!ask || !str(p.event_id) || (v !== 'match' && v !== 'mismatch') || (this.asks.get(ask)?.self.restate?.at ?? 0) > o.at) return;
-          await this.setSelf(ask, { restate: { event_id: str(p.event_id)!, verdict: v, ...(str(p.note) ? { note: str(p.note) } : {}), at: o.at } });
+          await this.setSelf(ask, { restate: { event_id: str(p.event_id)!, verdict: v, ...(str(p.note) ? { note: str(p.note) } : {}), ...(p.told === true ? { told: true } : {}), at: o.at } });
           return this.changed(of());
         }
+        case 'self.ask.ask_me':
+          // My clone's own wording of their questions, with answers to tap: the computer's whole copy each time
+          if (ask && p.questions && typeof p.questions === 'object') await this.setSelf(ask, { askMe: readAskMe(p.questions) });
+          return this.changed(of());
         case 'self.notice': {
           // The computer's "about to be due" (protocol-people section 6): this phone records the item as reminded, and the local one no longer fires (once each).
           // Other kinds: home now computes from the items in its own ledger and does not rely on this card

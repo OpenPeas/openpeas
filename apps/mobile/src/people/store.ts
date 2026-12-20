@@ -1187,6 +1187,34 @@ export const people = {
     if (web.row) void afterDrop(web.row, false);
     void afterDrop(who, !!web.account);
   },
+  /** Pin this conversation (chat info page): kept on this phone only, sorted to the top of the contacts page; records when it was pinned */
+  setPinned(accountId: string, on: boolean) {
+    setData({ ...st.data, contacts: st.data.contacts.map((c) => (c.account_id === accountId ? (on ? { ...c, pinned: Date.now() } : (({ pinned: _drop, ...rest }) => rest)(c)) : c)) });
+  },
+  /** Search chat history: messages with him on this phone whose text contains the words, newest first */
+  async searchTalk(accountId: string, words: string): Promise<ChatMsg[]> {
+    return db ? R.searchMessages(db, accountId, words).catch(() => [] as ChatMsg[]) : [];
+  },
+  /** Clear chat history: only this phone's messages and the grey lines only I see (tier switches); the person, tasks handed off and tier stay. Returns whether it worked */
+  async clearTalk(accountId: string): Promise<boolean> {
+    if (!db) return false;
+    const blobs = await db.tx((q) => R.clearMessages(q, accountId)).catch(() => null);
+    if (!blobs) return false;
+    dropFiles(blobs);
+    patchContact(accountId, (c) => (({ tierLog: _drop, ...rest }) => ({ ...rest, last: { kind: 'none' as const } }))(c));
+    bumpChat(accountId);
+    return true;
+  },
+  /** Delete a chat from the contacts list (swipe left). A web conversation is deleted as a whole, everywhere (same as Delete on its profile page);
+   * a contact stays a contact: the row leaves the list on the spot, this phone's messages with them are cleared, and the row comes back when something new comes or goes */
+  deleteChat(accountId: string): void {
+    if (isWeb(accountId)) {
+      people.remove(accountId);
+      return;
+    }
+    patchContact(accountId, (c) => (({ pinned: _drop, ...rest }) => ({ ...rest, unread: 0, chatHidden: Date.now() }))(c));
+    void people.clearTalk(accountId);
+  },
   /** Which tier for this person: switch on the spot and tell my other devices via self.contact.meta (the server cannot see it) */
   setTier(accountId: string, tier: Tier) {
     setData({ ...st.data, contacts: st.data.contacts.map((c) => (c.account_id === accountId ? { ...c, tier, tierLog: addMove(c.tierLog, c.tier, tier, Date.now()) } : c)) });

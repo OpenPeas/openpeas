@@ -644,9 +644,10 @@ async fn an_old_round_is_let_be_and_quota_stops_the_round() {
 
 // ================================================================ while it is done
 
-/// the taker's clone's restatement checked against the brief (a card
-/// only when it does not match); its question answered from the brief with where it says so, or
-/// passed to me (`ask.escalate` and a card); a question to me in person is a card, no AI.
+/// the taker's clone's restatement checked against the brief (a real misunderstanding set right
+/// with their clone by mine, no card); its question answered from the brief with where it says so,
+/// on my clone's own call (tentative), or passed to me (`ask.escalate`, a card, and my clone's own
+/// wording with answers to tap, `self.ask.ask_me`); a question to me in person is a card, no AI.
 #[tokio::test]
 async fn their_clone_is_answered_or_passed_to_me_and_its_restatement_checked() {
     let side = Mutex::new(Fake::new());
@@ -696,11 +697,15 @@ async fn their_clone_is_answered_or_passed_to_me_and_its_restatement_checked() {
         ask::set_claimed(&f.db, ASK, PC, NOW).unwrap();
     }
     let ai = Canned::new(vec![
-        says(json!({ "match": false, "note": "The date in the file name is missing" })),
         says(
-            json!({ "answer": "The brief says the file name has the date, use 2026-12-10", "sources": [ { "name": "brief", "part": "What counts as done" } ] }),
+            json!({ "match": false, "note": "They plan to leave the date out of the file name", "say": "The brief asks for the date in the file name, please keep it." }),
         ),
-        says(json!({ "answer": null, "sources": [] })),
+        says(
+            json!({ "answer": "The brief says the file name has the date, use 2026-12-10", "from_brief": true, "sources": [ { "name": "brief", "part": "What counts as done" } ] }),
+        ),
+        says(
+            json!({ "answer": null, "ask_owner": { "text": "Which color for the export button?", "why": "It is the first thing people see", "options": [ { "label": "Blue, like the rest", "note": "Matches the other buttons" }, { "label": "Green", "note": "Stands out more" } ] } }),
+        ),
     ]);
     let env = env();
     ask_send::round(&side, &&srv, &ai, &env).await.unwrap();
@@ -710,7 +715,21 @@ async fn their_clone_is_answered_or_passed_to_me_and_its_restatement_checked() {
         (r["verdict"].as_str(), r["event_id"].as_str()),
         (Some("mismatch"), Some(M2))
     );
-    assert_eq!(f.notices("ask_mismatch").len(), 1);
+    assert_eq!(r["told"], true);
+    assert!(f.notices("ask_mismatch").is_empty(), "not put to me");
+    let c = f.last("chat.say");
+    assert_eq!(
+        (
+            c["by"].as_str(),
+            c["context"]["ask_id"].as_str(),
+            c["text"].as_str()
+        ),
+        (
+            Some("clone"),
+            Some(ASK),
+            Some("The brief asks for the date in the file name, please keep it.")
+        )
+    );
     let a = f.last("ask.answer");
     assert_eq!(
         (a["by"].as_str(), a["question_id"].as_str()),
@@ -727,8 +746,14 @@ async fn their_clone_is_answered_or_passed_to_me_and_its_restatement_checked() {
     assert_eq!(n.len(), 2, "q_2 passed to me, q_3 asked me in person");
     assert!(
         n.iter()
-            .any(|x| x["line"] == "Li Qin’s clone asked something your clone can’t answer")
+            .any(|x| x["line"] == "Which color for the export button?"),
+        "the card says my clone's question"
     );
+    let me = f.last("self.ask.ask_me");
+    let q2 = &me["questions"]["q_2"];
+    assert_eq!(q2["options"][0]["label"], "Blue, like the rest");
+    assert_eq!(q2["options"][1]["description"], "Stands out more");
+    assert_eq!(q2["why"], "It is the first thing people see");
     assert!(
         n.iter()
             .any(|x| x["line"] == "Li Qin asks: Needed before Friday?")
@@ -745,6 +770,85 @@ async fn their_clone_is_answered_or_passed_to_me_and_its_restatement_checked() {
     ask_send::round(&side, &&srv, &ai, &env).await.unwrap();
     assert_eq!(ai.jobs().len(), 3);
     assert_eq!(side.lock().await.sent("ask.answer").len(), 1);
+}
+
+/// my clone looks in the project of a matter I sent before passing their question to me, and what
+/// it settles on its own call (not straight from the brief) goes as tentative.
+#[tokio::test]
+async fn their_question_is_looked_up_in_my_project_and_its_own_call_is_tentative() {
+    let side = Mutex::new(Fake::new());
+    let srv = Srv::default();
+    *srv.owner.lock().unwrap() = Some(PC.into());
+    {
+        let f = side.lock().await;
+        matter(
+            &f,
+            &[(
+                M2,
+                ev(
+                    "ask.question",
+                    M1,
+                    json!({ "question_id": "q_1", "text": "Which export format, the README one?", "to": "clone" }),
+                ),
+            )],
+            PC,
+            None,
+        );
+        ask::set_claimed(&f.db, ASK, PC, NOW).unwrap();
+        let link = ask::TaskLink {
+            project: Some("app".into()),
+            ..Default::default()
+        };
+        ask::set_task_link(&f.db, ASK, &link, NOW).unwrap();
+    }
+    let ai = Canned::new(vec![says(
+        json!({ "answer": "CSV, as the project's readme says", "from_brief": false, "sources": [ { "name": "README.md", "part": "top" } ] }),
+    )]);
+    ask_send::round(&side, &&srv, &ai, &env()).await.unwrap();
+    let jobs = ai.jobs();
+    assert!(jobs[0].prompt.contains("What the owner's project shows"));
+    assert!(jobs[0].prompt.contains("Export tool."), "the readme is in");
+    let f = side.lock().await;
+    let a = f.last("ask.answer");
+    assert_eq!(
+        (a["question_id"].as_str(), a["tentative"].as_bool()),
+        (Some("q_1"), Some(true))
+    );
+    assert_eq!(a["sources"][0]["name"], "README.md");
+    assert!(f.sent("ask.escalate").is_empty(), "not put to me");
+}
+
+/// what my clone answered and what it would ask me instead, as read.
+#[test]
+fn my_clones_answer_and_its_question_for_me_are_read() {
+    let src = json!([ { "name": "brief", "part": "Want" } ]);
+    let p = |v: Value| ask_send::parse_answer(&v).map(|(_, s, t)| (s.len(), t));
+    assert_eq!(
+        p(json!({ "answer": "x", "from_brief": true, "sources": src })),
+        Some((1, false))
+    );
+    assert_eq!(
+        p(json!({ "answer": "x", "from_brief": true })),
+        Some((0, true)),
+        "from the brief with nowhere named: its own call"
+    );
+    assert_eq!(p(json!({ "answer": "x", "sources": src })), Some((1, true)));
+    assert_eq!(p(json!({ "answer": null })), None);
+    let q = |o: Value| {
+        ask_send::parse_ask_owner(
+            &json!({ "ask_owner": { "text": "Which?", "options": o } }),
+            pocketpane_core::clone::words::Lang::En,
+        )
+    };
+    assert!(
+        q(json!([ { "label": "A" } ])).is_none(),
+        "one answer is no choice"
+    );
+    let two = q(json!([ { "label": "A", "note": "a" }, { "label": "B" } ])).unwrap();
+    assert_eq!(
+        two["options"][0],
+        json!({ "label": "A", "description": "a" })
+    );
 }
 
 /// A file of a matter as its reference, and the service's parts of it.
@@ -2164,14 +2268,15 @@ async fn past_todays_limit_it_goes_to_me() {
     assert!(ai.jobs().is_empty(), "no AI past the limit");
     let f = side.lock().await;
     assert_eq!(f.last("ask.escalate")["question_id"], "q_1");
-    // Both go to me; told of it once a day, not at each.
+    // The question goes to me, told of it once a day; the restatement is not put to me at all
+    // (their clone works from the whole brief).
+    assert!(f.notices("ask_mismatch").is_empty());
     assert!(
-        f.notices("ask_mismatch")[0]["line"]
+        f.notices("ask_their_question")[0]["line"]
             .as_str()
             .unwrap()
-            .contains("Your clone has checked enough for Li Qin today")
+            .contains("Your clone has answered Li Qin enough today")
     );
-    assert!(f.notices("ask_their_question").is_empty());
     drop(f);
     // Their sentences and my answers for them, counted together.
     let f = Fake::new();

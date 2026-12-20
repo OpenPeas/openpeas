@@ -222,9 +222,12 @@ enum People {
     static func badge(_ s: PeopleState) -> Int { s.contacts.reduce(0) { $0 + max(0, $1.unread) } }
 
     /// Newest first; the same time by id (contacts.md 3.4).
-    static func sorted(_ list: [Person]) -> [Person] {
+    /// Latest move on top; pinned ones (this computer's, PeopleMarks) above all others, among themselves also by latest move.
+    static func sorted(_ list: [Person], pinned: [String: Double] = [:]) -> [Person] {
         list.sorted { a, b in
-            a.movedAt != b.movedAt ? a.movedAt > b.movedAt : a.id < b.id
+            let pa = pinned[a.id] != nil, pb = pinned[b.id] != nil
+            if pa != pb { return pa }
+            return a.movedAt != b.movedAt ? a.movedAt > b.movedAt : a.id < b.id
         }
     }
 

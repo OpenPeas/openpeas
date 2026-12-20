@@ -82,6 +82,8 @@ struct AskAnswer: Equatable {
     var who: String
     var at: Double
     var sources: [String]
+    /// My clone's own call (not straight from the brief): I can change it.
+    var tentative = false
 }
 
 /// A question of the matter (the phone's `Question`).
@@ -112,7 +114,8 @@ struct AskQuestion: Equatable, Identifiable {
         escalatedAt = j["escalated"]["at_ms"].double
         let a = j["answer"]
         answer = a.isNull ? nil : AskAnswer(text: a["text"].string ?? "", by: a["by"].string ?? "human", who: a["who"].string ?? "",
-                                            at: a["at_ms"].double ?? 0, sources: a["sources"].array.compactMap { $0["part"].string ?? $0["name"].string })
+                                            at: a["at_ms"].double ?? 0, sources: a["sources"].array.compactMap { $0["part"].string ?? $0["name"].string },
+                                            tentative: a["tentative"].bool == true)
     }
     var escalated: Bool { escalatedAt != nil }
 }
@@ -904,7 +907,8 @@ struct AskText {
 
     func questionGroups(_ m: AskMatter) -> [QGroup] {
         let name = nameOf(m.peer)
-        let all = m.questions.filter { $0.who == (m.mine ? "taker" : "sender") && ($0.escalated || $0.to == "human") }
+        // What my clone answered on its own call shows too, so I can change it.
+        let all = m.questions.filter { $0.who == (m.mine ? "taker" : "sender") && ($0.escalated || $0.to == "human" || ($0.answer?.by == "clone" && $0.answer?.tentative == true)) }
         let open = m.final ? [] : all.filter { $0.answer == nil }
         let byMe = all.filter { $0.answer != nil && $0.answer?.by != "clone" }
         let byClone = all.filter { $0.answer?.by == "clone" }
@@ -1046,7 +1050,7 @@ struct AskText {
                 } else if q.escalated || q.to == "human" {
                     sub = PT(q.who == (m.mine ? "sender" : "taker") ? "ask.askingThem" : "ask.askingYou", ["name": name])
                 }
-                let tentative = q.answer?.by == "clone" && (q.escalated || q.answer?.sources.isEmpty == true)
+                let tentative = q.answer?.by == "clone" && (q.escalated || q.answer?.sources.isEmpty == true || q.answer?.tentative == true)
                 rows.append(LogRow(id: k, at: at, kind: clone ? "clone" : "human", who: who, face: clone ? nil : (mine ? "me" : "peer"), text: q.text, sub: sub,
                                    tag: tentative ? PT("ask.tentative") : nil))
             case "ask.revise":

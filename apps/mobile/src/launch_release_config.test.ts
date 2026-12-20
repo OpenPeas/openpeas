@@ -47,7 +47,7 @@ test('RC3 version: same for every iOS target and matches version.json, Android r
   assert.match(v.version, /^\d+\.\d+\.\d+$/, 'Apple and the server only accept three numeric parts');
   assert.deepEqual([...new Set(all(/MARKETING_VERSION = ([^;]+);/g))], [v.version]);
   assert.deepEqual([...new Set(all(/CURRENT_PROJECT_VERSION = ([^;]+);/g))], ['1']);
-  assert.ok(Number.isInteger(v.build) && v.build >= 46, '1.1.2 used 44; 1.2.0 (OpenPeas rename) starts at 46; it can only go up');
+  assert.ok(Number.isInteger(v.build) && v.build >= 62, '1.2.0 (OpenPeas rename) started at 46 and its train closed after 61; 1.2.1 starts at 62; it can only go up');
   assert.match(gradle, /versionName appVersion\.version/);
   assert.match(gradle, /versionCode appVersion\.build/);
 });

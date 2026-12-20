@@ -1886,8 +1886,17 @@
 "p.contacts.serverOldBody" = "Après la mise à jour, vous pourrez ajouter des gens et leur parler ici.";
 "p.contacts.updateTitle" = "Mettez OpenPeas à jour pour utiliser les contacts";
 "p.contacts.noCode" = "Votre code n’est pas encore arrivé. Revenez une fois en ligne.";
+"p.contacts.pin" = "Épingler";
+"p.contacts.unpin" = "Désépingler";
+"p.contacts.deleteChat" = "Supprimer";
+"p.contacts.deleteChatSure" = "Confirmer";
 "p.newFriends.title" = "Nouveaux amis";
 "p.newFriends.none" = "Aucune nouvelle demande";
+"p.contactChat.whoClone" = "Votre double répond à votre place";
+"p.contactChat.whoWork" = "Votre double répond et fait le travail";
+"p.contactChat.whoMe" = "Vous répondez vous-même";
+"p.contactChat.whoOff" = "Votre double est hors ligne";
+"p.contactChat.whoChange" = "Changer";
 "p.contactChat.today %@" = "Aujourd'hui %@";
 "p.contactChat.yesterday %@" = "Hier %@";
 "p.contactChat.onDate %@ %@ %@" = "%2$@/%1$@ %3$@";
@@ -3015,6 +3024,8 @@
 "p.home.ask.moreTitle %@" = "%@ veut que votre clone en fasse un de plus";
 "p.home.ask.needLook" = "Action requise · Jeter un œil";
 "p.home.ask.cloneStuck %@" = "%@ demande, votre clone ne sait pas";
+"p.home.ask.moreFrom %@" = "%@ de plus";
+"p.home.ask.moreNew %@" = "%@ nouveaux messages de plus";
 "p.home.ask.cloneSaidWait %@" = "Votre clone a dit à %@ qu’il vous demandait d’abord";
 "p.home.ask.foundYou %@ %@" = "%1$@ veut vous joindre : %2$@";
 "p.home.ask.draftFor %@" = "Votre clone a préparé un mot pour %@";
@@ -3064,6 +3075,8 @@
 "p.tp.clone.tierMeNote %@" = "Votre clone se tait. Ce que %@ dit ou confie vous attend.";
 "p.tp.clone.tierReceiveNote %@" = "Votre clone discute d’abord avec %@ et clarifie. C’est vous qui acceptez ou non.";
 "p.tp.clone.tierWorkNote %@" = "Ce que %@ confie démarre dès l’arrivée et repart une fois fini, sans vous demander.";
+"p.mac.deleteChatTitle %@" = "Supprimer la discussion avec %@ ?";
+"p.mac.deleteChatBody %@" = "Les messages sont effacés de cet ordinateur. %@ reste votre contact, et cette ligne revient dès que l’un de vous écrit.";
 "p.mac.loadOlder" = "Voir plus ancien";
 "p.mac.wakeBody" = "Quand quelqu’un vous cherche, il l’accueille d’abord.";
 "p.mac.wake" = "Réveiller";

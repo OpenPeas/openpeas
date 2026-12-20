@@ -17,7 +17,7 @@ import { RowMenu, Sym } from '../../ui/native';
 import { animateNextLayout, cardStyle, OfflineBanner, PillButton } from '../../ui/kit';
 import { Empty } from '../../ui/page';
 import { UsageDock, styles as homeStyles } from '../pane/HomeRows';
-import { lastLineText, listTime, matches, nameOf, SEARCH_FROM, sortContacts, mutedFromNotify, notifyFromMuted, type ContactView } from '../../people/model.ts';
+import { inChatList, lastLineText, listTime, matches, nameOf, SEARCH_FROM, sortContacts, mutedFromNotify, notifyFromMuted, type ContactView } from '../../people/model.ts';
 import { needsProfile, people, refreshPeople, usePeople } from '../../people/store.ts';
 import { AddContactHost } from './AddContactSheet';
 import { MyCodeCard } from './MyCodeCard';
@@ -27,6 +27,8 @@ import { clone } from '../../people/cloneApp.ts';
 import { listed } from '../../people/clone.ts';
 import { JoinOldLine, JoinWaitLine } from './DeviceJoin';
 import { ContactChatScreen } from './ContactChatScreen';
+import { useCloneNotices } from './cloneNotices.ts';
+import { SwipeRow } from '../tasks/SwipeRow';
 
 export function ContactsScreen({ navigation }: { navigation: any }) {
   const t = useTheme();
@@ -41,7 +43,8 @@ export function ContactsScreen({ navigation }: { navigation: any }) {
   const reveal = () => many && !findOpen && (animateNextLayout(), setFindOpen(true));
   const wake = useWakeCard();
   // people from the web and people I added are in the same list; one row per person (people/clone.ts listed)
-  const contacts = useMemo(() => listed(s.data.contacts), [s.data.contacts]);
+  // a chat deleted by swiping left stays off the list until something new comes (inChatList)
+  const contacts = useMemo(() => listed(s.data.contacts).filter(inChatList), [s.data.contacts]);
   // iPad // iPad wide screen two columns (like the home page): contacts on the left, the chat with the person opened on the right; before anyone is tapped, one grey line on the right
   const wide = useWide();
   const focused = useIsFocused();
@@ -60,11 +63,13 @@ export function ContactsScreen({ navigation }: { navigation: any }) {
 
   const list = useMemo(() => sortContacts(contacts).filter((c) => matches(c, q)), [contacts, q]);
   const now = Date.now();
+  // Intros and unanswered questions from my clone's chats: not on the home page, added to that person's count here
+  const notices = useCloneNotices();
   // when a new device is still waiting for permission or needs to update, nothing else is shown on this page, and this does not show either
   const asking = s.joinWait || s.joinOld || s.keys === 'update' ? 0 : s.data.requests.length;
 
   // the person in the right column was deleted or blocked: back to the grey line
-  const shown = sel && s.data.contacts.some((c) => c.account_id === sel) ? sel : null;
+  const shown = sel && contacts.some((c) => c.account_id === sel) ? sel : null;
   // two columns only when there are people to tap; with nobody, a new device waiting, a server too old, or an update needed, use one centered column (otherwise half the screen on the right is empty and the left text is squeezed into 380 width)
   const pickable = s.data.contacts.length > 0 && !s.joinWait && !s.joinOld && s.server !== 'old' && s.keys !== 'update';
   if (needsProfile(s, 'contacts')) return <ProfileSetupScreen inTab />;
@@ -115,7 +120,7 @@ export function ContactsScreen({ navigation }: { navigation: any }) {
             {list.length ? (
               <View style={[cardStyle(t), { overflow: 'hidden' }]}>
                 {list.map((c, i) => (
-                  <ContactLine key={c.account_id} c={c} now={now} last={i === list.length - 1} selected={wide && pickable && c.account_id === shown} onPress={() => (wide ? setSel(c.account_id) : openContact(navigation, c.account_id))} onMenu={(id) => (id === 'profile' ? navigation.navigate('ContactProfile', { id: c.account_id }) : people.setNotify(c.account_id, notifyFromMuted(!mutedFromNotify(c.notify))))} />
+                  <ContactLine key={c.account_id} c={c} extra={notices[c.account_id] ?? 0} now={now} last={i === list.length - 1} selected={wide && pickable && c.account_id === shown} onPress={() => (wide ? setSel(c.account_id) : openContact(navigation, c.account_id))} onMenu={(id) => (id === 'profile' ? navigation.navigate('ContactProfile', { id: c.account_id }) : id === 'pin' ? people.setPinned(c.account_id, !c.pinned) : people.setNotify(c.account_id, notifyFromMuted(!mutedFromNotify(c.notify))))} onDelete={() => (animateNextLayout(), people.deleteChat(c.account_id))} />
                 ))}
               </View>
             ) : null}
@@ -208,21 +213,25 @@ function NewFriends({ n, onPress }: { n: number; onPress: () => void }) {
 }
 
 /** One row: round avatar, name, time at top right, the latest message on the second line, unread count on the right */
-function ContactLine({ c, now, last, selected, onPress, onMenu }: { c: ContactView; now: number; last: boolean; selected?: boolean; onPress: () => void; onMenu: (id: string) => void }) {
+/** Swipe left: 'Pin' and a red 'Delete' (tap once more on 'Confirm delete') */
+function ContactLine({ c, extra, now, last, selected, onPress, onMenu, onDelete }: { c: ContactView; /** cards from my clone that are not on the home page, counted with the unread ones */ extra: number; now: number; last: boolean; selected?: boolean; onPress: () => void; onMenu: (id: string) => void; onDelete: () => void }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const name = nameOf(c);
   const line = lastLineText(c, tr);
   const gone = c.reach === 'unreachable' || !!c.web?.gone;
-  const unread = Math.max(0, c.unread ?? 0);
+  const unread = Math.max(0, c.unread ?? 0) + extra;
   const menu = [
+    // pin (the same thing as the switch on the chat info page)
+    { id: 'pin', title: tr(c.pinned ? 'contacts.unpin' : 'contacts.pin'), symbol: c.pinned ? 'pin.slash' : 'pin', feel: 'done' as const },
     // a person from the web does not have this: when the clone is online, their messages are not loud anyway
     ...(c.web ? [] : [{ id: 'mute', title: tr(mutedFromNotify(c.notify) ? 'contacts.unmute' : 'contacts.mute'), symbol: mutedFromNotify(c.notify) ? 'bell' : 'bell.slash', feel: 'done' as const }]),
     { id: 'profile', title: tr('contacts.seeProfile'), symbol: 'person.crop.circle' },
   ];
   return (
     <>
-      <Pressable accessibilityRole="button" accessibilityLabel={[name, line.text, unread ? String(unread) : ''].filter(Boolean).join('，')} accessibilityState={selected ? { selected: true } : undefined} onPress={onPress} onLongPress={() => {}} delayLongPress={400} style={({ pressed }) => [styles.line, pressed || selected ? { backgroundColor: t.secondary } : null]}>
+      <SwipeRow flat danger label={tr('contacts.deleteChat')} sure={tr('contacts.deleteChatSure')} onAction={onDelete} more={{ label: tr(c.pinned ? 'contacts.unpin' : 'contacts.pin'), symbol: c.pinned ? 'pin.slash' : 'pin', icon: 'chevronUp', onAction: () => onMenu('pin') }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={[name, line.text, unread ? String(unread) : ''].filter(Boolean).join('，')} accessibilityState={selected ? { selected: true } : undefined} onPress={onPress} onLongPress={() => {}} delayLongPress={400} style={({ pressed }) => [styles.line, pressed || selected ? { backgroundColor: t.secondary } : null]}>
         <RowMenu items={menu} corner={0} onPick={onMenu} />
         <View pointerEvents="none">
           <Avatar name={c.name || c.publicName} email={c.email} photo={c.avatar} uri={c.publicAvatarUrl} size={48} dim={gone} />
@@ -230,6 +239,7 @@ function ContactLine({ c, now, last, selected, onPress, onMenu }: { c: ContactVi
         <View pointerEvents="none" style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
             <Text numberOfLines={1} style={{ flex: 1, color: t.text, fontSize: 17, lineHeight: 22, fontWeight: '600' }}>{name}</Text>
+            {c.pinned ? <Sym name="pin.fill" else="chevronUp" size={11} color={t.textFaint} /> : null}
             <Text style={{ color: t.textSub, fontSize: 14, fontVariant: ['tabular-nums'] }}>{listTime(c.lastAt ?? c.since_ms, now, tr)}</Text>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 20 }}>
@@ -241,7 +251,8 @@ function ContactLine({ c, now, last, selected, onPress, onMenu }: { c: ContactVi
             ) : null}
           </View>
         </View>
-      </Pressable>
+        </Pressable>
+      </SwipeRow>
       {last ? null : <View style={[styles.sep, { backgroundColor: t.separator }]} />}
     </>
   );

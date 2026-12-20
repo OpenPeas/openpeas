@@ -13,7 +13,7 @@ import { BigButton, Busy } from '../../ui/buttons';
 import { Drop } from '../../ui/gel';
 import { Markdown } from '../../ui/Markdown';
 import { SelText } from '../../ui/Selectable';
-import { animateNextLayout } from '../../ui/kit';
+import { animateNextLayout, useConfirm } from '../../ui/kit';
 import { haptic, Sym } from '../../ui/native';
 import { noOrphan, shortProject } from '../../ui/fmt.ts';
 import { BAR_H, TopBar } from '../../ui/TopBar';
@@ -74,6 +74,11 @@ function WritePage({ d, navigation }: { d: Draft; navigation: any }) {
   const o = useViewOpts();
   const book = askBook();
   const name = peerName(d.to);
+  const confirm = useConfirm();
+  // Changed my mind while the clone is asking: drop the draft (nothing was sent, he gets nothing); the effect above backs out of this page
+  const drop = async () => {
+    if (await confirm({ title: tr('ask.dropTitle'), body: tr('ask.dropBody', { name }), confirm: tr('ask.drop1'), cancel: tr('ask.think'), feel: 'done' })) void book?.dropDraft(d.draft_id);
+  };
   const r = useAsk(d.ask_id);
   const lines = useMemo(() => linesOf(d), [d]);
   const row = draftRow(d, o);
@@ -247,6 +252,9 @@ function WritePage({ d, navigation }: { d: Draft; navigation: any }) {
             </View>
             <Pressable accessibilityRole="button" onPress={() => void book?.skipDraft(d.draft_id)} style={({ pressed }) => [st.link, { opacity: pressed ? 0.5 : 1 }]}>
               <Text style={{ color: t.textSub, ...txt.sub }}>{tr('ask.skipAnswers')}</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" onPress={() => void drop()} style={({ pressed }) => [st.link, { opacity: pressed ? 0.5 : 1 }]}>
+              <Text style={{ color: t.textSub, ...txt.sub }}>{tr('ask.drop1')}</Text>
             </Pressable>
           </View>
         ) : null}

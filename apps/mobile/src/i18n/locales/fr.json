@@ -2081,7 +2081,11 @@
     "serverOldTitle": "Votre serveur de compte n’est pas encore à jour : les contacts ne sont pas encore disponibles",
     "serverOldBody": "Après la mise à jour, vous pourrez ajouter des gens et leur parler ici.",
     "updateTitle": "Mettez OpenPeas à jour pour utiliser les contacts",
-    "noCode": "Votre code n’est pas encore arrivé. Revenez une fois en ligne."
+    "noCode": "Votre code n’est pas encore arrivé. Revenez une fois en ligne.",
+    "pin": "Épingler",
+    "unpin": "Désépingler",
+    "deleteChat": "Supprimer",
+    "deleteChatSure": "Confirmer"
   },
   "newFriends": {
     "title": "Nouveaux amis",
@@ -2176,6 +2180,11 @@
     "takeModeBody": "La prochaine tâche de {{name}} suivra le nouveau choix. Celles en cours ne changent pas."
   },
   "contactChat": {
+    "whoClone": "Votre double répond à votre place",
+    "whoWork": "Votre double répond et fait le travail",
+    "whoMe": "Vous répondez vous-même",
+    "whoOff": "Votre double est hors ligne",
+    "whoChange": "Changer",
     "today": "Aujourd'hui {{t}}",
     "yesterday": "Hier {{t}}",
     "onDate": "{{d}}/{{m}} {{t}}",
@@ -2584,6 +2593,7 @@
     "sinceSent": "Envoi : {{t}}",
     "sinceDelivered": "Terminé : {{t}}",
     "didntAnswer": "Votre clone n’a pas trouvé la réponse et n’a pas répondu à votre place.",
+    "putToYou": "Votre clone a regardé la demande et le projet, mais ce point change le résultat : à vous de choisir. Touchez une réponse.",
     "theyKnow": "{{name}} sait qu’on attend votre réponse.",
     "askedAt": "Demandé pendant « {{item}} ».",
     "yourCall": "Votre réponse vaut décision et reste dans cette tâche.",
@@ -3233,7 +3243,7 @@
     "webNote": "{{name}} discute sur le web. Notre serveur peut lire cette conversation",
     "webTextOnly": "Avec les personnes sur le web, vous ne pouvez envoyer que du texte depuis le téléphone.",
     "webDeleteBody": "Cette discussion web sera supprimée chez {{name}} ainsi que de vos téléphones et ordinateurs, et votre clone oubliera {{name}}. {{name}} n’est pas averti et devra redemander votre accord.",
-    "fillNote": "Votre clone retient vos réponses et les réutilisera",
+    "fillNote": "Votre clone retient vos réponses. Le reste peut attendre.",
     "forgetRow": "Demander au clone de {{name}} de m’oublier",
     "forgetTitle": "Demander au clone de {{name}} de vous oublier ?",
     "forgetBody": "Ce qu’il a retenu sur vous est supprimé ; la prochaine fois sera comme la première. Vos messages restent.",
@@ -3266,7 +3276,17 @@
     "quizGot": "{{n}} bonne(s) réponse(s)",
     "quizImage": "J’ai fait le quiz du clone de {{name}}",
     "recapTitle": "Ma discussion avec le clone de {{name}}",
-    "cloneOf": "Le clone de {{name}}"
+    "cloneOf": "Le clone de {{name}}",
+    "askedSep": ", ",
+    "askedBy": "{{names}} a demandé",
+    "askedByMore": "{{names}} et {{more}} autres ont demandé",
+    "askedByN": "{{n}} personnes ont demandé",
+    "askedByN_one": "{{n}} personne a demandé",
+    "askedBySomeone": "Quelqu’un a demandé",
+    "skip": "Passer pour l’instant",
+    "skipped": "Passée. Si quelqu’un la repose, votre clone vous la gardera de nouveau.",
+    "undoSkip": "Annuler",
+    "tellClone": "Le dire à votre clone"
   },
   "pickId": {
     "title": "Choisissez votre identifiant",
@@ -3485,5 +3505,22 @@
       "busy": "Trop de demandes aujourd’hui. Réessayez plus tard.",
       "other": "Ça n’a pas abouti. Réessayez plus tard.",
       "yourComputer": "votre ordinateur"
+  },
+  "chatInfo": {
+    "title": "Infos de la discussion",
+    "search": "Chercher dans la discussion",
+    "searchHint": "Chercher ce que vous vous êtes dit",
+    "searchNone": "Rien trouvé pour « {{q}} »",
+    "me": "Vous",
+    "pin": "Épingler la discussion",
+    "clear": "Effacer l’historique",
+    "clearTitle": "Effacer l’historique avec {{name}} ?",
+    "clearBody": "Seulement sur ce téléphone. Tout reste chez {{name}}, sur votre ordinateur et sur vos autres appareils. Les tâches confiées et la façon dont votre double répond à {{name}} ne changent pas.",
+    "clearConfirm": "Effacer",
+    "cleared": "Effacé",
+    "clearFailed": "Pas effacé. Réessayez dans un instant.",
+    "tilePhoto": "Photos",
+    "tileCamera": "Appareil photo",
+    "tileFile": "Fichier"
   }
 }

@@ -40,14 +40,17 @@ final class ChatLines {
               let r = try? await store.client.action(json: body), r["ok"] as? Bool == true,
               let data = try? JSONSerialization.data(withJSONObject: r),
               let j = try? JSONDecoder().decode(JSON.self, from: data), self.peer == peer else { return }
-        let got = j["lines"].array.map(ChatLine.init)
+        // A chat deleted from the list here: what came before stays hidden (PeopleMarks), and nothing older is offered
+        let cut = PeopleMarks.shared.hidden[peer] ?? 0
+        let all = j["lines"].array.map(ChatLine.init)
+        let got = all.filter { $0.at > cut }
         if before {
             lines = got + lines
         } else {
             lines = got
             self.rev = rev
         }
-        if !before || lines.count == got.count { older = j["older"].bool ?? false }
+        if !before || lines.count == got.count { older = got.count == all.count && (j["older"].bool ?? false) }
         filling = j["filling"].bool ?? false
     }
 }

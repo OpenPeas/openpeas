@@ -29,6 +29,8 @@ import { IdAskSheet } from '../screens/contacts/IdAskSheet';
 import { ContactsScreen } from '../screens/contacts/ContactsScreen';
 import { ContactProfileScreen } from '../screens/contacts/ContactProfileScreen';
 import { ContactChatScreen } from '../screens/contacts/ContactChatScreen';
+import { ChatInfoScreen } from '../screens/contacts/ChatInfoScreen';
+import { ChatSearchScreen } from '../screens/contacts/ChatSearchScreen';
 import { AskAnswerScreen } from '../screens/ask/AskAnswerScreen';
 import { CloneAnswersScreen } from '../screens/contacts/CloneAnswersScreen';
 import { AskDetailScreen } from '../screens/ask/AskDetailScreen';
@@ -51,6 +53,7 @@ import { registerReview } from '../screens/ask/reviewWire';
 registerReview();
 import { DecideScreen, ReviewScreen } from '../screens/ask/ReviewScreen';
 import { focusOfPush, peerOfPush } from '../people/cloneApp.ts';
+import { useCloneNoticeTotal } from '../screens/contacts/cloneNotices.ts';
 import { openAskTarget } from '../screens/home/askNav.ts';
 import { AskCounter } from '../screens/home/useHomeAsks.ts';
 import { openContact } from '../screens/contacts/nav';
@@ -202,7 +205,8 @@ function useTabBadges() {
       minute: Math.floor(now / 60_000), // whether something is stuck is judged per minute
     };
   });
-  const people = usePeopleBadge();
+  // Intros and unanswered questions from my clone's chats are not on the home page; they add to the Contacts badge
+  const people = usePeopleBadge() + useCloneNoticeTotal();
   const [asks, setAsks] = React.useState(0);
   return { cards: cards + asks, people, stuck, counter: <AskCounter onCount={setAsks} /> };
 }
@@ -610,6 +614,8 @@ export function RootNavigator() {
           <Stack.Screen name="AskLog" component={AskLogScreen} />
           <Stack.Screen name="AskWindow" component={AskWindowScreen} />
           <Stack.Screen name="ContactProfile" component={ContactProfileScreen} />
+          <Stack.Screen name="ChatInfo" component={ChatInfoScreen} />
+          <Stack.Screen name="ChatSearch" component={ChatSearchScreen} />
           {/* M3b: the take-over side (askDelivered is the same page, used when coming in from a notification or Home after delivery) */}
           <Stack.Screen name="askIncoming" component={IncomingScreen} />
           <Stack.Screen name="askDelivered" component={IncomingScreen} />

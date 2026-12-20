@@ -2081,7 +2081,11 @@
     "serverOldTitle": "Your account server hasn’t been updated, so contacts aren’t available yet",
     "serverOldBody": "Once it’s updated, you can add people and talk with them here.",
     "updateTitle": "Update OpenPeas to use contacts",
-    "noCode": "Your code isn’t here yet. Check again when you’re online."
+    "noCode": "Your code isn’t here yet. Check again when you’re online.",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "deleteChat": "Delete",
+    "deleteChatSure": "Confirm"
   },
   "newFriends": {
     "title": "New friends",
@@ -2176,6 +2180,11 @@
     "takeModeBody": "The next task from {{name}} uses the new choice. Tasks already running don’t change."
   },
   "contactChat": {
+    "whoClone": "Your clone is replying for you",
+    "whoWork": "Your clone is replying and doing the work",
+    "whoMe": "You’re replying yourself",
+    "whoOff": "Your clone is offline",
+    "whoChange": "Change",
     "today": "Today {{t}}",
     "yesterday": "Yesterday {{t}}",
     "onDate": "{{m}}/{{d}} {{t}}",
@@ -2584,6 +2593,7 @@
     "sinceSent": "Sent: {{t}}",
     "sinceDelivered": "Delivered: {{t}}",
     "didntAnswer": "Your clone couldn’t find the answer in the brief, so it didn’t answer for you.",
+    "putToYou": "Your clone checked the brief and the project, but this one changes the result, so it’s your call. Just tap one.",
     "theyKnow": "{{name}} knows it’s waiting for you.",
     "askedAt": "Asked while working on “{{item}}”.",
     "yourCall": "Your answer counts as your decision and is saved with this task.",
@@ -3233,7 +3243,7 @@
     "webNote": "{{name}} is chatting on the web. Our server can read this chat",
     "webTextOnly": "You can only send text to people on the web.",
     "webDeleteBody": "This chat will be deleted for both of you, including on your phones and computers. Your clone will forget {{name}}. {{name}} won’t be told, and will need your OK to chat again.",
-    "fillNote": "Your clone will remember your answers",
+    "fillNote": "Your clone remembers what you answer. The rest can wait.",
     "forgetRow": "Make {{name}}’s clone forget me",
     "forgetTitle": "Make {{name}}’s clone forget you?",
     "forgetBody": "It deletes what it remembers about you. Your chat history stays.",
@@ -3266,7 +3276,17 @@
     "quizGot": "{{n}} right",
     "quizImage": "I took {{name}}’s clone’s quiz",
     "recapTitle": "What I talked about with {{name}}’s clone",
-    "cloneOf": "{{name}}’s clone"
+    "cloneOf": "{{name}}’s clone",
+    "askedSep": ", ",
+    "askedBy": "{{names}} asked",
+    "askedByMore": "{{names}} and {{more}} more asked",
+    "askedByN": "{{n}} people asked",
+    "askedByN_one": "{{n}} person asked",
+    "askedBySomeone": "Someone asked",
+    "skip": "Skip for now",
+    "skipped": "Skipped. If someone asks again, your clone will save it for you again.",
+    "undoSkip": "Undo",
+    "tellClone": "Tell your clone"
   },
   "pickId": {
     "title": "Pick your ID",
@@ -3485,5 +3505,22 @@
       "busy": "Too many people are claiming IDs today. Try again later.",
       "other": "It didn’t go through. Try again later.",
       "yourComputer": "your computer"
+  },
+  "chatInfo": {
+    "title": "Chat info",
+    "search": "Search chat history",
+    "searchHint": "Search what you two said",
+    "searchNone": "Nothing found for “{{q}}”",
+    "me": "You",
+    "pin": "Pin chat",
+    "clear": "Clear chat history",
+    "clearTitle": "Clear your chat history with {{name}}?",
+    "clearBody": "Only on this phone. It stays on {{name}}’s side, on your computer and on your other devices. Tasks you handed off and how your clone answers {{name}} don’t change.",
+    "clearConfirm": "Clear",
+    "cleared": "Cleared",
+    "clearFailed": "Couldn’t clear it. Try again in a moment.",
+    "tilePhoto": "Photos",
+    "tileCamera": "Camera",
+    "tileFile": "File"
   }
 }

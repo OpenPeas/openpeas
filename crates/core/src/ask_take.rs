@@ -391,6 +391,9 @@ pub struct Mismatch {
     /// "What your clone asked".
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub question: Option<String>,
+    /// The answers they can just tap, the recommended one first (none: they write it).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub options: Vec<String>,
 }
 
 /// Words drafted for me.
@@ -2797,10 +2800,14 @@ fn rework(v: &View, t: &mut Take, outs: &mut Vec<Out>, mine: Option<&str>) {
 
 const READ_SYSTEM: &str = "You are the assistant in CouchShip that takes on tasks for the owner. A contact has handed the owner a task. First read the brief and restate it in your own words, then look for anything left unclear that would lead someone to do it wrong.\n\
 - Go only by what the brief says: don't guess and don't add requirements. You can't see the owner's project, so don't say what is in it.\n\
-- Only what would be done wrong unless it is cleared up counts as unclear, at most 3; decide small details (wording, naming, order) yourself and don't ask about them. Don't ask again what has already been answered.\n\
-- Ask in plain words, one clear sentence, never mentioning \"AI\" or \"model\".\n\
+- Every question costs the other side's time, so ask as little as you can; asking nothing is best. Only what would be done wrong unless it is cleared up counts as unclear, at most 3. Never ask:\n\
+  - what the owner's own project will show while working (which folder, which file, how something is built or where it lives): the owner's window finds it there;\n\
+  - how to hand the result over or report back: the result is delivered back in this task, that is settled;\n\
+  - what the person doing the work decides anyway (wording, naming, order, which part to start with, how much detail), or where the brief already gives a sensible default (\"the latest changes\" means all of them, the most recent first);\n\
+  - what has already been answered.\n\
+- Ask in plain words, one clear sentence, never mentioning \"AI\" or \"model\", and give each question 2 to 4 short options the other side can just tap, the one you recommend first.\n\
 - restated is said to the other side: write directly what is to be made, not who wants it (not \"so-and-so wants\", not \"Ben wants\").\n\
-- At the end output only one JSON: {\"restated\":\"a sentence or two restating it\",\"steps\":[\"how you plan to do it, at most 5 steps\"],\"unclear\":[{\"item_id\":\"it_1 or null\",\"theirs\":\"the brief's own words\",\"why\":\"what is unclear\",\"question\":\"the one sentence to ask\"}]}. If everything is clear, give an empty unclear.";
+- At the end output only one JSON: {\"restated\":\"a sentence or two restating it\",\"steps\":[\"how you plan to do it, at most 5 steps\"],\"unclear\":[{\"item_id\":\"it_1 or null\",\"theirs\":\"the brief's own words\",\"why\":\"what is unclear\",\"question\":\"the one sentence to ask\",\"options\":[\"the recommended answer\",\"another answer\"]}]}. If everything is clear, give an empty unclear.";
 
 const DISCUSS_SYSTEM: &str = "You are the assistant in CouchShip that looks after tasks for the owner. A contact has handed the owner a task the owner hasn't accepted yet, and the owner wants you to look first for what doesn't fit: where the brief contradicts itself or leaves something unclear, and where what the brief says doesn't match how the owner's project really is.\n\
 - Say what is in the project only from the part headed \"Seen in the project\"; don't guess what isn't written there.\n\
@@ -2859,7 +2866,7 @@ pub fn job_for(v: &View, t: &Take, next: &Next) -> Option<Job> {
                 me,
                 them,
                 "the why of each unclear",
-                "restated, steps and the question of each unclear",
+                "restated, steps, and the question and options of each unclear",
                 "restated_mine (what restated means) and, for each unclear, question_mine (what its question means)",
             );
             job(v, Purpose::ReadAsk, READ_SYSTEM, &tongue, matter)
@@ -3004,6 +3011,21 @@ fn text_of(v: &Value, k: &str, max: usize) -> Option<String> {
         .map(|s| cut(s, max))
 }
 
+/// The answers to tap of a question the AI wrote: 2 to 4, each short; anything else is none.
+fn options_of(v: &Value) -> Vec<String> {
+    let o: Vec<String> = v
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .map(str::trim)
+        .filter(|x| !x.is_empty())
+        .map(|x| cut(x, 100))
+        .take(4)
+        .collect();
+    if o.len() >= 2 { o } else { vec![] }
+}
+
 fn mismatches_of(v: &Value, f: &Folded, why: &str, max: usize) -> Vec<Mismatch> {
     v.as_array()
         .into_iter()
@@ -3017,6 +3039,7 @@ fn mismatches_of(v: &Value, f: &Folded, why: &str, max: usize) -> Vec<Mismatch> 
                 theirs: text_of(m, "theirs", 400)?,
                 mine: text_of(m, why, 400),
                 question: text_of(m, "question", 400),
+                options: options_of(&m["options"]),
             })
         })
         .take(max)
@@ -3052,6 +3075,9 @@ pub fn after_read(v: &View, old: &Take, said: Option<&Value>) -> Planned {
     for m in &mut t.mismatches {
         // Not in the language they read: not asked; the point stays on my card.
         m.question = m.question.take().filter(|q| !words::not_in(them, q));
+        if m.question.is_none() || m.options.iter().any(|o| words::not_in(them, o)) {
+            m.options.clear();
+        }
         let of = |q: &str| {
             let all = said["unclear"].as_array()?;
             let x = all
@@ -3198,6 +3224,10 @@ fn questions(ms: &[Mismatch]) -> Vec<Out> {
             let q = m.question.as_ref()?;
             let id = pocketpane_crypto::people::new_id("q").ok()?;
             let mut x = json!({ "question_id": id, "text": q, "to": "clone" });
+            if !m.options.is_empty() {
+                x["options"] = json!(m.options);
+                x["recommended"] = json!(0);
+            }
             if let Some(i) = &m.item_id {
                 x["about_item_id"] = json!(i);
             }

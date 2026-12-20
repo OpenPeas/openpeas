@@ -59,7 +59,7 @@ const setPending = (next: Pending[], peer: string) => {
 export type ChatState = { ready: boolean; msgs: ChatMsg[]; pending: Pending[]; gapAt: number | null };
 const PAGE = 80;
 
-export function useChat(peer: string): ChatState & { loadMore: () => Promise<void> } {
+export function useChat(peer: string): ChatState & { loadMore: () => Promise<void>; /** the last read filled the page: there may be older ones */ more: boolean } {
   const [st, setSt] = useState<ChatState>({ ready: false, msgs: [], pending: [], gapAt: null });
   const limit = useRef(PAGE);
   const load = useCallback(async () => {
@@ -84,7 +84,7 @@ export function useChat(peer: string): ChatState & { loadMore: () => Promise<voi
     limit.current += PAGE;
     await load();
   }, [load]);
-  return { ...st, loadMore };
+  return { ...st, loadMore, more: st.msgs.length >= limit.current };
 }
 
 // ---------------------------------------------------------------- send

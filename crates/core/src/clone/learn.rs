@@ -174,6 +174,78 @@ pub fn close(db: &PeopleDb, id: &str, state: &str, answer: Option<&str>) -> Resu
     })
 }
 
+/// A question of the day's card put off ("Skip for now"): it goes, and so does what it came of, so
+/// it is gathered again when someone asks it again.
+pub fn skip(db: &PeopleDb, q: &Question) -> Result<(), String> {
+    close(db, &q.question_id, "closed", None)?;
+    for g in gaps(db)
+        .into_iter()
+        .filter(|g| g.asked && alike(&g.text, &q.text))
+    {
+        db.with_conn(|c| {
+            c.execute(
+                "DELETE FROM clone_gaps WHERE gap_id = ?1",
+                params![g.gap_id],
+            )
+            .map(|_| ())
+            .map_err(e)
+        })?;
+    }
+    Ok(())
+}
+
+/// The names those of `who` (hashes of their conversations) gave themselves, three at most; one
+/// who gave none, or is forgotten, is left out.
+fn asked_by(c: &rusqlite::Connection, who: &[String]) -> Vec<String> {
+    let peers: Vec<String> = c
+        .prepare("SELECT peer FROM clone_people UNION SELECT DISTINCT peer FROM clone_turns")
+        .and_then(|mut q| {
+            q.query_map([], |r| r.get::<_, String>(0))
+                .map(|v| v.flatten().collect())
+        })
+        .unwrap_or_default();
+    let mut out: Vec<String> = vec![];
+    for p in peers {
+        if !who.contains(&super::who_is(&p)) {
+            continue;
+        }
+        let name = if p.starts_with("web:") {
+            c.query_row(
+                "SELECT json FROM people_kv WHERE key = ?1",
+                params![format!("clone_visitor|{p}")],
+                |r| r.get::<_, String>(0),
+            )
+            .ok()
+            .and_then(|j| serde_json::from_str::<Value>(&j).ok())
+            .and_then(|v| v.as_str().map(String::from))
+        } else {
+            c.query_row(
+                "SELECT json FROM people_contacts WHERE account_id = ?1",
+                params![p],
+                |r| r.get::<_, String>(0),
+            )
+            .ok()
+            .and_then(|j| serde_json::from_str::<Value>(&j).ok())
+            .and_then(|v| {
+                v["profile"]["name"]
+                    .as_str()
+                    .or_else(|| v["name"].as_str())
+                    .map(String::from)
+            })
+        };
+        let Some(name) = name
+            .map(|n| n.trim().chars().take(40).collect::<String>())
+            .filter(|n| !n.is_empty())
+        else {
+            continue;
+        };
+        if !out.contains(&name) && out.len() < 3 {
+            out.push(name);
+        }
+    }
+    out
+}
+
 // ---------------------------------------------------------------- the day's card
 
 /// Something the clone was asked and could not say, or found missing: one more person (`who`: a hash
@@ -304,16 +376,12 @@ pub fn card(db: &PeopleDb, l: Lang, midnight: i64, now: i64) -> Result<Option<Va
                 params![g.gap_id],
             )
             .map_err(e)?;
-            let text = if g.who.len() > 1 {
-                t(
-                    l,
-                    crate::clone::words::k("Asked by {n} people: {text}"),
-                    &[("n", &g.who.len().to_string()), ("text", &g.text)],
-                )
-            } else {
-                g.text.clone()
-            };
-            out.push(json!({ "question_id": id, "text": text }));
+            // Who asked is written above the question on my phone:
+            // the names they gave themselves, looked up now, never kept with the question.
+            out.push(json!({
+                "question_id": id, "text": g.text,
+                "asked_by": asked_by(&tx, &g.who), "asked_n": g.who.len(),
+            }));
         }
         tx.execute(
             "INSERT INTO people_kv (key, json) VALUES (?1, ?2) ON CONFLICT(key) DO UPDATE SET json = excluded.json",
@@ -325,7 +393,20 @@ pub fn card(db: &PeopleDb, l: Lang, midnight: i64, now: i64) -> Result<Option<Va
     let line: Vec<String> = out
         .iter()
         .enumerate()
-        .map(|(i, q)| format!("{}. {}", i + 1, q["text"].as_str().unwrap_or("")))
+        .map(|(i, q)| {
+            let text = q["text"].as_str().unwrap_or("");
+            let n = q["asked_n"].as_u64().unwrap_or(0);
+            let text = if n > 1 {
+                t(
+                    l,
+                    crate::clone::words::k("Asked by {n} people: {text}"),
+                    &[("n", &n.to_string()), ("text", text)],
+                )
+            } else {
+                text.to_string()
+            };
+            format!("{}. {text}", i + 1)
+        })
         .collect();
     Ok(Some(json!({
         "title": t(l, "Questions your clone has for you: {n}", &[("n", &out.len().to_string())]),

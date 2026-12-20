@@ -51,7 +51,7 @@
 	<key>SUFeedURL</key>
 	<string>https://openpeas.com/downloads/appcast.xml</string>
 	<key>SUPublicEDKey</key>
-	<string>XfBt2a0TWEMU+SQRBHUPYUYr0mNpkTLi/E20kiCw53w=</string>
+	<string>5ZqLyimuuuw4GSr/1YwhoRCwxkCeRc+09kv3mFxbfmA=</string>
 	<key>SUScheduledCheckInterval</key>
 	<integer>86400</integer>
 	<key>SUVerifyUpdateBeforeExtraction</key>

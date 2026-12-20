@@ -93,3 +93,25 @@ test('how the clone was last, and the "wake on the computer" card dismissed: sti
   const back = (await R.loadSaved(db, 'a_me'))!;
   assert.deepEqual([back.clone, back.wakeOff], [clone, true]);
 });
+
+test('search chat history (chat info page): only this person, only the text itself, newest first, not retracted or still-covered ones; clearing removes only his messages', async () => {
+  const db = openNodeDb();
+  await R.prepareDb(db);
+  const put = (msg_id: string, peer: string, text: string, at: number, extra: Partial<R.NewMsg> = {}) =>
+    R.insertMessage(db, { msg_id, peer, dir: 'in', kind: 'chat', body: { type: 'chat.say', text, by: 'human' }, state: 'in', created_ms: at, server_ms: at, ...extra });
+  await put('m1', 'a_li', 'The Google Play invite', 1);
+  await put('m2', 'a_li', 'google play is not set up yet', 2);
+  await put('m3', 'a_li', 'nothing here', 3);
+  await put('m4', 'a_zhang', 'Google Play for Zhang', 4);
+  await put('m5', 'a_li', 'rude google play words', 5, { masked: true });
+  await put('m6', 'a_li', 'Google Play retracted', 6);
+  await R.markRetracted(db, 'm6');
+  assert.deepEqual((await R.searchMessages(db, 'a_li', 'GOOGLE play')).map((m) => m.msg_id), ['m2', 'm1']);
+  assert.deepEqual(await R.searchMessages(db, 'a_li', 'chat.say'), [], 'words that only appear in the stored fields do not count');
+  assert.deepEqual(await R.searchMessages(db, 'a_li', '   '), []);
+  await R.markRevealed(db, 'm5');
+  assert.deepEqual((await R.searchMessages(db, 'a_li', 'google')).map((m) => m.msg_id), ['m5', 'm2', 'm1'], 'a covered one counts once opened');
+  await R.clearMessages(db, 'a_li');
+  assert.deepEqual(await R.listMessages(db, 'a_li'), []);
+  assert.deepEqual((await R.listMessages(db, 'a_zhang')).map((m) => m.msg_id), ['m4']);
+});

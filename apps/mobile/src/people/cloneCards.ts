@@ -9,6 +9,19 @@ import { isWeb } from './repo.ts';
 type Tr = (key: string, opts?: Record<string, unknown>) => string;
 /** The batch-of-follow-ups card does not belong to one person: first line says "Your clone", with my own avatar */
 export const SELF = 'self';
+/** The two kinds that come out of someone's chat with my clone and stay off the home page:
+ * the intro the clone wrote up, and a visitor's question the clone could not answer. They only add to the Contacts tab badge and that person's row; I handle them in the chat with that person (the chat already has these cards) */
+export const TO_CONTACTS: ReadonlySet<string> = new Set(['intro', 'visitorAsk']);
+
+/** How many of those clone cards each person has on Contacts: only ones that came after I last saw the chat (seenAt) count, so seeing the chat clears them like unread messages */
+export function contactNotices(box: Box, seenAt: (peer: string) => number): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const c of cloneCards(box, { nameOf: () => '', tr: (k) => k })) {
+    if (!TO_CONTACTS.has(c.kind) || c.peer === SELF || c.since <= seenAt(c.peer)) continue;
+    out[c.peer] = (out[c.peer] ?? 0) + 1;
+  }
+  return out;
+}
 
 export function cloneCards(box: Box, o: { nameOf: (peer: string) => string; tr: Tr }): HomeAsk[] {
   const { tr } = o;
